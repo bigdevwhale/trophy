@@ -1,0 +1,661 @@
+{
+ "_doc": "Cards. cost (power); target: any (body or a part), part, body, none, all (every part). fx: dmg, mat (silver salt aspen fire iron), hits, block, draw, energy, exhaust, keep_natisk (switching target keeps the onslaught), natisk_x2 (the onslaught grows twice as fast with the right material), natisk_block (spend the onslaught as guard), execute (damage past a part's last point goes to the body), bleed_plus (+1 bleeding per severed part for the fight, on hit), coat (your attacks have this material until the turn ends), poison (on hit, the part loses this much at the end of each of your turns, one less each time), trap {dmg, mat, cancel} (set on a part, springs when it acts), mark (the part takes +N from every hit for the fight), power_next (+N power next turn), strip (removes the target's armour first), trap_all (N damage trap on every part), reveal (silhouettes shown), lure (the part acts next), unplayable, rot (in hand at the end of the turn: you lose N health). pool: common / execut / alch / trap / curse. art: subject for the illustration.",
+ "udar": {
+  "ru": "Удар",
+  "en": "Strike",
+  "cost": 1,
+  "target": "any",
+  "dmg": 6,
+  "mat": "iron",
+  "pool": "common"
+ },
+ "uklon": {
+  "ru": "Уклон",
+  "en": "Sidestep",
+  "cost": 1,
+  "target": "none",
+  "block": 5,
+  "pool": "common"
+ },
+ "sol": {
+  "ru": "Соль",
+  "en": "Salt",
+  "cost": 1,
+  "target": "any",
+  "dmg": 5,
+  "mat": "salt",
+  "pool": "common"
+ },
+ "krug": {
+  "ru": "Соляной круг",
+  "en": "Salt Circle",
+  "cost": 1,
+  "target": "none",
+  "block": 7,
+  "pool": "common"
+ },
+ "bolt": {
+  "ru": "Серебряный болт",
+  "en": "Silver Bolt",
+  "cost": 1,
+  "target": "any",
+  "dmg": 5,
+  "mat": "silver",
+  "pool": "common"
+ },
+ "kol": {
+  "ru": "Осиновый кол",
+  "en": "Aspen Stake",
+  "cost": 1,
+  "target": "any",
+  "dmg": 5,
+  "mat": "aspen",
+  "pool": "common"
+ },
+ "fakel": {
+  "ru": "Факел",
+  "en": "Torch",
+  "cost": 1,
+  "target": "any",
+  "dmg": 5,
+  "mat": "fire",
+  "pool": "common"
+ },
+ "tesak": {
+  "ru": "Тесак",
+  "en": "Cleaver",
+  "cost": 2,
+  "target": "part",
+  "dmg": 10,
+  "mat": "iron",
+  "pool": "common"
+ },
+ "gvozd": {
+  "ru": "Гвозди",
+  "en": "Nails",
+  "cost": 1,
+  "target": "any",
+  "dmg": 3,
+  "hits": 2,
+  "mat": "iron",
+  "pool": "common"
+ },
+ "plashch": {
+  "ru": "Плащ",
+  "en": "Cloak",
+  "cost": 1,
+  "target": "none",
+  "block": 4,
+  "draw": 1,
+  "pool": "common"
+ },
+ "fonar": {
+  "ru": "Фонарь",
+  "en": "Lantern",
+  "cost": 0,
+  "target": "none",
+  "draw": 1,
+  "reveal": 1,
+  "pool": "common"
+ },
+ "zamah": {
+  "ru": "Замах топором",
+  "en": "Axe Swing",
+  "cost": 2,
+  "target": "any",
+  "dmg": 14,
+  "mat": "iron",
+  "pool": "execut"
+ },
+ "podrub": {
+  "ru": "Подрубить",
+  "en": "Undercut",
+  "cost": 1,
+  "target": "any",
+  "dmg": 4,
+  "mat": "iron",
+  "keep_natisk": 1,
+  "pool": "execut"
+ },
+ "kazn": {
+  "ru": "Казнь",
+  "en": "Execution",
+  "cost": 2,
+  "target": "part",
+  "dmg": 9,
+  "mat": "iron",
+  "execute": 1,
+  "pool": "execut"
+ },
+ "krovopusk": {
+  "ru": "Кровопуск",
+  "en": "Bloodletting",
+  "cost": 1,
+  "target": "part",
+  "dmg": 5,
+  "mat": "iron",
+  "bleed_plus": 1,
+  "pool": "execut"
+ },
+ "kolun": {
+  "ru": "Колун",
+  "en": "Splitting Maul",
+  "cost": 3,
+  "target": "any",
+  "dmg": 22,
+  "mat": "iron",
+  "pool": "execut"
+ },
+ "stoyka": {
+  "ru": "Стойка",
+  "en": "Stance",
+  "cost": 1,
+  "target": "none",
+  "block": 6,
+  "power_next": 1,
+  "pool": "execut"
+ },
+ "serp": {
+  "ru": "Серебряный серп",
+  "en": "Silver Sickle",
+  "cost": 1,
+  "target": "any",
+  "dmg": 5,
+  "mat": "silver",
+  "natisk_x2": 1,
+  "pool": "execut"
+ },
+ "shchit": {
+  "ru": "Топорище",
+  "en": "Haft Block",
+  "cost": 1,
+  "target": "none",
+  "natisk_block": 3,
+  "pool": "execut"
+ },
+ "maslo_sol": {
+  "ru": "Соляное масло",
+  "en": "Salt Oil",
+  "cost": 1,
+  "target": "none",
+  "coat": "salt",
+  "draw": 1,
+  "pool": "alch"
+ },
+ "maslo_ser": {
+  "ru": "Ртутное масло",
+  "en": "Quicksilver Oil",
+  "cost": 1,
+  "target": "none",
+  "coat": "silver",
+  "draw": 1,
+  "pool": "alch"
+ },
+ "maslo_zhel": {
+  "ru": "Железная окалина",
+  "en": "Iron Scale",
+  "cost": 1,
+  "target": "none",
+  "coat": "iron",
+  "draw": 1,
+  "pool": "alch"
+ },
+ "maslo_os": {
+  "ru": "Осиновый дёготь",
+  "en": "Aspen Tar",
+  "cost": 1,
+  "target": "none",
+  "coat": "aspen",
+  "draw": 1,
+  "pool": "alch"
+ },
+ "yad": {
+  "ru": "Яд",
+  "en": "Venom",
+  "cost": 1,
+  "target": "part",
+  "dmg": 3,
+  "mat": "aspen",
+  "poison": 4,
+  "pool": "alch"
+ },
+ "bomba": {
+  "ru": "Бомба",
+  "en": "Bomb",
+  "cost": 2,
+  "target": "all",
+  "dmg": 5,
+  "mat": "fire",
+  "pool": "alch"
+ },
+ "rastvor": {
+  "ru": "Солевой раствор",
+  "en": "Brine",
+  "cost": 1,
+  "target": "any",
+  "dmg": 3,
+  "mat": "salt",
+  "block": 4,
+  "pool": "alch"
+ },
+ "kislota": {
+  "ru": "Купорос",
+  "en": "Vitriol",
+  "cost": 1,
+  "target": "any",
+  "dmg": 4,
+  "mat": "iron",
+  "strip": 1,
+  "pool": "alch"
+ },
+ "vial_sol": {
+  "ru": "Склянка соли",
+  "en": "Salt Vial",
+  "cost": 0,
+  "target": "any",
+  "dmg": 3,
+  "mat": "salt",
+  "pool": "belt"
+ },
+ "vial_ser": {
+  "ru": "Склянка ртути",
+  "en": "Quicksilver Vial",
+  "cost": 0,
+  "target": "any",
+  "dmg": 3,
+  "mat": "silver",
+  "pool": "belt"
+ },
+ "vial_zhel": {
+  "ru": "Склянка окалины",
+  "en": "Iron Vial",
+  "cost": 0,
+  "target": "any",
+  "dmg": 3,
+  "mat": "iron",
+  "pool": "belt"
+ },
+ "vial_os": {
+  "ru": "Склянка дёгтя",
+  "en": "Tar Vial",
+  "cost": 0,
+  "target": "any",
+  "dmg": 3,
+  "mat": "aspen",
+  "pool": "belt"
+ },
+ "vial_ogon": {
+  "ru": "Склянка огня",
+  "en": "Fire Vial",
+  "cost": 0,
+  "target": "all",
+  "dmg": 3,
+  "mat": "fire",
+  "pool": "belt"
+ },
+ "kapkan": {
+  "ru": "Капкан",
+  "en": "Bear Trap",
+  "cost": 1,
+  "target": "part",
+  "trap": {
+   "dmg": 9,
+   "mat": "iron"
+  },
+  "pool": "trap"
+ },
+ "silok": {
+  "ru": "Силок",
+  "en": "Snare",
+  "cost": 1,
+  "target": "part",
+  "trap": {
+   "dmg": 3,
+   "mat": "iron",
+   "cancel": 1
+  },
+  "pool": "trap"
+ },
+ "samostrel": {
+  "ru": "Самострел",
+  "en": "Spring Bow",
+  "cost": 1,
+  "target": "part",
+  "trap": {
+   "dmg": 7,
+   "mat": "silver"
+  },
+  "pool": "trap"
+ },
+ "solyanoy_kapkan": {
+  "ru": "Соляная яма",
+  "en": "Salt Pit",
+  "cost": 1,
+  "target": "part",
+  "trap": {
+   "dmg": 7,
+   "mat": "salt"
+  },
+  "pool": "trap"
+ },
+ "osinoviy_kol": {
+  "ru": "Кол в земле",
+  "en": "Ground Stake",
+  "cost": 1,
+  "target": "part",
+  "trap": {
+   "dmg": 7,
+   "mat": "aspen"
+  },
+  "pool": "trap"
+ },
+ "primanka": {
+  "ru": "Приманка",
+  "en": "Bait",
+  "cost": 0,
+  "target": "part",
+  "lure": 1,
+  "draw": 1,
+  "pool": "trap"
+ },
+ "metka": {
+  "ru": "Метка",
+  "en": "Mark",
+  "cost": 1,
+  "target": "part",
+  "mark": 3,
+  "pool": "trap"
+ },
+ "zasada": {
+  "ru": "Засада",
+  "en": "Ambush",
+  "cost": 1,
+  "target": "none",
+  "block": 6,
+  "trap_all": 3,
+  "pool": "trap"
+ },
+ "porcha": {
+  "ru": "Порча",
+  "en": "Hex",
+  "cost": 0,
+  "target": "none",
+  "unplayable": 1,
+  "rot": 2,
+  "pool": "curse"
+ },
+ "dogovor": {
+  "ru": "Договор",
+  "en": "Contract",
+  "cost": 0,
+  "target": "any",
+  "dmg": 9,
+  "debt": 3,
+  "exhaust": 1,
+  "pool": "curse"
+ },
+ "krov_udar": {
+  "ru": "Кровавый удар",
+  "en": "Blood Strike",
+  "cost": 2,
+  "target": "any",
+  "dmg": 10,
+  "mat": "iron",
+  "pool": "bind"
+ },
+ "shov": {
+  "ru": "Шов",
+  "en": "Stitch",
+  "cost": 1,
+  "target": "none",
+  "block": 6,
+  "heal": 1,
+  "pool": "bind"
+ },
+ "zhertva": {
+  "ru": "Жертва",
+  "en": "Offering",
+  "cost": 0,
+  "target": "none",
+  "blood": 4,
+  "energy": 2,
+  "pool": "bind"
+ },
+ "igla": {
+  "ru": "Игла",
+  "en": "Needle",
+  "cost": 1,
+  "target": "any",
+  "dmg": 4,
+  "mat": "aspen",
+  "draw": 1,
+  "pool": "bind"
+ },
+ "shepot": {
+  "ru": "Шёпот",
+  "en": "Whisper",
+  "cost": 1,
+  "target": "part",
+  "blood": 2,
+  "pool": "bind",
+  "turn": 1
+ },
+ "chernaya_krov": {
+  "ru": "Чёрная кровь",
+  "en": "Black Blood",
+  "cost": 2,
+  "target": "all",
+  "dmg": 4,
+  "blood": 2,
+  "pool": "bind"
+ },
+ "nit": {
+  "ru": "Суровая нить",
+  "en": "Waxed Thread",
+  "cost": 1,
+  "target": "part",
+  "dmg": 3,
+  "mat": "silver",
+  "mark": 3,
+  "pool": "bind"
+ },
+ "zaplata": {
+  "ru": "Заплата",
+  "en": "Patch",
+  "cost": 1,
+  "target": "none",
+  "block": 9,
+  "blood": 1,
+  "pool": "bind"
+ },
+ "prigovor": {
+  "ru": "Наговор",
+  "en": "Spell of Binding",
+  "cost": 2,
+  "target": "part",
+  "dmg": 8,
+  "mat": "salt",
+  "poison": 3,
+  "pool": "bind"
+ },
+ "molitva": {
+  "ru": "Молитва",
+  "en": "Prayer",
+  "cost": 1,
+  "target": "none",
+  "dmg": 3,
+  "prayer": 3,
+  "pool": "inq"
+ },
+ "post": {
+  "ru": "Пост",
+  "en": "Fast",
+  "cost": 1,
+  "target": "none",
+  "block": 6,
+  "faith": 1,
+  "pool": "inq"
+ },
+ "svecha": {
+  "ru": "Свеча",
+  "en": "Candle",
+  "cost": 1,
+  "target": "none",
+  "reveal": 1,
+  "faith": 1,
+  "draw": 1,
+  "pool": "inq"
+ },
+ "kropilo": {
+  "ru": "Кропило",
+  "en": "Aspergillum",
+  "cost": 1,
+  "target": "all",
+  "dmg": 3,
+  "mat": "salt",
+  "pool": "inq"
+ },
+ "anafema": {
+  "ru": "Анафема",
+  "en": "Anathema",
+  "cost": 2,
+  "target": "none",
+  "dmg": 4,
+  "prayer": 5,
+  "exhaust": 1,
+  "pool": "inq"
+ },
+ "terpenie": {
+  "ru": "Терпение",
+  "en": "Patience",
+  "cost": 1,
+  "target": "none",
+  "block": 9,
+  "pool": "inq"
+ },
+ "obet": {
+  "ru": "Обет",
+  "en": "Vow",
+  "cost": 1,
+  "target": "none",
+  "power_next": 1,
+  "faith": 1,
+  "pool": "inq"
+ },
+ "plet": {
+  "ru": "Плеть",
+  "en": "Scourge",
+  "cost": 1,
+  "target": "any",
+  "dmg": 6,
+  "mat": "silver",
+  "pool": "inq"
+ },
+ "koster": {
+  "ru": "Костёр",
+  "en": "Pyre",
+  "cost": 2,
+  "target": "any",
+  "dmg": 11,
+  "mat": "fire",
+  "faith": 1,
+  "pool": "inq"
+ },
+ "set_serebr": {
+  "ru": "Серебряная сеть",
+  "en": "Silver Net",
+  "cost": 1,
+  "target": "part",
+  "dmg": 3,
+  "mat": "silver",
+  "mark": 2,
+  "pool": "common"
+ },
+ "voda_svyat": {
+  "ru": "Святая вода",
+  "en": "Holy Water",
+  "cost": 1,
+  "target": "any",
+  "dmg": 4,
+  "mat": "salt",
+  "strip": 1,
+  "pool": "common"
+ },
+ "strela_ogon": {
+  "ru": "Огненная стрела",
+  "en": "Fire Arrow",
+  "cost": 2,
+  "target": "any",
+  "dmg": 9,
+  "mat": "fire",
+  "draw": 1,
+  "pool": "common"
+ },
+ "klin": {
+  "ru": "Осиновый клин",
+  "en": "Aspen Wedge",
+  "cost": 1,
+  "target": "part",
+  "dmg": 7,
+  "mat": "aspen",
+  "execute": 1,
+  "pool": "common"
+ },
+ "rogatina": {
+  "ru": "Рогатина",
+  "en": "Boar Spear",
+  "cost": 2,
+  "target": "any",
+  "dmg": 12,
+  "mat": "iron",
+  "keep_natisk": 1,
+  "pool": "common"
+ },
+ "kremen": {
+  "ru": "Кремень",
+  "en": "Flint",
+  "cost": 0,
+  "target": "none",
+  "coat": "fire",
+  "exhaust": 1,
+  "pool": "common"
+ },
+ "volchiy_kapkan": {
+  "ru": "Волчья яма",
+  "en": "Wolf Pit",
+  "cost": 1,
+  "target": "part",
+  "trap": {
+   "dmg": 6,
+   "mat": "iron"
+  },
+  "pool": "common"
+ },
+ "chesnok": {
+  "ru": "Чеснок",
+  "en": "Garlic",
+  "cost": 1,
+  "target": "part",
+  "dmg": 3,
+  "mat": "aspen",
+  "poison": 3,
+  "pool": "common"
+ },
+ "oborona": {
+  "ru": "Глухая оборона",
+  "en": "Dug In",
+  "cost": 2,
+  "target": "none",
+  "block": 14,
+  "pool": "common"
+ },
+ "dorozhka": {
+  "ru": "Соляная дорожка",
+  "en": "Salt Line",
+  "cost": 1,
+  "target": "none",
+  "block": 4,
+  "trap_all": 2,
+  "pool": "common"
+ }
+}

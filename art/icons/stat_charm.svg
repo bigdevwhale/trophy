@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <defs><linearGradient id="enamel" x1="0%" y1="0%" x2="35%" y2="100%"><stop stop-color="#bde6c8"/><stop offset=".46" stop-color="#338879"/><stop offset="1" stop-color="#174343"/></linearGradient></defs>
+  <g stroke-linejoin="round" fill="#30201a" stroke="#30201a" stroke-width="7"><circle cx="32" cy="10" r="6"/></g>
+  <g stroke-linejoin="round" fill="url(#enamel)" stroke="#eac388" stroke-width="3"><circle cx="32" cy="10" r="6" fill="none"/><path d="M32 13L53 33L32 59L11 33Z"/><path d="M32 21L44 33L32 49L20 33Z" fill="#1e5049" stroke="#ffdb8d" stroke-width="2"/><path d="M32 22L38 33L32 45L26 33Z" fill="#aeefca" stroke="none"/></g>
+</svg>

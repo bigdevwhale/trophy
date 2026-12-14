@@ -1,0 +1,5240 @@
+{
+ "bodies": {
+  "rusalka": {
+   "shoulder_l": [
+    0.212,
+    0.195
+   ],
+   "shoulder_r": [
+    0.868,
+    0.195
+   ],
+   "head": [
+    0.54,
+    0.04
+   ],
+   "brow": [
+    0.54,
+    0.065
+   ],
+   "face_up": [
+    0.54,
+    0.1
+   ],
+   "face": [
+    0.54,
+    0.12
+   ],
+   "neck": [
+    0.54,
+    0.165
+   ],
+   "back": [
+    0.54,
+    0.21
+   ],
+   "chest": [
+    0.54,
+    0.275
+   ],
+   "belly": [
+    0.54,
+    0.405
+   ],
+   "waist": [
+    0.54,
+    0.445
+   ],
+   "hips": [
+    0.54,
+    0.5
+   ],
+   "hip_l": [
+    0.281,
+    0.47
+   ],
+   "hip_r": [
+    0.799,
+    0.47
+   ],
+   "shoulder_w": 0.656,
+   "size": [
+    345,
+    887
+   ]
+  },
+  "vodyanoy": {
+   "shoulder_l": [
+    0.162,
+    0.225
+   ],
+   "shoulder_r": [
+    0.878,
+    0.225
+   ],
+   "head": [
+    0.52,
+    0.04
+   ],
+   "brow": [
+    0.52,
+    0.065
+   ],
+   "face_up": [
+    0.52,
+    0.1
+   ],
+   "face": [
+    0.52,
+    0.12
+   ],
+   "neck": [
+    0.52,
+    0.195
+   ],
+   "back": [
+    0.52,
+    0.24
+   ],
+   "chest": [
+    0.52,
+    0.305
+   ],
+   "belly": [
+    0.52,
+    0.435
+   ],
+   "waist": [
+    0.52,
+    0.475
+   ],
+   "hips": [
+    0.52,
+    0.53
+   ],
+   "hip_l": [
+    0.237,
+    0.5
+   ],
+   "hip_r": [
+    0.803,
+    0.5
+   ],
+   "shoulder_w": 0.716,
+   "size": [
+    365,
+    887
+   ]
+  },
+  "bolotnik": {
+   "shoulder_l": [
+    0.194,
+    0.215
+   ],
+   "shoulder_r": [
+    0.846,
+    0.215
+   ],
+   "head": [
+    0.52,
+    0.04
+   ],
+   "brow": [
+    0.52,
+    0.065
+   ],
+   "face_up": [
+    0.52,
+    0.1
+   ],
+   "face": [
+    0.52,
+    0.12
+   ],
+   "neck": [
+    0.52,
+    0.185
+   ],
+   "back": [
+    0.52,
+    0.23
+   ],
+   "chest": [
+    0.52,
+    0.295
+   ],
+   "belly": [
+    0.52,
+    0.425
+   ],
+   "waist": [
+    0.52,
+    0.465
+   ],
+   "hips": [
+    0.52,
+    0.52
+   ],
+   "hip_l": [
+    0.262,
+    0.49
+   ],
+   "hip_r": [
+    0.778,
+    0.49
+   ],
+   "shoulder_w": 0.652,
+   "size": [
+    340,
+    887
+   ]
+  },
+  "kikimora": {
+   "shoulder_l": [
+    0.252,
+    0.225
+   ],
+   "shoulder_r": [
+    0.748,
+    0.225
+   ],
+   "head": [
+    0.5,
+    0.04
+   ],
+   "brow": [
+    0.5,
+    0.065
+   ],
+   "face_up": [
+    0.5,
+    0.1
+   ],
+   "face": [
+    0.5,
+    0.12
+   ],
+   "neck": [
+    0.5,
+    0.195
+   ],
+   "back": [
+    0.5,
+    0.24
+   ],
+   "chest": [
+    0.5,
+    0.305
+   ],
+   "belly": [
+    0.5,
+    0.435
+   ],
+   "waist": [
+    0.5,
+    0.475
+   ],
+   "hips": [
+    0.5,
+    0.53
+   ],
+   "hip_l": [
+    0.304,
+    0.5
+   ],
+   "hip_r": [
+    0.696,
+    0.5
+   ],
+   "shoulder_w": 0.496,
+   "size": [
+    340,
+    887
+   ]
+  },
+  "shishiga": {
+   "shoulder_l": [
+    0.182,
+    0.245
+   ],
+   "shoulder_r": [
+    0.818,
+    0.245
+   ],
+   "head": [
+    0.5,
+    0.04
+   ],
+   "brow": [
+    0.5,
+    0.065
+   ],
+   "face_up": [
+    0.5,
+    0.1
+   ],
+   "face": [
+    0.5,
+    0.12
+   ],
+   "neck": [
+    0.5,
+    0.215
+   ],
+   "back": [
+    0.5,
+    0.26
+   ],
+   "chest": [
+    0.5,
+    0.325
+   ],
+   "belly": [
+    0.5,
+    0.455
+   ],
+   "waist": [
+    0.5,
+    0.495
+   ],
+   "hips": [
+    0.5,
+    0.55
+   ],
+   "hip_l": [
+    0.249,
+    0.52
+   ],
+   "hip_r": [
+    0.751,
+    0.52
+   ],
+   "shoulder_w": 0.636,
+   "size": [
+    384,
+    887
+   ]
+  },
+  "moroznik": {
+   "shoulder_l": [
+    0.17,
+    0.215
+   ],
+   "shoulder_r": [
+    0.81,
+    0.215
+   ],
+   "head": [
+    0.49,
+    0.04
+   ],
+   "brow": [
+    0.49,
+    0.065
+   ],
+   "face_up": [
+    0.49,
+    0.1
+   ],
+   "face": [
+    0.49,
+    0.12
+   ],
+   "neck": [
+    0.49,
+    0.185
+   ],
+   "back": [
+    0.49,
+    0.23
+   ],
+   "chest": [
+    0.49,
+    0.295
+   ],
+   "belly": [
+    0.49,
+    0.425
+   ],
+   "waist": [
+    0.49,
+    0.465
+   ],
+   "hips": [
+    0.49,
+    0.52
+   ],
+   "hip_l": [
+    0.237,
+    0.49
+   ],
+   "hip_r": [
+    0.743,
+    0.49
+   ],
+   "shoulder_w": 0.64,
+   "size": [
+    346,
+    887
+   ]
+  },
+  "bannik": {
+   "shoulder_l": [
+    0.146,
+    0.24
+   ],
+   "shoulder_r": [
+    0.854,
+    0.24
+   ],
+   "head": [
+    0.5,
+    0.04
+   ],
+   "brow": [
+    0.5,
+    0.065
+   ],
+   "face_up": [
+    0.5,
+    0.1
+   ],
+   "face": [
+    0.5,
+    0.12
+   ],
+   "neck": [
+    0.5,
+    0.21
+   ],
+   "back": [
+    0.5,
+    0.255
+   ],
+   "chest": [
+    0.5,
+    0.32
+   ],
+   "belly": [
+    0.5,
+    0.45
+   ],
+   "waist": [
+    0.5,
+    0.49
+   ],
+   "hips": [
+    0.5,
+    0.545
+   ],
+   "hip_l": [
+    0.22,
+    0.515
+   ],
+   "hip_r": [
+    0.78,
+    0.515
+   ],
+   "shoulder_w": 0.708,
+   "size": [
+    357,
+    887
+   ]
+  },
+  "poludnitsa": {
+   "shoulder_l": [
+    0.24,
+    0.22
+   ],
+   "shoulder_r": [
+    0.75,
+    0.22
+   ],
+   "head": [
+    0.495,
+    0.04
+   ],
+   "brow": [
+    0.495,
+    0.065
+   ],
+   "face_up": [
+    0.495,
+    0.1
+   ],
+   "face": [
+    0.495,
+    0.12
+   ],
+   "neck": [
+    0.495,
+    0.19
+   ],
+   "back": [
+    0.495,
+    0.235
+   ],
+   "chest": [
+    0.495,
+    0.3
+   ],
+   "belly": [
+    0.495,
+    0.43
+   ],
+   "waist": [
+    0.495,
+    0.47
+   ],
+   "hips": [
+    0.495,
+    0.525
+   ],
+   "hip_l": [
+    0.294,
+    0.495
+   ],
+   "hip_r": [
+    0.696,
+    0.495
+   ],
+   "shoulder_w": 0.51,
+   "size": [
+    356,
+    887
+   ]
+  },
+  "mora": {
+   "shoulder_l": [
+    0.223,
+    0.195
+   ],
+   "shoulder_r": [
+    0.777,
+    0.195
+   ],
+   "head": [
+    0.5,
+    0.04
+   ],
+   "brow": [
+    0.5,
+    0.065
+   ],
+   "face_up": [
+    0.5,
+    0.1
+   ],
+   "face": [
+    0.5,
+    0.12
+   ],
+   "neck": [
+    0.5,
+    0.165
+   ],
+   "back": [
+    0.5,
+    0.21
+   ],
+   "chest": [
+    0.5,
+    0.275
+   ],
+   "belly": [
+    0.5,
+    0.405
+   ],
+   "waist": [
+    0.5,
+    0.445
+   ],
+   "hips": [
+    0.5,
+    0.5
+   ],
+   "hip_l": [
+    0.281,
+    0.47
+   ],
+   "hip_r": [
+    0.719,
+    0.47
+   ],
+   "shoulder_w": 0.554,
+   "size": [
+    328,
+    887
+   ]
+  },
+  "domovoy": {
+   "shoulder_l": [
+    0.21,
+    0.28
+   ],
+   "shoulder_r": [
+    0.91,
+    0.28
+   ],
+   "head": [
+    0.56,
+    0.04
+   ],
+   "brow": [
+    0.56,
+    0.065
+   ],
+   "face_up": [
+    0.56,
+    0.1
+   ],
+   "face": [
+    0.56,
+    0.12
+   ],
+   "neck": [
+    0.56,
+    0.25
+   ],
+   "back": [
+    0.56,
+    0.295
+   ],
+   "chest": [
+    0.56,
+    0.36
+   ],
+   "belly": [
+    0.56,
+    0.49
+   ],
+   "waist": [
+    0.56,
+    0.53
+   ],
+   "hips": [
+    0.56,
+    0.585
+   ],
+   "hip_l": [
+    0.284,
+    0.555
+   ],
+   "hip_r": [
+    0.837,
+    0.555
+   ],
+   "shoulder_w": 0.7,
+   "size": [
+    387,
+    887
+   ]
+  },
+  "barynya": {
+   "shoulder_l": [
+    0.3558,
+    0.2245
+   ],
+   "shoulder_r": [
+    0.6316,
+    0.2245
+   ],
+   "head": [
+    0.4937,
+    0.03
+   ],
+   "brow": [
+    0.4937,
+    0.045
+   ],
+   "face_up": [
+    0.4937,
+    0.06
+   ],
+   "face": [
+    0.4937,
+    0.085
+   ],
+   "neck": [
+    0.4937,
+    0.1945
+   ],
+   "back": [
+    0.4937,
+    0.2445
+   ],
+   "chest": [
+    0.4937,
+    0.3045
+   ],
+   "belly": [
+    0.4937,
+    0.4245
+   ],
+   "waist": [
+    0.5283,
+    0.4645
+   ],
+   "hips": [
+    0.4937,
+    0.5145
+   ],
+   "hip_l": [
+    0.4676,
+    0.5
+   ],
+   "hip_r": [
+    0.5199,
+    0.5
+   ],
+   "shoulder_w": 0.2965,
+   "size": [
+    715,
+    1100
+   ]
+  },
+  "changeling": {
+   "shoulder_l": [
+    0.0475,
+    0.1891
+   ],
+   "shoulder_r": [
+    0.9233,
+    0.1891
+   ],
+   "head": [
+    0.5097,
+    0.03
+   ],
+   "brow": [
+    0.5097,
+    0.045
+   ],
+   "face_up": [
+    0.5097,
+    0.06
+   ],
+   "face": [
+    0.5097,
+    0.085
+   ],
+   "neck": [
+    0.5097,
+    0.1591
+   ],
+   "back": [
+    0.5097,
+    0.2091
+   ],
+   "chest": [
+    0.5097,
+    0.2691
+   ],
+   "belly": [
+    0.5097,
+    0.3891
+   ],
+   "waist": [
+    0.6299,
+    0.4291
+   ],
+   "hips": [
+    0.5097,
+    0.4791
+   ],
+   "hip_l": [
+    0.4189,
+    0.5
+   ],
+   "hip_r": [
+    0.6005,
+    0.5
+   ],
+   "shoulder_w": 0.9417,
+   "size": [
+    206,
+    1100
+   ]
+  },
+  "dead": {
+   "shoulder_l": [
+    0.0743,
+    0.1982
+   ],
+   "shoulder_r": [
+    0.9385,
+    0.1982
+   ],
+   "head": [
+    0.5273,
+    0.03
+   ],
+   "brow": [
+    0.5273,
+    0.045
+   ],
+   "face_up": [
+    0.5273,
+    0.06
+   ],
+   "face": [
+    0.5273,
+    0.085
+   ],
+   "neck": [
+    0.5273,
+    0.1682
+   ],
+   "back": [
+    0.5273,
+    0.2182
+   ],
+   "chest": [
+    0.5273,
+    0.2782
+   ],
+   "belly": [
+    0.5273,
+    0.3982
+   ],
+   "waist": [
+    0.6069,
+    0.4382
+   ],
+   "hips": [
+    0.5273,
+    0.4882
+   ],
+   "hip_l": [
+    0.4672,
+    0.5
+   ],
+   "hip_r": [
+    0.5875,
+    0.5
+   ],
+   "shoulder_w": 0.9293,
+   "size": [
+    311,
+    1100
+   ]
+  },
+  "drowned": {
+   "shoulder_l": [
+    0.0449,
+    0.19
+   ],
+   "shoulder_r": [
+    0.9515,
+    0.19
+   ],
+   "head": [
+    0.4839,
+    0.03
+   ],
+   "brow": [
+    0.4839,
+    0.045
+   ],
+   "face_up": [
+    0.4839,
+    0.06
+   ],
+   "face": [
+    0.4839,
+    0.085
+   ],
+   "neck": [
+    0.4839,
+    0.16
+   ],
+   "back": [
+    0.4839,
+    0.21
+   ],
+   "chest": [
+    0.4839,
+    0.27
+   ],
+   "belly": [
+    0.4839,
+    0.39
+   ],
+   "waist": [
+    0.5726,
+    0.43
+   ],
+   "hips": [
+    0.4839,
+    0.48
+   ],
+   "hip_l": [
+    0.4168,
+    0.5
+   ],
+   "hip_r": [
+    0.5509,
+    0.5
+   ],
+   "shoulder_w": 0.9749,
+   "size": [
+    279,
+    1100
+   ]
+  },
+  "hozyain": {
+   "shoulder_l": [
+    0.1081,
+    0.1136
+   ],
+   "shoulder_r": [
+    0.8937,
+    0.1136
+   ],
+   "head": [
+    0.4893,
+    0.03
+   ],
+   "brow": [
+    0.4893,
+    0.045
+   ],
+   "face_up": [
+    0.4893,
+    0.06
+   ],
+   "face": [
+    0.4893,
+    0.085
+   ],
+   "neck": [
+    0.4893,
+    0.0836
+   ],
+   "back": [
+    0.4893,
+    0.1336
+   ],
+   "chest": [
+    0.4893,
+    0.1936
+   ],
+   "belly": [
+    0.4893,
+    0.3136
+   ],
+   "waist": [
+    0.5335,
+    0.3536
+   ],
+   "hips": [
+    0.4893,
+    0.4036
+   ],
+   "hip_l": [
+    0.4559,
+    0.5
+   ],
+   "hip_r": [
+    0.5227,
+    0.5
+   ],
+   "shoulder_w": 0.8446,
+   "size": [
+    560,
+    1100
+   ]
+  },
+  "imp": {
+   "shoulder_l": [
+    0.057,
+    0.1836
+   ],
+   "shoulder_r": [
+    0.9508,
+    0.1836
+   ],
+   "head": [
+    0.4981,
+    0.03
+   ],
+   "brow": [
+    0.4981,
+    0.045
+   ],
+   "face_up": [
+    0.4981,
+    0.06
+   ],
+   "face": [
+    0.4981,
+    0.085
+   ],
+   "neck": [
+    0.4981,
+    0.1536
+   ],
+   "back": [
+    0.4981,
+    0.2036
+   ],
+   "chest": [
+    0.4981,
+    0.2636
+   ],
+   "belly": [
+    0.4981,
+    0.3836
+   ],
+   "waist": [
+    0.5944,
+    0.4236
+   ],
+   "hips": [
+    0.4981,
+    0.4736
+   ],
+   "hip_l": [
+    0.4253,
+    0.5
+   ],
+   "hip_r": [
+    0.5708,
+    0.5
+   ],
+   "shoulder_w": 0.9611,
+   "size": [
+    257,
+    1100
+   ]
+  },
+  "leshy": {
+   "shoulder_l": [
+    0.0697,
+    0.1945
+   ],
+   "shoulder_r": [
+    0.9562,
+    0.1945
+   ],
+   "head": [
+    0.5117,
+    0.03
+   ],
+   "brow": [
+    0.5117,
+    0.045
+   ],
+   "face_up": [
+    0.5117,
+    0.06
+   ],
+   "face": [
+    0.5117,
+    0.085
+   ],
+   "neck": [
+    0.5117,
+    0.1645
+   ],
+   "back": [
+    0.5117,
+    0.2145
+   ],
+   "chest": [
+    0.5117,
+    0.2745
+   ],
+   "belly": [
+    0.5117,
+    0.3945
+   ],
+   "waist": [
+    0.576,
+    0.4345
+   ],
+   "hips": [
+    0.5117,
+    0.4845
+   ],
+   "hip_l": [
+    0.4631,
+    0.5
+   ],
+   "hip_r": [
+    0.5603,
+    0.5
+   ],
+   "shoulder_w": 0.9532,
+   "size": [
+    385,
+    1100
+   ]
+  },
+  "matka": {
+   "shoulder_l": [
+    0.2403,
+    0.2173
+   ],
+   "shoulder_r": [
+    0.8162,
+    0.2173
+   ],
+   "head": [
+    0.5283,
+    0.03
+   ],
+   "brow": [
+    0.5283,
+    0.045
+   ],
+   "face_up": [
+    0.5283,
+    0.06
+   ],
+   "face": [
+    0.5283,
+    0.085
+   ],
+   "neck": [
+    0.5283,
+    0.1873
+   ],
+   "back": [
+    0.5283,
+    0.2373
+   ],
+   "chest": [
+    0.5283,
+    0.2973
+   ],
+   "belly": [
+    0.5283,
+    0.4173
+   ],
+   "waist": [
+    0.5891,
+    0.4573
+   ],
+   "hips": [
+    0.5283,
+    0.5073
+   ],
+   "hip_l": [
+    0.4823,
+    0.5
+   ],
+   "hip_r": [
+    0.5742,
+    0.5
+   ],
+   "shoulder_w": 0.6192,
+   "size": [
+    407,
+    1100
+   ]
+  },
+  "miller": {
+   "shoulder_l": [
+    0.0432,
+    0.18
+   ],
+   "shoulder_r": [
+    0.9539,
+    0.18
+   ],
+   "head": [
+    0.4734,
+    0.03
+   ],
+   "brow": [
+    0.4734,
+    0.045
+   ],
+   "face_up": [
+    0.4734,
+    0.06
+   ],
+   "face": [
+    0.4734,
+    0.085
+   ],
+   "neck": [
+    0.4734,
+    0.15
+   ],
+   "back": [
+    0.4734,
+    0.2
+   ],
+   "chest": [
+    0.4734,
+    0.26
+   ],
+   "belly": [
+    0.4734,
+    0.38
+   ],
+   "waist": [
+    0.5466,
+    0.42
+   ],
+   "hips": [
+    0.4734,
+    0.47
+   ],
+   "hip_l": [
+    0.418,
+    0.5
+   ],
+   "hip_r": [
+    0.5287,
+    0.5
+   ],
+   "shoulder_w": 0.9793,
+   "size": [
+    338,
+    1100
+   ]
+  },
+  "nyanka": {
+   "shoulder_l": [
+    0.1828,
+    0.24
+   ],
+   "shoulder_r": [
+    0.8327,
+    0.24
+   ],
+   "head": [
+    0.5016,
+    0.03
+   ],
+   "brow": [
+    0.5016,
+    0.045
+   ],
+   "face_up": [
+    0.5016,
+    0.06
+   ],
+   "face": [
+    0.5016,
+    0.085
+   ],
+   "neck": [
+    0.5016,
+    0.21
+   ],
+   "back": [
+    0.5016,
+    0.26
+   ],
+   "chest": [
+    0.5016,
+    0.32
+   ],
+   "belly": [
+    0.5016,
+    0.44
+   ],
+   "waist": [
+    0.5784,
+    0.48
+   ],
+   "hips": [
+    0.5016,
+    0.53
+   ],
+   "hip_l": [
+    0.4435,
+    0.5
+   ],
+   "hip_r": [
+    0.5596,
+    0.5
+   ],
+   "shoulder_w": 0.6988,
+   "size": [
+    322,
+    1100
+   ]
+  },
+  "shinkar": {
+   "shoulder_l": [
+    0.073,
+    0.1991
+   ],
+   "shoulder_r": [
+    0.9446,
+    0.1991
+   ],
+   "head": [
+    0.5088,
+    0.03
+   ],
+   "brow": [
+    0.5088,
+    0.045
+   ],
+   "face_up": [
+    0.5088,
+    0.06
+   ],
+   "face": [
+    0.5088,
+    0.085
+   ],
+   "neck": [
+    0.5088,
+    0.1691
+   ],
+   "back": [
+    0.5088,
+    0.2191
+   ],
+   "chest": [
+    0.5088,
+    0.2791
+   ],
+   "belly": [
+    0.5088,
+    0.3991
+   ],
+   "waist": [
+    0.571,
+    0.4391
+   ],
+   "hips": [
+    0.5088,
+    0.4891
+   ],
+   "hip_l": [
+    0.4618,
+    0.5
+   ],
+   "hip_r": [
+    0.5558,
+    0.5
+   ],
+   "shoulder_w": 0.9372,
+   "size": [
+    398,
+    1100
+   ]
+  },
+  "spirit": {
+   "shoulder_l": [
+    0.1154,
+    0.2018
+   ],
+   "shoulder_r": [
+    0.9257,
+    0.2018
+   ],
+   "head": [
+    0.5233,
+    0.03
+   ],
+   "brow": [
+    0.5233,
+    0.045
+   ],
+   "face_up": [
+    0.5233,
+    0.06
+   ],
+   "face": [
+    0.5233,
+    0.085
+   ],
+   "neck": [
+    0.5233,
+    0.1718
+   ],
+   "back": [
+    0.5233,
+    0.2218
+   ],
+   "chest": [
+    0.5233,
+    0.2818
+   ],
+   "belly": [
+    0.5233,
+    0.4018
+   ],
+   "waist": [
+    0.5911,
+    0.4418
+   ],
+   "hips": [
+    0.5233,
+    0.4918
+   ],
+   "hip_l": [
+    0.4721,
+    0.5
+   ],
+   "hip_r": [
+    0.5745,
+    0.5
+   ],
+   "shoulder_w": 0.8712,
+   "size": [
+    365,
+    1100
+   ]
+  },
+  "swarm": {
+   "shoulder_l": [
+    0.0442,
+    0.1891
+   ],
+   "shoulder_r": [
+    0.9525,
+    0.1891
+   ],
+   "head": [
+    0.4883,
+    0.03
+   ],
+   "brow": [
+    0.4883,
+    0.045
+   ],
+   "face_up": [
+    0.4883,
+    0.06
+   ],
+   "face": [
+    0.4883,
+    0.085
+   ],
+   "neck": [
+    0.4883,
+    0.1591
+   ],
+   "back": [
+    0.4883,
+    0.2091
+   ],
+   "chest": [
+    0.4883,
+    0.2691
+   ],
+   "belly": [
+    0.4883,
+    0.3891
+   ],
+   "waist": [
+    0.5708,
+    0.4291
+   ],
+   "hips": [
+    0.4883,
+    0.4791
+   ],
+   "hip_l": [
+    0.426,
+    0.5
+   ],
+   "hip_r": [
+    0.5507,
+    0.5
+   ],
+   "shoulder_w": 0.9767,
+   "size": [
+    300,
+    1100
+   ]
+  },
+  "upyr": {
+   "shoulder_l": [
+    0.0475,
+    0.1809
+   ],
+   "shoulder_r": [
+    0.9491,
+    0.1809
+   ],
+   "head": [
+    0.5085,
+    0.03
+   ],
+   "brow": [
+    0.5085,
+    0.045
+   ],
+   "face_up": [
+    0.5085,
+    0.06
+   ],
+   "face": [
+    0.5085,
+    0.085
+   ],
+   "neck": [
+    0.5085,
+    0.1509
+   ],
+   "back": [
+    0.5085,
+    0.2009
+   ],
+   "chest": [
+    0.5085,
+    0.2609
+   ],
+   "belly": [
+    0.5085,
+    0.3809
+   ],
+   "waist": [
+    0.5924,
+    0.4209
+   ],
+   "hips": [
+    0.5085,
+    0.4709
+   ],
+   "hip_l": [
+    0.4451,
+    0.5
+   ],
+   "hip_r": [
+    0.5719,
+    0.5
+   ],
+   "shoulder_w": 0.9695,
+   "size": [
+    295,
+    1100
+   ]
+  },
+  "vozhak": {
+   "shoulder_l": [
+    0.0539,
+    0.2227
+   ],
+   "shoulder_r": [
+    0.9572,
+    0.2227
+   ],
+   "head": [
+    0.4956,
+    0.03
+   ],
+   "brow": [
+    0.4956,
+    0.045
+   ],
+   "face_up": [
+    0.4956,
+    0.06
+   ],
+   "face": [
+    0.4956,
+    0.085
+   ],
+   "neck": [
+    0.4956,
+    0.1927
+   ],
+   "back": [
+    0.4956,
+    0.2427
+   ],
+   "chest": [
+    0.4956,
+    0.3027
+   ],
+   "belly": [
+    0.4956,
+    0.4227
+   ],
+   "waist": [
+    0.5502,
+    0.4627
+   ],
+   "hips": [
+    0.4956,
+    0.5127
+   ],
+   "hip_l": [
+    0.4543,
+    0.5
+   ],
+   "hip_r": [
+    0.5369,
+    0.5
+   ],
+   "shoulder_w": 0.9713,
+   "size": [
+    453,
+    1100
+   ]
+  },
+  "witch": {
+   "shoulder_l": [
+    0.0436,
+    0.1618
+   ],
+   "shoulder_r": [
+    0.9533,
+    0.1618
+   ],
+   "head": [
+    0.4891,
+    0.03
+   ],
+   "brow": [
+    0.4891,
+    0.045
+   ],
+   "face_up": [
+    0.4891,
+    0.06
+   ],
+   "face": [
+    0.4891,
+    0.085
+   ],
+   "neck": [
+    0.4891,
+    0.1318
+   ],
+   "back": [
+    0.4891,
+    0.1818
+   ],
+   "chest": [
+    0.4891,
+    0.2418
+   ],
+   "belly": [
+    0.4891,
+    0.3618
+   ],
+   "waist": [
+    0.5662,
+    0.4018
+   ],
+   "hips": [
+    0.4891,
+    0.4518
+   ],
+   "hip_l": [
+    0.4308,
+    0.5
+   ],
+   "hip_r": [
+    0.5474,
+    0.5
+   ],
+   "shoulder_w": 0.9782,
+   "size": [
+    321,
+    1100
+   ]
+  },
+  "wolf": {
+   "shoulder_l": [
+    0.1188,
+    0.1736
+   ],
+   "shoulder_r": [
+    0.91,
+    0.1736
+   ],
+   "head": [
+    0.5052,
+    0.03
+   ],
+   "brow": [
+    0.5052,
+    0.045
+   ],
+   "face_up": [
+    0.5052,
+    0.06
+   ],
+   "face": [
+    0.5052,
+    0.085
+   ],
+   "neck": [
+    0.5052,
+    0.1436
+   ],
+   "back": [
+    0.5052,
+    0.1936
+   ],
+   "chest": [
+    0.5052,
+    0.2536
+   ],
+   "belly": [
+    0.5052,
+    0.3736
+   ],
+   "waist": [
+    0.57,
+    0.4136
+   ],
+   "hips": [
+    0.5052,
+    0.4636
+   ],
+   "hip_l": [
+    0.4563,
+    0.5
+   ],
+   "hip_r": [
+    0.5542,
+    0.5
+   ],
+   "shoulder_w": 0.8508,
+   "size": [
+    382,
+    1100
+   ]
+  },
+  "zvonar": {
+   "shoulder_l": [
+    0.1277,
+    0.1791
+   ],
+   "shoulder_r": [
+    0.8546,
+    0.1791
+   ],
+   "head": [
+    0.5147,
+    0.03
+   ],
+   "brow": [
+    0.5147,
+    0.045
+   ],
+   "face_up": [
+    0.5147,
+    0.06
+   ],
+   "face": [
+    0.5147,
+    0.085
+   ],
+   "neck": [
+    0.5147,
+    0.1491
+   ],
+   "back": [
+    0.5147,
+    0.1991
+   ],
+   "chest": [
+    0.5147,
+    0.2591
+   ],
+   "belly": [
+    0.5147,
+    0.3791
+   ],
+   "waist": [
+    0.5878,
+    0.4191
+   ],
+   "hips": [
+    0.5147,
+    0.4691
+   ],
+   "hip_l": [
+    0.4596,
+    0.5
+   ],
+   "hip_r": [
+    0.5699,
+    0.5
+   ],
+   "shoulder_w": 0.7817,
+   "size": [
+    339,
+    1100
+   ]
+  }
+ },
+ "parts": {
+  "rusalka_crown": {
+   "slot": "brow",
+   "size": 0.13,
+   "attach": [
+    0.5,
+    0.58
+   ],
+   "layer": "front"
+  },
+  "rusalka_comb": {
+   "slot": "shoulder_l",
+   "size": 0.11,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "rusalka_braid": {
+   "slot": "shoulder_r",
+   "size": 0.17,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "rusalka_shell": {
+   "slot": "chest",
+   "size": 0.13,
+   "attach": [
+    0.5,
+    0.5
+   ],
+   "layer": "front"
+  },
+  "rusalka_sash": {
+   "slot": "belly",
+   "size": 0.17,
+   "attach": [
+    0.5,
+    0.5
+   ],
+   "layer": "front"
+  },
+  "rusalka_net": {
+   "slot": "hip_l",
+   "size": 0.18,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "vodyanoy_fin": {
+   "slot": "head",
+   "size": 0.15,
+   "attach": [
+    0.5,
+    0.83
+   ],
+   "layer": "front"
+  },
+  "vodyanoy_gills": {
+   "slot": "neck",
+   "size": 0.14,
+   "attach": [
+    0.5,
+    0.5
+   ],
+   "layer": "front"
+  },
+  "vodyanoy_coin": {
+   "slot": "hip_l",
+   "size": 0.1,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "vodyanoy_scales": {
+   "slot": "chest",
+   "size": 0.17,
+   "attach": [
+    0.5,
+    0.5
+   ],
+   "layer": "front"
+  },
+  "vodyanoy_anchor": {
+   "slot": "hip_r",
+   "size": 0.18,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "vodyanoy_trap": {
+   "slot": "shoulder_l",
+   "size": 0.14,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "bolotnik_reeds": {
+   "slot": "shoulder_l",
+   "size": 0.16,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "bolotnik_toad": {
+   "slot": "shoulder_r",
+   "size": 0.13,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "bolotnik_jug": {
+   "slot": "hip_r",
+   "size": 0.15,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "bolotnik_peat": {
+   "slot": "chest",
+   "size": 0.18,
+   "attach": [
+    0.5,
+    0.5
+   ],
+   "layer": "front"
+  },
+  "bolotnik_lamp": {
+   "slot": "hip_l",
+   "size": 0.15,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "bolotnik_roots": {
+   "slot": "belly",
+   "size": 0.17,
+   "attach": [
+    0.5,
+    0.5
+   ],
+   "layer": "front"
+  },
+  "kikimora_spindle": {
+   "slot": "shoulder_r",
+   "size": 0.16,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "kikimora_shuttle": {
+   "slot": "waist",
+   "size": 0.13,
+   "attach": [
+    0.5,
+    0.5
+   ],
+   "layer": "front"
+  },
+  "kikimora_wing": {
+   "slot": "shoulder_l",
+   "size": 0.19,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "kikimora_tow": {
+   "slot": "chest",
+   "size": 0.15,
+   "attach": [
+    0.5,
+    0.5
+   ],
+   "layer": "front"
+  },
+  "kikimora_keys": {
+   "slot": "hip_r",
+   "size": 0.14,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "kikimora_doll": {
+   "slot": "hip_l",
+   "size": 0.15,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "shishiga_skull": {
+   "slot": "face",
+   "size": 0.12,
+   "attach": [
+    0.5,
+    0.5
+   ],
+   "layer": "front"
+  },
+  "shishiga_eye": {
+   "slot": "chest",
+   "size": 0.12,
+   "attach": [
+    0.5,
+    0.5
+   ],
+   "layer": "front"
+  },
+  "shishiga_mane": {
+   "slot": "shoulder_r",
+   "size": 0.17,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "shishiga_cone": {
+   "slot": "hip_l",
+   "size": 0.13,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "shishiga_claw": {
+   "slot": "hip_r",
+   "size": 0.16,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "shishiga_bur": {
+   "slot": "shoulder_l",
+   "size": 0.14,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "moroznik_crown": {
+   "slot": "head",
+   "size": 0.16,
+   "attach": [
+    0.5,
+    0.83
+   ],
+   "layer": "front"
+  },
+  "moroznik_flake": {
+   "slot": "chest",
+   "size": 0.13,
+   "attach": [
+    0.5,
+    0.5
+   ],
+   "layer": "front"
+  },
+  "moroznik_ice": {
+   "slot": "hip_l",
+   "size": 0.18,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "moroznik_fur": {
+   "slot": "neck",
+   "size": 0.18,
+   "attach": [
+    0.5,
+    0.4
+   ],
+   "layer": "front"
+  },
+  "moroznik_lock": {
+   "slot": "belly",
+   "size": 0.13,
+   "attach": [
+    0.5,
+    0.5
+   ],
+   "layer": "front"
+  },
+  "moroznik_bell": {
+   "slot": "hip_r",
+   "size": 0.12,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "bannik_hat": {
+   "slot": "head",
+   "size": 0.18,
+   "attach": [
+    0.5,
+    0.54
+   ],
+   "layer": "front"
+  },
+  "bannik_whisk": {
+   "slot": "shoulder_l",
+   "size": 0.19,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "bannik_ladle": {
+   "slot": "shoulder_r",
+   "size": 0.15,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "bannik_rock": {
+   "slot": "chest",
+   "size": 0.15,
+   "attach": [
+    0.5,
+    0.5
+   ],
+   "layer": "front"
+  },
+  "bannik_bucket": {
+   "slot": "hip_r",
+   "size": 0.15,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "bannik_towel": {
+   "slot": "hip_l",
+   "size": 0.16,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "poludnitsa_wreath": {
+   "slot": "brow",
+   "size": 0.14,
+   "attach": [
+    0.5,
+    0.56
+   ],
+   "layer": "front"
+  },
+  "poludnitsa_sun": {
+   "slot": "chest",
+   "size": 0.15,
+   "attach": [
+    0.5,
+    0.5
+   ],
+   "layer": "front"
+  },
+  "poludnitsa_veil": {
+   "slot": "face",
+   "size": 0.18,
+   "attach": [
+    0.5,
+    0.5
+   ],
+   "layer": "front"
+  },
+  "poludnitsa_poppy": {
+   "slot": "shoulder_l",
+   "size": 0.12,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "poludnitsa_sheaf": {
+   "slot": "hip_l",
+   "size": 0.18,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "poludnitsa_glass": {
+   "slot": "hip_r",
+   "size": 0.14,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "mora_band": {
+   "slot": "face_up",
+   "size": 0.12,
+   "attach": [
+    0.5,
+    0.5
+   ],
+   "layer": "front"
+  },
+  "mora_moth": {
+   "slot": "chest",
+   "size": 0.16,
+   "attach": [
+    0.5,
+    0.5
+   ],
+   "layer": "front"
+  },
+  "mora_braid": {
+   "slot": "shoulder_r",
+   "size": 0.18,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "mora_mask": {
+   "slot": "face",
+   "size": 0.14,
+   "attach": [
+    0.5,
+    0.5
+   ],
+   "layer": "front"
+  },
+  "mora_moon": {
+   "slot": "hip_l",
+   "size": 0.12,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "mora_knot": {
+   "slot": "hip_r",
+   "size": 0.14,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "domovoy_cap": {
+   "slot": "head",
+   "size": 0.19,
+   "attach": [
+    0.5,
+    0.54
+   ],
+   "layer": "front"
+  },
+  "domovoy_ring": {
+   "slot": "chest",
+   "size": 0.14,
+   "attach": [
+    0.5,
+    0.5
+   ],
+   "layer": "front"
+  },
+  "domovoy_broom": {
+   "slot": "shoulder_l",
+   "size": 0.19,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "domovoy_pouch": {
+   "slot": "hip_l",
+   "size": 0.15,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "domovoy_shoe": {
+   "slot": "shoulder_r",
+   "size": 0.14,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "domovoy_bast": {
+   "slot": "hip_r",
+   "size": 0.15,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front"
+  },
+  "barynya_veil": {
+   "slot": "head",
+   "size": 0.33,
+   "attach": [
+    0.5,
+    0.03
+   ],
+   "layer": "front",
+   "img": [
+    [
+     366,
+     640
+    ]
+   ]
+  },
+  "changeling_cry": {
+   "slot": "waist",
+   "size": 0.14,
+   "attach": [
+    0.5,
+    0.0
+   ],
+   "layer": "front",
+   "img": [
+    [
+     206,
+     640
+    ]
+   ]
+  },
+  "changeling_face": {
+   "slot": "face",
+   "size_w": 0.1,
+   "attach": [
+    0.5,
+    0.45
+   ],
+   "layer": "front",
+   "img": [
+    [
+     526,
+     640
+    ]
+   ]
+  },
+  "changeling_fingers": {
+   "slot": "arms",
+   "pair": true,
+   "size": 0.6,
+   "attach": [
+    0.5,
+    0.03
+   ],
+   "layer": "back",
+   "img": [
+    [
+     101,
+     640
+    ],
+    [
+     102,
+     640
+    ]
+   ]
+  },
+  "changeling_joints": {
+   "slot": "legs",
+   "pair": true,
+   "size": 0.5,
+   "attach": [
+    0.5,
+    0.03
+   ],
+   "layer": "front",
+   "img": [
+    [
+     124,
+     640
+    ],
+    [
+     126,
+     640
+    ]
+   ]
+  },
+  "changeling_skin": {
+   "slot": "chest",
+   "size_w": 0.15,
+   "attach": [
+    0.5,
+    0.45
+   ],
+   "layer": "front",
+   "img": [
+    [
+     629,
+     640
+    ]
+   ]
+  },
+  "changeling_voice": {
+   "slot": "neck",
+   "size": 0.12,
+   "attach": [
+    0.5,
+    0.0
+   ],
+   "layer": "front",
+   "img": [
+    [
+     453,
+     640
+    ]
+   ]
+  },
+  "dead_bell": {
+   "slot": "waist",
+   "size": 0.12,
+   "attach": [
+    0.5,
+    0.0
+   ],
+   "layer": "front",
+   "img": [
+    [
+     279,
+     640
+    ]
+   ]
+  },
+  "dead_gut": {
+   "slot": "belly",
+   "size_w": 0.13,
+   "attach": [
+    0.5,
+    0.5
+   ],
+   "layer": "front",
+   "img": [
+    [
+     444,
+     640
+    ]
+   ]
+  },
+  "dead_hand": {
+   "slot": "arms",
+   "pair": true,
+   "size": 0.5,
+   "attach": [
+    0.5,
+    0.04
+   ],
+   "layer": "back",
+   "img": [
+    [
+     104,
+     640
+    ],
+    [
+     106,
+     640
+    ]
+   ]
+  },
+  "dead_jaw": {
+   "slot": "face",
+   "size_w": 0.1,
+   "attach": [
+    0.5,
+    0.12
+   ],
+   "layer": "front",
+   "img": [
+    [
+     640,
+     469
+    ]
+   ]
+  },
+  "dead_ribs": {
+   "slot": "chest",
+   "size_w": 0.2,
+   "attach": [
+    0.5,
+    0.4
+   ],
+   "layer": "front",
+   "img": [
+    [
+     611,
+     640
+    ]
+   ]
+  },
+  "dead_shroud": {
+   "slot": "head",
+   "size": 0.32,
+   "attach": [
+    0.5,
+    0.03
+   ],
+   "layer": "front",
+   "img": [
+    [
+     433,
+     640
+    ]
+   ]
+  },
+  "drowned_arms": {
+   "slot": "arms",
+   "pair": true,
+   "size": 0.5,
+   "attach": [
+    0.5,
+    0.04
+   ],
+   "layer": "back",
+   "img": [
+    [
+     103,
+     640
+    ],
+    [
+     103,
+     640
+    ]
+   ]
+  },
+  "drowned_belly": {
+   "slot": "belly",
+   "size_w": 0.13,
+   "attach": [
+    0.5,
+    0.5
+   ],
+   "layer": "front",
+   "img": [
+    [
+     566,
+     640
+    ]
+   ]
+  },
+  "drowned_hair": {
+   "slot": "head",
+   "size": 0.3,
+   "attach": [
+    0.5,
+    0.03
+   ],
+   "layer": "front",
+   "img": [
+    [
+     329,
+     640
+    ]
+   ]
+  },
+  "drowned_lungs": {
+   "slot": "chest",
+   "size_w": 0.15,
+   "attach": [
+    0.5,
+    0.45
+   ],
+   "layer": "front",
+   "img": [
+    [
+     640,
+     601
+    ]
+   ]
+  },
+  "drowned_shells": {
+   "slot": "shoulder_r",
+   "size_w": 0.17,
+   "attach": [
+    0.4,
+    0.3
+   ],
+   "layer": "front",
+   "img": [
+    [
+     603,
+     640
+    ]
+   ]
+  },
+  "drowned_tail": {
+   "slot": "hips",
+   "size": 0.42,
+   "attach": [
+    0.5,
+    0.02
+   ],
+   "layer": "back",
+   "img": [
+    [
+     156,
+     640
+    ]
+   ]
+  },
+  "hozyain_crown": {
+   "slot": "head",
+   "size_w": 0.5,
+   "attach": [
+    0.5,
+    0.9
+   ],
+   "layer": "back",
+   "img": [
+    [
+     640,
+     385
+    ]
+   ]
+  },
+  "imp_hooves": {
+   "slot": "legs",
+   "pair": true,
+   "size": 0.47,
+   "attach": [
+    0.5,
+    0.03
+   ],
+   "layer": "front",
+   "img": [
+    [
+     132,
+     640
+    ],
+    [
+     134,
+     640
+    ]
+   ]
+  },
+  "imp_horns": {
+   "slot": "head",
+   "size_w": 0.2,
+   "attach": [
+    0.5,
+    0.85
+   ],
+   "layer": "back",
+   "img": [
+    [
+     640,
+     361
+    ]
+   ]
+  },
+  "imp_seal": {
+   "slot": "chest",
+   "size_w": 0.15,
+   "attach": [
+    0.5,
+    0.4
+   ],
+   "layer": "front",
+   "img": [
+    [
+     599,
+     640
+    ]
+   ]
+  },
+  "imp_tail": {
+   "slot": "hips",
+   "size": 0.4,
+   "attach": [
+    0.5,
+    0.02
+   ],
+   "layer": "back",
+   "img": [
+    [
+     85,
+     640
+    ]
+   ]
+  },
+  "imp_tongue": {
+   "slot": "face",
+   "size": 0.15,
+   "attach": [
+    0.5,
+    0.08
+   ],
+   "layer": "front",
+   "img": [
+    [
+     512,
+     639
+    ]
+   ]
+  },
+  "imp_wings": {
+   "slot": "back",
+   "size_w": 0.8,
+   "attach": [
+    0.5,
+    0.8
+   ],
+   "layer": "back",
+   "img": [
+    [
+     640,
+     344
+    ]
+   ]
+  },
+  "leshy_bark": {
+   "slot": "shoulder_r",
+   "size_w": 0.17,
+   "attach": [
+    0.4,
+    0.3
+   ],
+   "layer": "front",
+   "img": [
+    [
+     555,
+     640
+    ]
+   ]
+  },
+  "leshy_beard": {
+   "slot": "face",
+   "size": 0.2,
+   "attach": [
+    0.5,
+    0.05
+   ],
+   "layer": "front",
+   "img": [
+    [
+     388,
+     640
+    ]
+   ]
+  },
+  "leshy_horns": {
+   "slot": "head",
+   "size_w": 0.45,
+   "attach": [
+    0.5,
+    0.92
+   ],
+   "layer": "back",
+   "img": [
+    [
+     640,
+     414
+    ]
+   ]
+  },
+  "leshy_moss": {
+   "slot": "chest",
+   "size_w": 0.15,
+   "attach": [
+    0.5,
+    0.45
+   ],
+   "layer": "front",
+   "img": [
+    [
+     639,
+     640
+    ]
+   ]
+  },
+  "leshy_nest": {
+   "slot": "back",
+   "size_w": 0.4,
+   "attach": [
+    0.5,
+    0.8
+   ],
+   "layer": "back",
+   "img": [
+    [
+     640,
+     393
+    ]
+   ]
+  },
+  "leshy_roots": {
+   "slot": "legs",
+   "pair": true,
+   "size": 0.47,
+   "attach": [
+    0.5,
+    0.03
+   ],
+   "layer": "front",
+   "img": [
+    [
+     136,
+     640
+    ],
+    [
+     138,
+     640
+    ]
+   ]
+  },
+  "matka_comb": {
+   "slot": "back",
+   "size_w": 0.45,
+   "attach": [
+    0.5,
+    0.8
+   ],
+   "layer": "back",
+   "img": [
+    [
+     640,
+     479
+    ]
+   ]
+  },
+  "miller_stone": {
+   "slot": "neck",
+   "size_w": 0.15,
+   "attach": [
+    0.5,
+    0.1
+   ],
+   "layer": "front",
+   "img": [
+    [
+     478,
+     640
+    ]
+   ]
+  },
+  "nyanka_spindle": {
+   "slot": "hip_r",
+   "size": 0.4,
+   "attach": [
+    0.5,
+    0.1
+   ],
+   "layer": "front",
+   "img": [
+    [
+     113,
+     640
+    ]
+   ]
+  },
+  "shinkar_ledger": {
+   "slot": "waist",
+   "size": 0.16,
+   "attach": [
+    0.5,
+    0.0
+   ],
+   "layer": "front",
+   "img": [
+    [
+     321,
+     640
+    ]
+   ]
+  },
+  "spirit_candle": {
+   "slot": "shoulder_r",
+   "size": 0.18,
+   "attach": [
+    0.5,
+    0.95
+   ],
+   "layer": "front",
+   "img": [
+    [
+     164,
+     640
+    ]
+   ]
+  },
+  "spirit_clock": {
+   "slot": "belly",
+   "size": 0.22,
+   "attach": [
+    0.5,
+    0.15
+   ],
+   "layer": "front",
+   "img": [
+    [
+     242,
+     640
+    ]
+   ]
+  },
+  "spirit_cradle": {
+   "slot": "waist",
+   "size": 0.2,
+   "attach": [
+    0.5,
+    0.0
+   ],
+   "layer": "front",
+   "img": [
+    [
+     451,
+     640
+    ]
+   ]
+  },
+  "spirit_door": {
+   "slot": "back",
+   "size": 0.78,
+   "attach": [
+    0.5,
+    0.72
+   ],
+   "layer": "back",
+   "img": [
+    [
+     284,
+     640
+    ]
+   ]
+  },
+  "spirit_mirror": {
+   "slot": "chest",
+   "size_w": 0.12,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front",
+   "img": [
+    [
+     390,
+     640
+    ]
+   ]
+  },
+  "spirit_portrait": {
+   "slot": "face",
+   "size_w": 0.11,
+   "attach": [
+    0.5,
+    0.45
+   ],
+   "layer": "front",
+   "img": [
+    [
+     471,
+     640
+    ]
+   ]
+  },
+  "swarm_carapace": {
+   "slot": "shoulder_r",
+   "size_w": 0.17,
+   "attach": [
+    0.4,
+    0.3
+   ],
+   "layer": "front",
+   "img": [
+    [
+     383,
+     639
+    ]
+   ]
+  },
+  "swarm_larvae": {
+   "slot": "belly",
+   "size_w": 0.14,
+   "attach": [
+    0.5,
+    0.5
+   ],
+   "layer": "front",
+   "img": [
+    [
+     619,
+     640
+    ]
+   ]
+  },
+  "swarm_mandibles": {
+   "slot": "face",
+   "size_w": 0.11,
+   "attach": [
+    0.5,
+    0.2
+   ],
+   "layer": "front",
+   "img": [
+    [
+     640,
+     593
+    ]
+   ]
+  },
+  "swarm_sting": {
+   "slot": "hips",
+   "size": 0.38,
+   "attach": [
+    0.5,
+    0.02
+   ],
+   "layer": "back",
+   "img": [
+    [
+     250,
+     640
+    ]
+   ]
+  },
+  "swarm_web": {
+   "slot": "neck",
+   "size_w": 0.32,
+   "attach": [
+    0.5,
+    0.3
+   ],
+   "layer": "front",
+   "img": [
+    [
+     640,
+     426
+    ]
+   ]
+  },
+  "swarm_wings": {
+   "slot": "back",
+   "size_w": 0.75,
+   "attach": [
+    0.5,
+    0.8
+   ],
+   "layer": "back",
+   "img": [
+    [
+     640,
+     419
+    ]
+   ]
+  },
+  "upyr_fangs": {
+   "slot": "face",
+   "size_w": 0.1,
+   "attach": [
+    0.5,
+    0.15
+   ],
+   "layer": "front",
+   "img": [
+    [
+     640,
+     444
+    ]
+   ]
+  },
+  "upyr_gaze": {
+   "slot": "brow",
+   "size_w": 0.12,
+   "attach": [
+    0.5,
+    0.5
+   ],
+   "layer": "front",
+   "img": [
+    [
+     640,
+     155
+    ]
+   ]
+  },
+  "upyr_hand": {
+   "slot": "arms",
+   "pair": true,
+   "size": 0.5,
+   "attach": [
+    0.5,
+    0.04
+   ],
+   "layer": "back",
+   "img": [
+    [
+     114,
+     640
+    ],
+    [
+     116,
+     640
+    ]
+   ]
+  },
+  "upyr_heart": {
+   "slot": "chest",
+   "size_w": 0.15,
+   "attach": [
+    0.5,
+    0.45
+   ],
+   "layer": "front",
+   "img": [
+    [
+     640,
+     596
+    ]
+   ]
+  },
+  "upyr_membrane": {
+   "slot": "neck",
+   "size_w": 0.3,
+   "attach": [
+    0.5,
+    0.4
+   ],
+   "layer": "front",
+   "img": [
+    [
+     640,
+     367
+    ]
+   ]
+  },
+  "upyr_wings": {
+   "slot": "back",
+   "size_w": 0.85,
+   "attach": [
+    0.5,
+    0.8
+   ],
+   "layer": "back",
+   "img": [
+    [
+     640,
+     314
+    ]
+   ]
+  },
+  "vozhak_pelt": {
+   "slot": "neck",
+   "size_w": 0.42,
+   "attach": [
+    0.5,
+    0.3
+   ],
+   "layer": "front",
+   "img": [
+    [
+     584,
+     640
+    ]
+   ]
+  },
+  "wings_upyr": {
+   "slot": "back",
+   "size_w": 0.8,
+   "attach": [
+    0.5,
+    0.8
+   ],
+   "layer": "back",
+   "img": [
+    [
+     640,
+     312
+    ]
+   ]
+  },
+  "witch_braid": {
+   "slot": "head",
+   "size": 0.42,
+   "attach": [
+    0.5,
+    0.02
+   ],
+   "layer": "front",
+   "img": [
+    [
+     114,
+     640
+    ]
+   ]
+  },
+  "witch_doll": {
+   "slot": "waist",
+   "size": 0.13,
+   "attach": [
+    0.5,
+    0.0
+   ],
+   "layer": "front",
+   "img": [
+    [
+     323,
+     640
+    ]
+   ]
+  },
+  "witch_eye": {
+   "slot": "brow",
+   "size_w": 0.06,
+   "attach": [
+    0.5,
+    0.5
+   ],
+   "layer": "front",
+   "img": [
+    [
+     640,
+     462
+    ]
+   ]
+  },
+  "witch_hump": {
+   "slot": "back",
+   "size_w": 0.3,
+   "attach": [
+    0.5,
+    0.8
+   ],
+   "layer": "back",
+   "img": [
+    [
+     640,
+     406
+    ]
+   ]
+  },
+  "witch_leg": {
+   "slot": "hip_r",
+   "size": 0.48,
+   "attach": [
+    0.5,
+    0.02
+   ],
+   "layer": "front",
+   "img": [
+    [
+     100,
+     640
+    ]
+   ]
+  },
+  "witch_tongue": {
+   "slot": "face",
+   "size": 0.15,
+   "attach": [
+    0.5,
+    0.08
+   ],
+   "layer": "front",
+   "img": [
+    [
+     366,
+     640
+    ]
+   ]
+  },
+  "wolf_claws": {
+   "slot": "arms",
+   "pair": true,
+   "size": 0.46,
+   "attach": [
+    0.5,
+    0.05
+   ],
+   "layer": "back",
+   "img": [
+    [
+     162,
+     640
+    ],
+    [
+     169,
+     640
+    ]
+   ]
+  },
+  "wolf_jaw": {
+   "slot": "face",
+   "size_w": 0.1,
+   "attach": [
+    0.5,
+    0.12
+   ],
+   "layer": "front",
+   "img": [
+    [
+     473,
+     640
+    ]
+   ]
+  },
+  "wolf_legs": {
+   "slot": "legs",
+   "pair": true,
+   "size": 0.47,
+   "attach": [
+    0.5,
+    0.03
+   ],
+   "layer": "front",
+   "img": [
+    [
+     192,
+     640
+    ],
+    [
+     194,
+     640
+    ]
+   ]
+  },
+  "wolf_nose": {
+   "slot": "face_up",
+   "size_w": 0.075,
+   "attach": [
+    0.5,
+    0.35
+   ],
+   "layer": "front",
+   "img": [
+    [
+     536,
+     640
+    ]
+   ]
+  },
+  "wolf_scruff": {
+   "slot": "neck",
+   "size_w": 0.32,
+   "attach": [
+    0.5,
+    0.3
+   ],
+   "layer": "front",
+   "img": [
+    [
+     640,
+     422
+    ]
+   ]
+  },
+  "wolf_throat": {
+   "slot": "neck",
+   "size_w": 0.16,
+   "attach": [
+    0.5,
+    0.45
+   ],
+   "layer": "front",
+   "img": [
+    [
+     640,
+     360
+    ]
+   ]
+  },
+  "zvonar_bell": {
+   "slot": "neck",
+   "size_w": 0.18,
+   "attach": [
+    0.5,
+    0.1
+   ],
+   "layer": "front",
+   "img": [
+    [
+     500,
+     640
+    ]
+   ]
+  }
+ },
+ "combat": {
+  "rusalka": {
+   "head": [
+    0.27,
+    0.12
+   ],
+   "face": [
+    0.27,
+    0.22
+   ],
+   "neck": [
+    0.29,
+    0.3
+   ],
+   "chest": [
+    0.32,
+    0.4
+   ],
+   "belly": [
+    0.48,
+    0.54
+   ],
+   "hips": [
+    0.65,
+    0.62
+   ],
+   "shoulder_l": [
+    0.17,
+    0.35
+   ],
+   "shoulder_r": [
+    0.42,
+    0.3
+   ],
+   "arms": [
+    0.35,
+    0.8
+   ],
+   "legs": [
+    0.8,
+    0.65
+   ],
+   "back": [
+    0.45,
+    0.3
+   ],
+   "hip_l": [
+    0.55,
+    0.75
+   ],
+   "hip_r": [
+    0.75,
+    0.72
+   ],
+   "brow": [
+    0.27,
+    0.16
+   ],
+   "face_up": [
+    0.27,
+    0.19
+   ],
+   "waist": [
+    0.565,
+    0.58
+   ]
+  },
+  "vodyanoy": {
+   "head": [
+    0.45,
+    0.18
+   ],
+   "face": [
+    0.55,
+    0.35
+   ],
+   "neck": [
+    0.5,
+    0.45
+   ],
+   "chest": [
+    0.5,
+    0.55
+   ],
+   "belly": [
+    0.5,
+    0.63
+   ],
+   "hips": [
+    0.5,
+    0.7
+   ],
+   "shoulder_l": [
+    0.25,
+    0.45
+   ],
+   "shoulder_r": [
+    0.78,
+    0.45
+   ],
+   "arms": [
+    0.3,
+    0.82
+   ],
+   "legs": [
+    0.78,
+    0.8
+   ],
+   "back": [
+    0.62,
+    0.15
+   ],
+   "hip_l": [
+    0.3,
+    0.72
+   ],
+   "hip_r": [
+    0.75,
+    0.72
+   ],
+   "brow": [
+    0.49,
+    0.248
+   ],
+   "face_up": [
+    0.52,
+    0.299
+   ],
+   "waist": [
+    0.5,
+    0.665
+   ]
+  },
+  "bolotnik": {
+   "head": [
+    0.45,
+    0.28
+   ],
+   "face": [
+    0.6,
+    0.43
+   ],
+   "neck": [
+    0.55,
+    0.5
+   ],
+   "chest": [
+    0.5,
+    0.5
+   ],
+   "belly": [
+    0.5,
+    0.6
+   ],
+   "hips": [
+    0.5,
+    0.65
+   ],
+   "shoulder_l": [
+    0.33,
+    0.22
+   ],
+   "shoulder_r": [
+    0.72,
+    0.36
+   ],
+   "arms": [
+    0.2,
+    0.62
+   ],
+   "legs": [
+    0.75,
+    0.82
+   ],
+   "back": [
+    0.5,
+    0.3
+   ],
+   "hip_l": [
+    0.28,
+    0.72
+   ],
+   "hip_r": [
+    0.5,
+    0.75
+   ],
+   "brow": [
+    0.51,
+    0.34
+   ],
+   "face_up": [
+    0.555,
+    0.385
+   ],
+   "waist": [
+    0.5,
+    0.625
+   ]
+  },
+  "kikimora": {
+   "head": [
+    0.62,
+    0.12
+   ],
+   "face": [
+    0.55,
+    0.32
+   ],
+   "neck": [
+    0.6,
+    0.38
+   ],
+   "chest": [
+    0.58,
+    0.46
+   ],
+   "belly": [
+    0.62,
+    0.6
+   ],
+   "hips": [
+    0.65,
+    0.66
+   ],
+   "shoulder_l": [
+    0.2,
+    0.25
+   ],
+   "shoulder_r": [
+    0.8,
+    0.33
+   ],
+   "arms": [
+    0.6,
+    0.42
+   ],
+   "legs": [
+    0.75,
+    0.85
+   ],
+   "back": [
+    0.3,
+    0.2
+   ],
+   "hip_l": [
+    0.35,
+    0.8
+   ],
+   "hip_r": [
+    0.8,
+    0.76
+   ],
+   "brow": [
+    0.592,
+    0.2
+   ],
+   "face_up": [
+    0.571,
+    0.26
+   ],
+   "waist": [
+    0.635,
+    0.63
+   ]
+  },
+  "shishiga": {
+   "head": [
+    0.55,
+    0.3
+   ],
+   "face": [
+    0.6,
+    0.43
+   ],
+   "neck": [
+    0.55,
+    0.5
+   ],
+   "chest": [
+    0.5,
+    0.56
+   ],
+   "belly": [
+    0.5,
+    0.65
+   ],
+   "hips": [
+    0.45,
+    0.72
+   ],
+   "shoulder_l": [
+    0.2,
+    0.28
+   ],
+   "shoulder_r": [
+    0.85,
+    0.25
+   ],
+   "arms": [
+    0.76,
+    0.66
+   ],
+   "legs": [
+    0.55,
+    0.82
+   ],
+   "back": [
+    0.5,
+    0.2
+   ],
+   "hip_l": [
+    0.47,
+    0.82
+   ],
+   "hip_r": [
+    0.74,
+    0.74
+   ],
+   "brow": [
+    0.57,
+    0.352
+   ],
+   "face_up": [
+    0.585,
+    0.391
+   ],
+   "waist": [
+    0.475,
+    0.685
+   ]
+  },
+  "moroznik": {
+   "head": [
+    0.55,
+    0.12
+   ],
+   "face": [
+    0.56,
+    0.3
+   ],
+   "neck": [
+    0.55,
+    0.42
+   ],
+   "chest": [
+    0.55,
+    0.52
+   ],
+   "belly": [
+    0.55,
+    0.63
+   ],
+   "hips": [
+    0.55,
+    0.72
+   ],
+   "shoulder_l": [
+    0.3,
+    0.35
+   ],
+   "shoulder_r": [
+    0.8,
+    0.35
+   ],
+   "arms": [
+    0.35,
+    0.75
+   ],
+   "legs": [
+    0.75,
+    0.86
+   ],
+   "back": [
+    0.55,
+    0.3
+   ],
+   "hip_l": [
+    0.35,
+    0.85
+   ],
+   "hip_r": [
+    0.75,
+    0.85
+   ],
+   "brow": [
+    0.554,
+    0.192
+   ],
+   "face_up": [
+    0.557,
+    0.246
+   ],
+   "waist": [
+    0.55,
+    0.675
+   ]
+  },
+  "bannik": {
+   "head": [
+    0.47,
+    0.17
+   ],
+   "face": [
+    0.48,
+    0.33
+   ],
+   "neck": [
+    0.48,
+    0.42
+   ],
+   "chest": [
+    0.45,
+    0.5
+   ],
+   "belly": [
+    0.45,
+    0.6
+   ],
+   "hips": [
+    0.45,
+    0.68
+   ],
+   "shoulder_l": [
+    0.22,
+    0.15
+   ],
+   "shoulder_r": [
+    0.78,
+    0.45
+   ],
+   "arms": [
+    0.75,
+    0.6
+   ],
+   "legs": [
+    0.25,
+    0.86
+   ],
+   "back": [
+    0.5,
+    0.35
+   ],
+   "hip_l": [
+    0.22,
+    0.7
+   ],
+   "hip_r": [
+    0.6,
+    0.82
+   ],
+   "brow": [
+    0.474,
+    0.234
+   ],
+   "face_up": [
+    0.477,
+    0.282
+   ],
+   "waist": [
+    0.45,
+    0.64
+   ]
+  },
+  "poludnitsa": {
+   "head": [
+    0.55,
+    0.13
+   ],
+   "face": [
+    0.55,
+    0.24
+   ],
+   "neck": [
+    0.55,
+    0.33
+   ],
+   "chest": [
+    0.55,
+    0.4
+   ],
+   "belly": [
+    0.55,
+    0.5
+   ],
+   "hips": [
+    0.55,
+    0.6
+   ],
+   "shoulder_l": [
+    0.3,
+    0.32
+   ],
+   "shoulder_r": [
+    0.8,
+    0.3
+   ],
+   "arms": [
+    0.2,
+    0.2
+   ],
+   "legs": [
+    0.55,
+    0.85
+   ],
+   "back": [
+    0.5,
+    0.4
+   ],
+   "hip_l": [
+    0.26,
+    0.75
+   ],
+   "hip_r": [
+    0.78,
+    0.72
+   ],
+   "brow": [
+    0.55,
+    0.174
+   ],
+   "face_up": [
+    0.55,
+    0.207
+   ],
+   "waist": [
+    0.55,
+    0.55
+   ]
+  },
+  "mora": {
+   "head": [
+    0.5,
+    0.15
+   ],
+   "face": [
+    0.5,
+    0.32
+   ],
+   "neck": [
+    0.5,
+    0.4
+   ],
+   "chest": [
+    0.5,
+    0.48
+   ],
+   "belly": [
+    0.5,
+    0.6
+   ],
+   "hips": [
+    0.5,
+    0.7
+   ],
+   "shoulder_l": [
+    0.25,
+    0.25
+   ],
+   "shoulder_r": [
+    0.75,
+    0.25
+   ],
+   "arms": [
+    0.38,
+    0.65
+   ],
+   "legs": [
+    0.5,
+    0.85
+   ],
+   "back": [
+    0.5,
+    0.3
+   ],
+   "hip_l": [
+    0.3,
+    0.75
+   ],
+   "hip_r": [
+    0.7,
+    0.75
+   ],
+   "brow": [
+    0.5,
+    0.218
+   ],
+   "face_up": [
+    0.5,
+    0.269
+   ],
+   "waist": [
+    0.5,
+    0.65
+   ]
+  },
+  "domovoy": {
+   "head": [
+    0.55,
+    0.15
+   ],
+   "face": [
+    0.58,
+    0.35
+   ],
+   "neck": [
+    0.58,
+    0.45
+   ],
+   "chest": [
+    0.55,
+    0.55
+   ],
+   "belly": [
+    0.55,
+    0.62
+   ],
+   "hips": [
+    0.55,
+    0.68
+   ],
+   "shoulder_l": [
+    0.12,
+    0.2
+   ],
+   "shoulder_r": [
+    0.7,
+    0.52
+   ],
+   "arms": [
+    0.82,
+    0.55
+   ],
+   "legs": [
+    0.3,
+    0.85
+   ],
+   "back": [
+    0.5,
+    0.4
+   ],
+   "hip_l": [
+    0.25,
+    0.78
+   ],
+   "hip_r": [
+    0.75,
+    0.85
+   ],
+   "brow": [
+    0.562,
+    0.23
+   ],
+   "face_up": [
+    0.571,
+    0.29
+   ],
+   "waist": [
+    0.55,
+    0.65
+   ]
+  },
+  "barynya": {
+   "head": [
+    0.55,
+    0.15
+   ],
+   "face": [
+    0.57,
+    0.32
+   ],
+   "neck": [
+    0.57,
+    0.4
+   ],
+   "chest": [
+    0.55,
+    0.48
+   ],
+   "belly": [
+    0.5,
+    0.6
+   ],
+   "hips": [
+    0.5,
+    0.7
+   ],
+   "shoulder_l": [
+    0.3,
+    0.38
+   ],
+   "shoulder_r": [
+    0.8,
+    0.4
+   ],
+   "arms": [
+    0.3,
+    0.6
+   ],
+   "legs": [
+    0.5,
+    0.88
+   ],
+   "back": [
+    0.5,
+    0.25
+   ],
+   "hip_l": [
+    0.3,
+    0.75
+   ],
+   "hip_r": [
+    0.7,
+    0.75
+   ],
+   "brow": [
+    0.558,
+    0.218
+   ],
+   "face_up": [
+    0.564,
+    0.269
+   ],
+   "waist": [
+    0.5,
+    0.65
+   ]
+  },
+  "changeling": {
+   "head": [
+    0.65,
+    0.15
+   ],
+   "face": [
+    0.65,
+    0.28
+   ],
+   "neck": [
+    0.63,
+    0.38
+   ],
+   "chest": [
+    0.6,
+    0.48
+   ],
+   "belly": [
+    0.55,
+    0.6
+   ],
+   "hips": [
+    0.55,
+    0.68
+   ],
+   "shoulder_l": [
+    0.35,
+    0.35
+   ],
+   "shoulder_r": [
+    0.82,
+    0.35
+   ],
+   "arms": [
+    0.2,
+    0.8
+   ],
+   "legs": [
+    0.78,
+    0.8
+   ],
+   "back": [
+    0.5,
+    0.3
+   ],
+   "hip_l": [
+    0.35,
+    0.75
+   ],
+   "hip_r": [
+    0.75,
+    0.72
+   ],
+   "brow": [
+    0.65,
+    0.202
+   ],
+   "face_up": [
+    0.65,
+    0.241
+   ],
+   "waist": [
+    0.55,
+    0.64
+   ]
+  },
+  "dead": {
+   "head": [
+    0.62,
+    0.15
+   ],
+   "face": [
+    0.62,
+    0.32
+   ],
+   "neck": [
+    0.58,
+    0.4
+   ],
+   "chest": [
+    0.52,
+    0.48
+   ],
+   "belly": [
+    0.5,
+    0.6
+   ],
+   "hips": [
+    0.5,
+    0.7
+   ],
+   "shoulder_l": [
+    0.3,
+    0.25
+   ],
+   "shoulder_r": [
+    0.8,
+    0.4
+   ],
+   "arms": [
+    0.2,
+    0.6
+   ],
+   "legs": [
+    0.7,
+    0.8
+   ],
+   "back": [
+    0.4,
+    0.2
+   ],
+   "hip_l": [
+    0.3,
+    0.8
+   ],
+   "hip_r": [
+    0.7,
+    0.8
+   ],
+   "brow": [
+    0.62,
+    0.218
+   ],
+   "face_up": [
+    0.62,
+    0.269
+   ],
+   "waist": [
+    0.5,
+    0.65
+   ]
+  },
+  "drowned": {
+   "head": [
+    0.55,
+    0.12
+   ],
+   "face": [
+    0.57,
+    0.45
+   ],
+   "neck": [
+    0.55,
+    0.55
+   ],
+   "chest": [
+    0.4,
+    0.38
+   ],
+   "belly": [
+    0.55,
+    0.62
+   ],
+   "hips": [
+    0.7,
+    0.25
+   ],
+   "shoulder_l": [
+    0.2,
+    0.35
+   ],
+   "shoulder_r": [
+    0.8,
+    0.2
+   ],
+   "arms": [
+    0.35,
+    0.75
+   ],
+   "legs": [
+    0.82,
+    0.82
+   ],
+   "back": [
+    0.55,
+    0.15
+   ],
+   "hip_l": [
+    0.3,
+    0.6
+   ],
+   "hip_r": [
+    0.8,
+    0.6
+   ],
+   "brow": [
+    0.558,
+    0.252
+   ],
+   "face_up": [
+    0.564,
+    0.351
+   ],
+   "waist": [
+    0.625,
+    0.435
+   ]
+  },
+  "hozyain": {
+   "head": [
+    0.55,
+    0.12
+   ],
+   "face": [
+    0.6,
+    0.42
+   ],
+   "neck": [
+    0.6,
+    0.5
+   ],
+   "chest": [
+    0.55,
+    0.55
+   ],
+   "belly": [
+    0.55,
+    0.62
+   ],
+   "hips": [
+    0.5,
+    0.7
+   ],
+   "shoulder_l": [
+    0.3,
+    0.4
+   ],
+   "shoulder_r": [
+    0.8,
+    0.4
+   ],
+   "arms": [
+    0.2,
+    0.7
+   ],
+   "legs": [
+    0.5,
+    0.88
+   ],
+   "back": [
+    0.5,
+    0.25
+   ],
+   "hip_l": [
+    0.35,
+    0.8
+   ],
+   "hip_r": [
+    0.7,
+    0.8
+   ],
+   "brow": [
+    0.57,
+    0.24
+   ],
+   "face_up": [
+    0.585,
+    0.33
+   ],
+   "waist": [
+    0.525,
+    0.66
+   ]
+  },
+  "imp": {
+   "head": [
+    0.7,
+    0.2
+   ],
+   "face": [
+    0.66,
+    0.42
+   ],
+   "neck": [
+    0.62,
+    0.5
+   ],
+   "chest": [
+    0.55,
+    0.55
+   ],
+   "belly": [
+    0.55,
+    0.63
+   ],
+   "hips": [
+    0.2,
+    0.7
+   ],
+   "shoulder_l": [
+    0.3,
+    0.3
+   ],
+   "shoulder_r": [
+    0.8,
+    0.4
+   ],
+   "arms": [
+    0.78,
+    0.6
+   ],
+   "legs": [
+    0.55,
+    0.9
+   ],
+   "back": [
+    0.15,
+    0.3
+   ],
+   "hip_l": [
+    0.45,
+    0.82
+   ],
+   "hip_r": [
+    0.65,
+    0.82
+   ],
+   "brow": [
+    0.684,
+    0.288
+   ],
+   "face_up": [
+    0.672,
+    0.354
+   ],
+   "waist": [
+    0.375,
+    0.665
+   ]
+  },
+  "leshy": {
+   "head": [
+    0.5,
+    0.15
+   ],
+   "face": [
+    0.52,
+    0.45
+   ],
+   "neck": [
+    0.52,
+    0.52
+   ],
+   "chest": [
+    0.5,
+    0.55
+   ],
+   "belly": [
+    0.5,
+    0.62
+   ],
+   "hips": [
+    0.5,
+    0.7
+   ],
+   "shoulder_l": [
+    0.22,
+    0.42
+   ],
+   "shoulder_r": [
+    0.8,
+    0.42
+   ],
+   "arms": [
+    0.25,
+    0.8
+   ],
+   "legs": [
+    0.78,
+    0.85
+   ],
+   "back": [
+    0.5,
+    0.25
+   ],
+   "hip_l": [
+    0.35,
+    0.82
+   ],
+   "hip_r": [
+    0.7,
+    0.82
+   ],
+   "brow": [
+    0.508,
+    0.27
+   ],
+   "face_up": [
+    0.514,
+    0.36
+   ],
+   "waist": [
+    0.5,
+    0.66
+   ]
+  },
+  "matka": {
+   "head": [
+    0.45,
+    0.25
+   ],
+   "face": [
+    0.45,
+    0.45
+   ],
+   "neck": [
+    0.45,
+    0.52
+   ],
+   "chest": [
+    0.45,
+    0.58
+   ],
+   "belly": [
+    0.75,
+    0.55
+   ],
+   "hips": [
+    0.85,
+    0.6
+   ],
+   "shoulder_l": [
+    0.2,
+    0.25
+   ],
+   "shoulder_r": [
+    0.7,
+    0.2
+   ],
+   "arms": [
+    0.3,
+    0.75
+   ],
+   "legs": [
+    0.6,
+    0.85
+   ],
+   "back": [
+    0.65,
+    0.3
+   ],
+   "hip_l": [
+    0.3,
+    0.75
+   ],
+   "hip_r": [
+    0.75,
+    0.75
+   ],
+   "brow": [
+    0.45,
+    0.33
+   ],
+   "face_up": [
+    0.45,
+    0.39
+   ],
+   "waist": [
+    0.8,
+    0.575
+   ]
+  },
+  "miller": {
+   "head": [
+    0.65,
+    0.3
+   ],
+   "face": [
+    0.67,
+    0.42
+   ],
+   "neck": [
+    0.4,
+    0.22
+   ],
+   "chest": [
+    0.55,
+    0.6
+   ],
+   "belly": [
+    0.5,
+    0.65
+   ],
+   "hips": [
+    0.5,
+    0.7
+   ],
+   "shoulder_l": [
+    0.25,
+    0.3
+   ],
+   "shoulder_r": [
+    0.82,
+    0.4
+   ],
+   "arms": [
+    0.35,
+    0.8
+   ],
+   "legs": [
+    0.8,
+    0.82
+   ],
+   "back": [
+    0.35,
+    0.15
+   ],
+   "hip_l": [
+    0.25,
+    0.8
+   ],
+   "hip_r": [
+    0.75,
+    0.8
+   ],
+   "brow": [
+    0.658,
+    0.348
+   ],
+   "face_up": [
+    0.664,
+    0.384
+   ],
+   "waist": [
+    0.5,
+    0.675
+   ]
+  },
+  "nyanka": {
+   "head": [
+    0.55,
+    0.12
+   ],
+   "face": [
+    0.6,
+    0.28
+   ],
+   "neck": [
+    0.6,
+    0.38
+   ],
+   "chest": [
+    0.5,
+    0.45
+   ],
+   "belly": [
+    0.5,
+    0.55
+   ],
+   "hips": [
+    0.5,
+    0.65
+   ],
+   "shoulder_l": [
+    0.25,
+    0.25
+   ],
+   "shoulder_r": [
+    0.88,
+    0.25
+   ],
+   "arms": [
+    0.35,
+    0.4
+   ],
+   "legs": [
+    0.55,
+    0.88
+   ],
+   "back": [
+    0.3,
+    0.2
+   ],
+   "hip_l": [
+    0.3,
+    0.75
+   ],
+   "hip_r": [
+    0.88,
+    0.32
+   ],
+   "brow": [
+    0.57,
+    0.184
+   ],
+   "face_up": [
+    0.585,
+    0.232
+   ],
+   "waist": [
+    0.5,
+    0.6
+   ]
+  },
+  "shinkar": {
+   "head": [
+    0.45,
+    0.12
+   ],
+   "face": [
+    0.47,
+    0.2
+   ],
+   "neck": [
+    0.47,
+    0.28
+   ],
+   "chest": [
+    0.55,
+    0.45
+   ],
+   "belly": [
+    0.58,
+    0.55
+   ],
+   "hips": [
+    0.55,
+    0.68
+   ],
+   "shoulder_l": [
+    0.2,
+    0.35
+   ],
+   "shoulder_r": [
+    0.78,
+    0.25
+   ],
+   "arms": [
+    0.35,
+    0.55
+   ],
+   "legs": [
+    0.4,
+    0.88
+   ],
+   "back": [
+    0.5,
+    0.3
+   ],
+   "hip_l": [
+    0.3,
+    0.75
+   ],
+   "hip_r": [
+    0.7,
+    0.8
+   ],
+   "brow": [
+    0.458,
+    0.152
+   ],
+   "face_up": [
+    0.464,
+    0.176
+   ],
+   "waist": [
+    0.3,
+    0.45
+   ]
+  },
+  "spirit": {
+   "head": [
+    0.65,
+    0.3
+   ],
+   "face": [
+    0.62,
+    0.35
+   ],
+   "neck": [
+    0.62,
+    0.42
+   ],
+   "chest": [
+    0.6,
+    0.5
+   ],
+   "belly": [
+    0.55,
+    0.6
+   ],
+   "hips": [
+    0.5,
+    0.72
+   ],
+   "shoulder_l": [
+    0.35,
+    0.35
+   ],
+   "shoulder_r": [
+    0.8,
+    0.4
+   ],
+   "arms": [
+    0.25,
+    0.25
+   ],
+   "legs": [
+    0.6,
+    0.85
+   ],
+   "back": [
+    0.5,
+    0.2
+   ],
+   "hip_l": [
+    0.35,
+    0.8
+   ],
+   "hip_r": [
+    0.7,
+    0.8
+   ],
+   "brow": [
+    0.638,
+    0.32
+   ],
+   "face_up": [
+    0.629,
+    0.335
+   ],
+   "waist": [
+    0.525,
+    0.66
+   ]
+  },
+  "swarm": {
+   "head": [
+    0.6,
+    0.5
+   ],
+   "face": [
+    0.6,
+    0.6
+   ],
+   "neck": [
+    0.5,
+    0.55
+   ],
+   "chest": [
+    0.45,
+    0.6
+   ],
+   "belly": [
+    0.25,
+    0.65
+   ],
+   "hips": [
+    0.2,
+    0.75
+   ],
+   "shoulder_l": [
+    0.2,
+    0.35
+   ],
+   "shoulder_r": [
+    0.7,
+    0.25
+   ],
+   "arms": [
+    0.55,
+    0.8
+   ],
+   "legs": [
+    0.4,
+    0.88
+   ],
+   "back": [
+    0.45,
+    0.4
+   ],
+   "hip_l": [
+    0.3,
+    0.85
+   ],
+   "hip_r": [
+    0.7,
+    0.75
+   ],
+   "brow": [
+    0.6,
+    0.54
+   ],
+   "face_up": [
+    0.6,
+    0.57
+   ],
+   "waist": [
+    0.225,
+    0.7
+   ]
+  },
+  "upyr": {
+   "head": [
+    0.5,
+    0.5
+   ],
+   "face": [
+    0.5,
+    0.66
+   ],
+   "neck": [
+    0.5,
+    0.45
+   ],
+   "chest": [
+    0.5,
+    0.35
+   ],
+   "belly": [
+    0.5,
+    0.25
+   ],
+   "hips": [
+    0.5,
+    0.15
+   ],
+   "shoulder_l": [
+    0.3,
+    0.4
+   ],
+   "shoulder_r": [
+    0.7,
+    0.4
+   ],
+   "arms": [
+    0.45,
+    0.07
+   ],
+   "legs": [
+    0.5,
+    0.08
+   ],
+   "back": [
+    0.2,
+    0.5
+   ],
+   "hip_l": [
+    0.4,
+    0.15
+   ],
+   "hip_r": [
+    0.6,
+    0.15
+   ],
+   "brow": [
+    0.5,
+    0.564
+   ],
+   "face_up": [
+    0.5,
+    0.612
+   ],
+   "waist": [
+    0.5,
+    0.2
+   ]
+  },
+  "vozhak": {
+   "head": [
+    0.65,
+    0.35
+   ],
+   "face": [
+    0.7,
+    0.5
+   ],
+   "neck": [
+    0.55,
+    0.38
+   ],
+   "chest": [
+    0.5,
+    0.5
+   ],
+   "belly": [
+    0.45,
+    0.6
+   ],
+   "hips": [
+    0.3,
+    0.35
+   ],
+   "shoulder_l": [
+    0.3,
+    0.3
+   ],
+   "shoulder_r": [
+    0.78,
+    0.45
+   ],
+   "arms": [
+    0.45,
+    0.85
+   ],
+   "legs": [
+    0.15,
+    0.75
+   ],
+   "back": [
+    0.35,
+    0.2
+   ],
+   "hip_l": [
+    0.2,
+    0.7
+   ],
+   "hip_r": [
+    0.8,
+    0.75
+   ],
+   "brow": [
+    0.67,
+    0.41
+   ],
+   "face_up": [
+    0.685,
+    0.455
+   ],
+   "waist": [
+    0.375,
+    0.475
+   ]
+  },
+  "witch": {
+   "head": [
+    0.3,
+    0.12
+   ],
+   "face": [
+    0.32,
+    0.3
+   ],
+   "neck": [
+    0.35,
+    0.38
+   ],
+   "chest": [
+    0.45,
+    0.42
+   ],
+   "belly": [
+    0.55,
+    0.5
+   ],
+   "hips": [
+    0.6,
+    0.6
+   ],
+   "shoulder_l": [
+    0.2,
+    0.35
+   ],
+   "shoulder_r": [
+    0.8,
+    0.4
+   ],
+   "arms": [
+    0.65,
+    0.6
+   ],
+   "legs": [
+    0.55,
+    0.85
+   ],
+   "back": [
+    0.7,
+    0.3
+   ],
+   "hip_l": [
+    0.3,
+    0.7
+   ],
+   "hip_r": [
+    0.65,
+    0.8
+   ],
+   "brow": [
+    0.308,
+    0.192
+   ],
+   "face_up": [
+    0.314,
+    0.246
+   ],
+   "waist": [
+    0.575,
+    0.55
+   ]
+  },
+  "wolf": {
+   "head": [
+    0.65,
+    0.35
+   ],
+   "face": [
+    0.72,
+    0.55
+   ],
+   "neck": [
+    0.55,
+    0.4
+   ],
+   "chest": [
+    0.5,
+    0.55
+   ],
+   "belly": [
+    0.45,
+    0.6
+   ],
+   "hips": [
+    0.25,
+    0.35
+   ],
+   "shoulder_l": [
+    0.3,
+    0.35
+   ],
+   "shoulder_r": [
+    0.8,
+    0.45
+   ],
+   "arms": [
+    0.3,
+    0.88
+   ],
+   "legs": [
+    0.15,
+    0.6
+   ],
+   "back": [
+    0.4,
+    0.2
+   ],
+   "hip_l": [
+    0.2,
+    0.7
+   ],
+   "hip_r": [
+    0.85,
+    0.85
+   ],
+   "brow": [
+    0.678,
+    0.43
+   ],
+   "face_up": [
+    0.699,
+    0.49
+   ],
+   "waist": [
+    0.35,
+    0.475
+   ]
+  },
+  "zvonar": {
+   "head": [
+    0.55,
+    0.4
+   ],
+   "face": [
+    0.58,
+    0.5
+   ],
+   "neck": [
+    0.62,
+    0.25
+   ],
+   "chest": [
+    0.55,
+    0.62
+   ],
+   "belly": [
+    0.55,
+    0.7
+   ],
+   "hips": [
+    0.55,
+    0.78
+   ],
+   "shoulder_l": [
+    0.3,
+    0.5
+   ],
+   "shoulder_r": [
+    0.8,
+    0.5
+   ],
+   "arms": [
+    0.45,
+    0.82
+   ],
+   "legs": [
+    0.7,
+    0.88
+   ],
+   "back": [
+    0.65,
+    0.2
+   ],
+   "hip_l": [
+    0.35,
+    0.8
+   ],
+   "hip_r": [
+    0.78,
+    0.8
+   ],
+   "brow": [
+    0.562,
+    0.44
+   ],
+   "face_up": [
+    0.571,
+    0.47
+   ],
+   "waist": [
+    0.55,
+    0.74
+   ]
+  }
+ }
+}

@@ -1,0 +1,243 @@
+{
+ "_doc": "Great beasts: one per run, at the end of the district. parts: <family>.<part>; rule: the rule that breaks the usual fight.",
+ "miller": {
+  "ru": "Мельник",
+  "en": "The Miller",
+  "body": "miller",
+  "age": "boss",
+  "place": "pond",
+  "art": "miller",
+  "lair": "sc_lair_miller",
+  "parts": [
+   "drowned.arms",
+   "drowned.shells",
+   "miller.stone",
+   "drowned.hair",
+   "drowned.tail"
+  ],
+  "covers": {
+   "drowned.shells": "miller.stone"
+  },
+  "rule": "water",
+  "rule_ru": "Вода поднимается: каждый ход уровень растёт на 1 (пока цел Жернов – на 2). В начале вашего хода вода топит карты с краёв руки – по одной за каждые три деления.",
+  "rule_en": "The water rises: each turn by 1 (by 2 while the Millstone holds). At the start of your turn it drowns cards from the edges of your hand – one for every three marks.",
+  "rumors": [
+   "mi_stone",
+   "mi_water",
+   "dr_arms",
+   "dr_shells",
+   "dr_tail"
+  ],
+  "region": "swamp"
+ },
+ "vozhak": {
+  "ru": "Вожак",
+  "en": "The Pack Leader",
+  "body": "vozhak",
+  "age": "boss",
+  "place": "burelom",
+  "art": "vozhak",
+  "lair": "sc_lair_vozhak",
+  "region": "forest",
+  "parts": [
+   "wolf.jaw",
+   "wolf.scruff",
+   "vozhak.pelt",
+   "wolf.claws",
+   "wolf.legs"
+  ],
+  "covers": {
+   "wolf.scruff": "vozhak.pelt"
+  },
+  "rule": "pack",
+  "rule_ru": "Стая: пока цела Седая шкура, каждая отрубленная часть злит зверя вдвое.",
+  "rule_en": "The pack: while the Grey Pelt holds, every severed part enrages the beast twice over.",
+  "rumors": [
+   "vo_pelt",
+   "vo_pack",
+   "wo_jaw",
+   "wo_scruff",
+   "wo_legs"
+  ]
+ },
+ "barynya": {
+  "ru": "Барыня",
+  "en": "The Mistress",
+  "body": "barynya",
+  "age": "boss",
+  "place": "hall",
+  "art": "barynya",
+  "lair": "sc_lair_barynya",
+  "region": "manor",
+  "parts": [
+   "upyr.fangs",
+   "spirit.mirror",
+   "barynya.veil",
+   "upyr.hand",
+   "spirit.portrait"
+  ],
+  "covers": {
+   "spirit.portrait": "barynya.veil"
+  },
+  "rule": "manners",
+  "rule_ru": "Порядок: не больше трёх карт за ход, пока цела Вуаль.",
+  "rule_en": "Manners: no more than three cards a turn while the Veil holds.",
+  "rumors": [
+   "ba_veil",
+   "ba_rule",
+   "up_fangs",
+   "sp_mirror",
+   "sp_portrait"
+  ]
+ },
+ "hozyain": {
+  "ru": "Хозяин леса",
+  "en": "The Master of the Wood",
+  "body": "hozyain",
+  "age": "boss",
+  "place": "ovrag",
+  "art": "hozyain",
+  "lair": "sc_lair_hozyain",
+  "region": "forest",
+  "parts": [
+   "leshy.horns",
+   "leshy.bark",
+   "hozyain.crown",
+   "leshy.roots",
+   "leshy.nest"
+  ],
+  "covers": {
+   "leshy.bark": "hozyain.crown"
+  },
+  "rule": "thicket",
+  "rule_ru": "Чаща: пока цел Венец, каждый ход одна часть уходит в силуэт.",
+  "rule_en": "The thicket: while the Crown holds, every turn one part slips into silhouette.",
+  "rumors": [
+   "ho_crown",
+   "ho_rule",
+   "le_horns",
+   "le_bark",
+   "le_nest"
+  ]
+ },
+ "matka": {
+  "ru": "Матка",
+  "en": "The Queen",
+  "body": "matka",
+  "age": "boss",
+  "place": "gat",
+  "art": "matka",
+  "lair": "sc_lair_matka",
+  "region": "swamp",
+  "parts": [
+   "swarm.mandibles",
+   "swarm.carapace",
+   "matka.comb",
+   "swarm.sting",
+   "swarm.wings"
+  ],
+  "covers": {
+   "swarm.carapace": "matka.comb"
+  },
+  "rule": "queen",
+  "rule_ru": "Рой: пока целы Соты, отрубленное отрастает каждый ход.",
+  "rule_en": "The swarm: while the Comb holds, a severed part grows back every turn.",
+  "rumors": [
+   "ma_comb",
+   "ma_rule",
+   "sw_mandibles",
+   "sw_carapace",
+   "sw_sting"
+  ]
+ },
+ "zvonar": {
+  "ru": "Звонарь",
+  "en": "The Bell-Ringer",
+  "body": "zvonar",
+  "age": "boss",
+  "place": "chapel",
+  "art": "zvonar",
+  "lair": "sc_lair_zvonar",
+  "region": "manor",
+  "parts": [
+   "dead.jaw",
+   "dead.ribs",
+   "zvonar.bell",
+   "dead.hand",
+   "dead.shroud"
+  ],
+  "covers": {
+   "dead.shroud": "zvonar.bell"
+  },
+  "rule": "toll",
+  "rule_ru": "Набат: каждая пятая ваша карта – удар колокола, 3 урона сквозь защиту; пока цел Колокол – каждая третья.",
+  "rule_en": "The toll: every fifth card you play rings the bell for 3 damage through your guard; while the Bell holds, every third.",
+  "rumors": [
+   "zv_bell",
+   "zv_rule",
+   "de_jaw",
+   "de_ribs",
+   "de_shroud"
+  ]
+ },
+ "nyanka": {
+  "ru": "Нянька",
+  "en": "The Nanny",
+  "body": "nyanka",
+  "age": "boss",
+  "place": "hall",
+  "art": "nyanka",
+  "lair": "sc_lair_nyanka",
+  "region": "manor",
+  "parts": [
+   "spirit.cradle",
+   "spirit.clock",
+   "nyanka.spindle",
+   "changeling.cry",
+   "spirit.door"
+  ],
+  "covers": {
+   "spirit.door": "nyanka.spindle"
+  },
+  "rule": "lullaby",
+  "rule_ru": "Колыбельная: каждый ход самая дорогая карта в руке засыпает; пока цело Веретено – две.",
+  "rule_en": "The lullaby: every turn the dearest card in your hand falls asleep; while the Spindle holds – two.",
+  "rumors": [
+   "ny_spindle",
+   "ny_rule",
+   "sp_cradle",
+   "sp_clock",
+   "ch_cry"
+  ]
+ },
+ "shinkar": {
+  "ru": "Шинкарь",
+  "en": "The Tavern-Keeper",
+  "body": "shinkar",
+  "age": "boss",
+  "place": "pogost",
+  "art": "shinkar",
+  "lair": "sc_lair_shinkar",
+  "region": "manor",
+  "parts": [
+   "imp.horns",
+   "imp.tongue",
+   "shinkar.ledger",
+   "imp.hooves",
+   "imp.tail"
+  ],
+  "covers": {
+   "imp.tail": "shinkar.ledger"
+  },
+  "rule": "tab",
+  "rule_ru": "В долг: каждый ход +1 силы, но каждая карта ценой 2 и выше записывается в долг на 2.",
+  "rule_en": "On credit: +1 power every turn, but every card costing 2 or more puts 2 on your tab.",
+  "rumors": [
+   "sh_ledger",
+   "sh_rule",
+   "im_horns",
+   "im_tongue",
+   "im_tail"
+  ]
+ }
+}

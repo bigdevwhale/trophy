@@ -1,0 +1,2865 @@
+{
+ "_doc": "Families of monsters. weak: +3 damage; foreign: the material does no damage and gives +1 ferocity. Part fx (monster side): dmg, hits; on hit (only when damage got through the hunter's guard): draw_minus, power_minus, half_block, tax; always: body_armor, heal_parts, fer_plus, curse; passive: hide, double, flee, decoy, pierce, bonus_open; on_cut: burst. covers: 'body' or 'part' = which it likes to cover. trophy = the raw trophy card (one use).",
+ "drowned": {
+  "ru": "Утопленники",
+  "en": "The Drowned",
+  "weak": "salt",
+  "foreign": "fire",
+  "habit": "knock",
+  "habit_ru": "Выбивают из рук: если сквозь защиту прошло 8 урона и больше, из следующей руки выпадает карта.",
+  "habit_en": "Knock it away: a blow that gets 8 or more through your guard knocks a card out of your next hand.",
+  "bodies": {
+   "young": {
+    "hp": 56
+   },
+   "grown": {
+    "hp": 70
+   },
+   "old": {
+    "hp": 88
+   }
+  },
+  "parts": {
+   "arms": {
+    "ru": "Руки",
+    "en": "Arms",
+    "hp": 15,
+    "fx": {
+     "dmg": 4,
+     "draw_minus": 1
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Руки утопленника",
+     "en": "Drowned Arms",
+     "cost": 1,
+     "target": "part",
+     "cancel": 1,
+     "dmg": 3
+    }
+   },
+   "shells": {
+    "ru": "Нарост из ракушек",
+    "en": "Shell Crust",
+    "hp": 13,
+    "fx": {
+     "dmg": 3,
+     "body_armor": 6
+    },
+    "covers": "part",
+    "value": 2,
+    "trophy": {
+     "ru": "Створки",
+     "en": "Shell Plates",
+     "cost": 1,
+     "target": "none",
+     "block": 10
+    }
+   },
+   "lungs": {
+    "ru": "Лёгкие, полные воды",
+    "en": "Waterlogged Lungs",
+    "hp": 12,
+    "fx": {
+     "dmg": 5,
+     "half_block": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Мокрые лёгкие",
+     "en": "Wet Lungs",
+     "cost": 0,
+     "target": "none",
+     "draw": 2
+    }
+   },
+   "hair": {
+    "ru": "Сеть волос",
+    "en": "Net of Hair",
+    "hp": 11,
+    "fx": {
+     "dmg": 3,
+     "tax": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Сеть волос",
+     "en": "Hair Net",
+     "cost": 1,
+     "target": "part",
+     "skip": 1
+    }
+   },
+   "belly": {
+    "ru": "Брюхо",
+    "en": "Bloated Belly",
+    "hp": 14,
+    "fx": {
+     "dmg": 5
+    },
+    "on_cut": {
+     "burst": 6
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Пузырь",
+     "en": "Bladder",
+     "cost": 1,
+     "target": "all",
+     "dmg": 5
+    }
+   },
+   "tail": {
+    "ru": "Рыбий хвост",
+    "en": "Fish Tail",
+    "hp": 16,
+    "fx": {
+     "dmg": 6,
+     "bonus_open": 4
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Хвост",
+     "en": "Tail",
+     "cost": 1,
+     "target": "any",
+     "dmg": 6,
+     "bonus_open": 5
+    }
+   }
+  }
+ },
+ "wolf": {
+  "ru": "Оборотни",
+  "en": "Werewolves",
+  "weak": "silver",
+  "foreign": "aspen",
+  "habit": "regrow",
+  "habit_ru": "Отрастают: через три хода отрубленная часть вырастает снова – слабее и без трофея. Первый трофей остаётся у вас.",
+  "habit_en": "They grow back: a severed part regrows in three turns – weaker, and with no trophy; you keep the first one.",
+  "bodies": {
+   "young": {
+    "hp": 54
+   },
+   "grown": {
+    "hp": 69
+   },
+   "old": {
+    "hp": 86
+   }
+  },
+  "parts": {
+   "jaw": {
+    "ru": "Пасть",
+    "en": "Jaws",
+    "hp": 19,
+    "fx": {
+     "dmg": 8
+    },
+    "value": 4,
+    "trophy": {
+     "ru": "Волчьи клыки",
+     "en": "Wolf Fangs",
+     "cost": 1,
+     "target": "any",
+     "dmg": 11
+    }
+   },
+   "claws": {
+    "ru": "Когти",
+    "en": "Claws",
+    "hp": 16,
+    "fx": {
+     "dmg": 4,
+     "hits": 2
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Когти",
+     "en": "Claws",
+     "cost": 1,
+     "target": "any",
+     "dmg": 4,
+     "hits": 2
+    }
+   },
+   "scruff": {
+    "ru": "Загривок",
+    "en": "Scruff",
+    "hp": 14,
+    "fx": {
+     "dmg": 3
+    },
+    "covers": "body",
+    "value": 2,
+    "trophy": {
+     "ru": "Шкура с загривка",
+     "en": "Scruff Hide",
+     "cost": 1,
+     "target": "none",
+     "block": 8,
+     "keep_block": 1
+    }
+   },
+   "nose": {
+    "ru": "Нюх",
+    "en": "Nose",
+    "hp": 10,
+    "fx": {
+     "dmg": 5,
+     "pierce": 6
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Нюх",
+     "en": "Nose",
+     "cost": 0,
+     "target": "none",
+     "reveal": 1,
+     "draw": 1
+    }
+   },
+   "throat": {
+    "ru": "Глотка",
+    "en": "Throat",
+    "hp": 12,
+    "fx": {
+     "dmg": 2,
+     "fer_plus": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Вой",
+     "en": "Howl",
+     "cost": 1,
+     "target": "none",
+     "energy": 2
+    }
+   },
+   "legs": {
+    "ru": "Задние лапы",
+    "en": "Hind Legs",
+    "hp": 15,
+    "fx": {
+     "dmg": 4,
+     "double": 1
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Задние лапы",
+     "en": "Hind Legs",
+     "cost": 0,
+     "target": "none",
+     "draw": 2
+    }
+   }
+  }
+ },
+ "witch": {
+  "ru": "Ведьмы",
+  "en": "Witches",
+  "weak": "iron",
+  "foreign": "silver",
+  "habit": "curse",
+  "habit_ru": "Наводят порчу: каждый третий ход в сумку до конца боя ложится Порча.",
+  "habit_en": "They hex: every third turn a Hex goes into your bag until the fight ends.",
+  "bodies": {
+   "young": {
+    "hp": 58
+   },
+   "grown": {
+    "hp": 73
+   },
+   "old": {
+    "hp": 91
+   }
+  },
+  "parts": {
+   "tongue": {
+    "ru": "Язык",
+    "en": "Tongue",
+    "hp": 11,
+    "fx": {
+     "dmg": 3,
+     "curse": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Ведьмин язык",
+     "en": "Witch's Tongue",
+     "cost": 0,
+     "target": "none",
+     "purge": 2
+    }
+   },
+   "eye": {
+    "ru": "Третий глаз",
+    "en": "Third Eye",
+    "hp": 10,
+    "fx": {
+     "dmg": 3,
+     "hide": 1
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Третий глаз",
+     "en": "Third Eye",
+     "cost": 0,
+     "target": "none",
+     "reveal": 1,
+     "draw": 1
+    }
+   },
+   "braid": {
+    "ru": "Коса",
+    "en": "Braid",
+    "hp": 14,
+    "fx": {
+     "dmg": 4,
+     "power_minus": 1
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Коса",
+     "en": "Braid",
+     "cost": 1,
+     "target": "part",
+     "skip": 1,
+     "dmg": 4
+    }
+   },
+   "hump": {
+    "ru": "Горб с травами",
+    "en": "Herb Hump",
+    "hp": 13,
+    "fx": {
+     "dmg": 0,
+     "heal_parts": 5
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Травы из горба",
+     "en": "Hump Herbs",
+     "cost": 1,
+     "target": "none",
+     "heal": 6
+    }
+   },
+   "doll": {
+    "ru": "Кукла",
+    "en": "Doll",
+    "hp": 12,
+    "fx": {
+     "dmg": 3
+    },
+    "covers": "decoy",
+    "value": 2,
+    "trophy": {
+     "ru": "Кукла",
+     "en": "Doll",
+     "cost": 1,
+     "target": "none",
+     "block": 12
+    }
+   },
+   "leg": {
+    "ru": "Костяная нога",
+    "en": "Bone Leg",
+    "hp": 16,
+    "fx": {
+     "dmg": 4,
+     "flee": 6
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Костяная нога",
+     "en": "Bone Leg",
+     "cost": 2,
+     "target": "any",
+     "dmg": 16
+    }
+   }
+  }
+ },
+ "miller": {
+  "ru": "Мельник",
+  "en": "The Miller",
+  "boss": true,
+  "weak": "salt",
+  "foreign": "fire",
+  "habit": "knock",
+  "habit_ru": "Выбивают из рук: если сквозь защиту прошло 8 урона и больше, из следующей руки выпадает карта.",
+  "habit_en": "Knock it away: a blow that gets 8 or more through your guard knocks a card out of your next hand.",
+  "bodies": {
+   "boss": {
+    "hp": 150
+   }
+  },
+  "parts": {
+   "stone": {
+    "ru": "Жернов",
+    "en": "Millstone",
+    "hp": 24,
+    "fx": {
+     "dmg": 9,
+     "water": 1
+    },
+    "value": 6,
+    "trophy": {
+     "ru": "Жернов",
+     "en": "Millstone",
+     "cost": 2,
+     "target": "any",
+     "dmg": 18
+    }
+   }
+  }
+ },
+ "upyr": {
+  "ru": "Упыри",
+  "en": "Upyrs",
+  "weak": "aspen",
+  "foreign": "iron",
+  "habit": "drain",
+  "habit_ru": "Пьют: сколько урона дошло до охотника, на столько лечится тело.",
+  "habit_en": "They drink: damage that gets through to you heals the body.",
+  "bodies": {
+   "young": {
+    "hp": 49
+   },
+   "grown": {
+    "hp": 61
+   },
+   "old": {
+    "hp": 77
+   }
+  },
+  "parts": {
+   "fangs": {
+    "ru": "Клыки",
+    "en": "Fangs",
+    "hp": 14,
+    "fx": {
+     "dmg": 6,
+     "drain2": 1
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Клыки упыря",
+     "en": "Upyr Fangs",
+     "cost": 1,
+     "target": "any",
+     "dmg": 6,
+     "heal": 3
+    }
+   },
+   "wings": {
+    "ru": "Крылья",
+    "en": "Wings",
+    "hp": 13,
+    "fx": {
+     "dmg": 3,
+     "fly": 1
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Перепонки",
+     "en": "Wing Leather",
+     "cost": 1,
+     "target": "none",
+     "block": 8,
+     "draw": 1
+    }
+   },
+   "gaze": {
+    "ru": "Взгляд",
+    "en": "Gaze",
+    "hp": 10,
+    "fx": {
+     "dmg": 2,
+     "lock": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Мёртвый взгляд",
+     "en": "Dead Gaze",
+     "cost": 0,
+     "target": "part",
+     "skip": 1
+    }
+   },
+   "hand": {
+    "ru": "Когтистая кисть",
+    "en": "Clawed Hand",
+    "hp": 15,
+    "fx": {
+     "dmg": 5,
+     "strip_block": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Кисть упыря",
+     "en": "Upyr Hand",
+     "cost": 1,
+     "target": "any",
+     "dmg": 5,
+     "strip": 1
+    }
+   },
+   "membrane": {
+    "ru": "Перепонка",
+    "en": "Membrane",
+    "hp": 13,
+    "fx": {
+     "dmg": 2
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Перепонка",
+     "en": "Membrane",
+     "cost": 1,
+     "target": "none",
+     "block": 11
+    },
+    "covers": "part"
+   },
+   "heart": {
+    "ru": "Второе сердце",
+    "en": "Second Heart",
+    "hp": 12,
+    "fx": {
+     "dmg": 0,
+     "revive": 1
+    },
+    "value": 4,
+    "trophy": {
+     "ru": "Второе сердце",
+     "en": "Second Heart",
+     "cost": 1,
+     "target": "none",
+     "heal": 10,
+     "exhaust": 1
+    }
+   }
+  }
+ },
+ "spirit": {
+  "ru": "Духи",
+  "en": "Spirits",
+  "weak": "salt",
+  "foreign": "aspen",
+  "habit": "anchors",
+  "habit_ru": "Якоря: тела нельзя коснуться, пока цел хоть один якорь. Части – вещи в доме.",
+  "habit_en": "Anchors: the body cannot be touched while any anchor stands. The parts are things in the house.",
+  "bodies": {
+   "young": {
+    "hp": 46
+   },
+   "grown": {
+    "hp": 55
+   },
+   "old": {
+    "hp": 72
+   }
+  },
+  "parts": {
+   "mirror": {
+    "ru": "Зеркало",
+    "en": "Mirror",
+    "hp": 14,
+    "fx": {
+     "dmg": 5,
+     "mirror": 1
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Осколок зеркала",
+     "en": "Mirror Shard",
+     "cost": 1,
+     "target": "none",
+     "block": 9
+    }
+   },
+   "cradle": {
+    "ru": "Колыбель",
+    "en": "Cradle",
+    "hp": 13,
+    "fx": {
+     "dmg": 4,
+     "lull": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Колыбельная",
+     "en": "Lullaby",
+     "cost": 0,
+     "target": "part",
+     "skip": 1
+    }
+   },
+   "clock": {
+    "ru": "Часы",
+    "en": "Clock",
+    "hp": 15,
+    "fx": {
+     "dmg": 5,
+     "night": 1
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Стрелки",
+     "en": "Clock Hands",
+     "cost": 0,
+     "target": "none",
+     "energy": 1,
+     "draw": 1,
+     "exhaust": 1
+    }
+   },
+   "portrait": {
+    "ru": "Портрет",
+    "en": "Portrait",
+    "hp": 16,
+    "fx": {
+     "dmg": 4
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Портрет",
+     "en": "Portrait",
+     "cost": 1,
+     "target": "none",
+     "reveal": 1,
+     "block": 6
+    },
+    "covers": "part"
+   },
+   "candle": {
+    "ru": "Свеча",
+    "en": "Candle",
+    "hp": 12,
+    "fx": {
+     "dmg": 6,
+     "dark": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Свеча",
+     "en": "Candle",
+     "cost": 1,
+     "target": "any",
+     "dmg": 7,
+     "mat": "fire"
+    }
+   },
+   "door": {
+    "ru": "Дверь",
+    "en": "Door",
+    "hp": 17,
+    "fx": {
+     "dmg": 5,
+     "door": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Засов",
+     "en": "Door Bolt",
+     "cost": 1,
+     "target": "none",
+     "block": 12
+    }
+   }
+  }
+ },
+ "leshy": {
+  "ru": "Лешие",
+  "en": "Leshies",
+  "weak": "fire",
+  "foreign": "salt",
+  "habit": "grow",
+  "habit_ru": "Растут: части каждый ход набирают по 2 прочности.",
+  "habit_en": "They grow: every turn each part gains 2 toughness.",
+  "bodies": {
+   "young": {
+    "hp": 58
+   },
+   "grown": {
+    "hp": 74
+   },
+   "old": {
+    "hp": 94
+   }
+  },
+  "parts": {
+   "horns": {
+    "ru": "Рога",
+    "en": "Antlers",
+    "hp": 16,
+    "fx": {
+     "dmg": 5,
+     "ramp": 2
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Рога",
+     "en": "Antlers",
+     "cost": 2,
+     "target": "any",
+     "dmg": 14
+    }
+   },
+   "roots": {
+    "ru": "Корни",
+    "en": "Roots",
+    "hp": 15,
+    "fx": {
+     "dmg": 3,
+     "roots": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Корень",
+     "en": "Root",
+     "cost": 1,
+     "target": "part",
+     "skip": 1,
+     "dmg": 3
+    }
+   },
+   "bark": {
+    "ru": "Кора",
+    "en": "Bark",
+    "hp": 14,
+    "fx": {
+     "dmg": 2,
+     "parts_armor": 4
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Кора",
+     "en": "Bark",
+     "cost": 1,
+     "target": "none",
+     "block": 10
+    }
+   },
+   "moss": {
+    "ru": "Мох",
+    "en": "Moss",
+    "hp": 11,
+    "fx": {
+     "dmg": 0,
+     "heal_body": 7
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Мох",
+     "en": "Moss",
+     "cost": 1,
+     "target": "none",
+     "heal": 7
+    }
+   },
+   "nest": {
+    "ru": "Гнездо в ветвях",
+    "en": "Nest in the Boughs",
+    "hp": 12,
+    "fx": {
+     "dmg": 2,
+     "renest": 1
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Гнездо",
+     "en": "Nest",
+     "cost": 0,
+     "target": "none",
+     "draw": 2
+    }
+   },
+   "beard": {
+    "ru": "Борода из лишайника",
+    "en": "Lichen Beard",
+    "hp": 12,
+    "fx": {
+     "dmg": 3,
+     "swap": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Лишайник",
+     "en": "Lichen",
+     "cost": 0,
+     "target": "part",
+     "mark": 3
+    }
+   }
+  }
+ },
+ "dead": {
+  "ru": "Мертвяки",
+  "en": "The Dead",
+  "weak": "aspen",
+  "foreign": "silver",
+  "habit": "postmortem",
+  "habit_ru": "Не кровоточат, а отрубленная часть ещё один ход действует сама.",
+  "habit_en": "They do not bleed; a severed part acts one more turn by itself.",
+  "bodies": {
+   "young": {
+    "hp": 31
+   },
+   "grown": {
+    "hp": 38
+   },
+   "old": {
+    "hp": 48
+   }
+  },
+  "parts": {
+   "jaw": {
+    "ru": "Челюсть",
+    "en": "Jaw",
+    "hp": 14,
+    "fx": {
+     "dmg": 4,
+     "infect": 2
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Гнилой зуб",
+     "en": "Rotten Tooth",
+     "cost": 1,
+     "target": "part",
+     "dmg": 4,
+     "poison": 3
+    }
+   },
+   "hand": {
+    "ru": "Рука",
+    "en": "Hand",
+    "hp": 15,
+    "fx": {
+     "dmg": 3,
+     "grab": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Мёртвая хватка",
+     "en": "Dead Grip",
+     "cost": 1,
+     "target": "none",
+     "draw": 2
+    }
+   },
+   "ribs": {
+    "ru": "Рёбра",
+    "en": "Ribs",
+    "hp": 16,
+    "fx": {
+     "dmg": 2
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Рёбра",
+     "en": "Ribs",
+     "cost": 1,
+     "target": "none",
+     "block": 11
+    },
+    "covers": "body"
+   },
+   "shroud": {
+    "ru": "Саван",
+    "en": "Shroud",
+    "hp": 11,
+    "fx": {
+     "dmg": 2,
+     "shroud": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Саван",
+     "en": "Shroud",
+     "cost": 0,
+     "target": "none",
+     "block": 5
+    }
+   },
+   "gut": {
+    "ru": "Гнилое нутро",
+    "en": "Rotten Gut",
+    "hp": 12,
+    "fx": {
+     "dmg": 2,
+     "half_block": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Трупный яд",
+     "en": "Corpse Venom",
+     "cost": 1,
+     "target": "all",
+     "dmg": 3,
+     "poison": 1
+    }
+   },
+   "bell": {
+    "ru": "Могильный колокольчик",
+    "en": "Grave Bell",
+    "hp": 13,
+    "fx": {
+     "dmg": 1,
+     "raise": 1
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Колокольчик",
+     "en": "Bell",
+     "cost": 1,
+     "target": "part",
+     "skip": 1,
+     "mark": 2
+    }
+   }
+  }
+ },
+ "swarm": {
+  "ru": "Гнездо",
+  "en": "The Swarm",
+  "weak": "fire",
+  "foreign": "iron",
+  "habit": "brood",
+  "habit_ru": "Плодятся: частей много, и все слабые; каждые два хода одна отрубленная отрастает.",
+  "habit_en": "They breed: many weak parts; every two turns a severed one grows back.",
+  "bodies": {
+   "young": {
+    "hp": 59
+   },
+   "grown": {
+    "hp": 74
+   },
+   "old": {
+    "hp": 94
+   }
+  },
+  "parts": {
+   "mandibles": {
+    "ru": "Жвалы",
+    "en": "Mandibles",
+    "hp": 9,
+    "fx": {
+     "dmg": 3,
+     "hits": 2
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Жвалы",
+     "en": "Mandibles",
+     "cost": 1,
+     "target": "any",
+     "dmg": 3,
+     "hits": 2
+    }
+   },
+   "sting": {
+    "ru": "Жало",
+    "en": "Sting",
+    "hp": 9,
+    "fx": {
+     "dmg": 4,
+     "venom": 2
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Жало",
+     "en": "Sting",
+     "cost": 1,
+     "target": "part",
+     "dmg": 3,
+     "poison": 3
+    }
+   },
+   "larvae": {
+    "ru": "Личинки",
+    "en": "Larvae",
+    "hp": 8,
+    "fx": {
+     "dmg": 0,
+     "breed": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Личинки",
+     "en": "Larvae",
+     "cost": 0,
+     "target": "none",
+     "draw": 1,
+     "energy": 1,
+     "exhaust": 1
+    }
+   },
+   "wings": {
+    "ru": "Крылья",
+    "en": "Wings",
+    "hp": 8,
+    "fx": {
+     "dmg": 3,
+     "evade": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Слюда крыльев",
+     "en": "Wing Mica",
+     "cost": 0,
+     "target": "none",
+     "block": 5
+    }
+   },
+   "carapace": {
+    "ru": "Панцирь",
+    "en": "Carapace",
+    "hp": 10,
+    "fx": {
+     "dmg": 2,
+     "body_armor": 5
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Панцирь",
+     "en": "Carapace",
+     "cost": 1,
+     "target": "none",
+     "block": 9
+    }
+   },
+   "web": {
+    "ru": "Паутина",
+    "en": "Web",
+    "hp": 9,
+    "fx": {
+     "dmg": 3,
+     "power_minus": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Паутина",
+     "en": "Web",
+     "cost": 1,
+     "target": "part",
+     "skip": 1
+    }
+   }
+  }
+ },
+ "changeling": {
+  "ru": "Подменыши",
+  "en": "Changelings",
+  "weak": "iron",
+  "foreign": "fire",
+  "habit": "lie",
+  "habit_ru": "Лгут: показанные намерения и улики о них могут быть ложными.",
+  "habit_en": "They lie: the intents they show and the clues about them may be false.",
+  "bodies": {
+   "young": {
+    "hp": 61
+   },
+   "grown": {
+    "hp": 77
+   },
+   "old": {
+    "hp": 96
+   }
+  },
+  "parts": {
+   "face": {
+    "ru": "Чужое лицо",
+    "en": "Borrowed Face",
+    "hp": 12,
+    "fx": {
+     "dmg": 4,
+     "false_face": 1
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Восковое лицо",
+     "en": "Wax Face",
+     "cost": 0,
+     "target": "none",
+     "reveal": 1,
+     "draw": 1
+    }
+   },
+   "voice": {
+    "ru": "Голос",
+    "en": "Voice",
+    "hp": 11,
+    "fx": {
+     "dmg": 0,
+     "echo": 1
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Голос",
+     "en": "Voice",
+     "cost": 1,
+     "target": "any",
+     "dmg": 8
+    }
+   },
+   "fingers": {
+    "ru": "Длинные пальцы",
+    "en": "Long Fingers",
+    "hp": 14,
+    "fx": {
+     "dmg": 3,
+     "steal": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Пальцы",
+     "en": "Fingers",
+     "cost": 0,
+     "target": "none",
+     "draw": 2,
+     "exhaust": 1
+    }
+   },
+   "skin": {
+    "ru": "Гладкая кожа",
+    "en": "Smooth Skin",
+    "hp": 13,
+    "fx": {
+     "dmg": 3,
+     "slip": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Кожа",
+     "en": "Skin",
+     "cost": 1,
+     "target": "none",
+     "block": 9
+    }
+   },
+   "cry": {
+    "ru": "Детский плач",
+    "en": "A Child's Cry",
+    "hp": 10,
+    "fx": {
+     "dmg": 2,
+     "cry": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Плач",
+     "en": "Cry",
+     "cost": 1,
+     "target": "part",
+     "skip": 1
+    }
+   },
+   "joints": {
+    "ru": "Вывернутые суставы",
+    "en": "Twisted Joints",
+    "hp": 15,
+    "fx": {
+     "dmg": 5,
+     "joints": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Сустав",
+     "en": "Joint",
+     "cost": 1,
+     "target": "any",
+     "dmg": 6,
+     "mark": 2
+    }
+   }
+  }
+ },
+ "imp": {
+  "ru": "Бесы",
+  "en": "Imps",
+  "weak": "silver",
+  "foreign": "fire",
+  "habit": "deal",
+  "habit_ru": "Сделки: кладут в руку «Договор» – сильную карту с отложенной платой.",
+  "habit_en": "Deals: they put a Contract in your hand – a strong card paid for later.",
+  "bodies": {
+   "young": {
+    "hp": 54
+   },
+   "grown": {
+    "hp": 68
+   },
+   "old": {
+    "hp": 84
+   }
+  },
+  "parts": {
+   "horns": {
+    "ru": "Рога",
+    "en": "Horns",
+    "hp": 14,
+    "fx": {
+     "dmg": 5,
+     "vs_debt": 3
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Рог",
+     "en": "Horn",
+     "cost": 1,
+     "target": "any",
+     "dmg": 7
+    }
+   },
+   "tail": {
+    "ru": "Хвост",
+    "en": "Tail",
+    "hp": 12,
+    "fx": {
+     "dmg": 3,
+     "knock": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Хвост беса",
+     "en": "Imp Tail",
+     "cost": 1,
+     "target": "part",
+     "skip": 1,
+     "dmg": 2
+    }
+   },
+   "hooves": {
+    "ru": "Копыта",
+    "en": "Hooves",
+    "hp": 15,
+    "fx": {
+     "dmg": 4,
+     "strip_block": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Копыто",
+     "en": "Hoof",
+     "cost": 1,
+     "target": "any",
+     "dmg": 5,
+     "strip": 1
+    }
+   },
+   "tongue": {
+    "ru": "Язык",
+    "en": "Tongue",
+    "hp": 10,
+    "fx": {
+     "dmg": 2,
+     "deal": 1
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Бесов язык",
+     "en": "Imp Tongue",
+     "cost": 0,
+     "target": "none",
+     "energy": 2,
+     "exhaust": 1
+    }
+   },
+   "seal": {
+    "ru": "Печать",
+    "en": "Seal",
+    "hp": 12,
+    "fx": {
+     "dmg": 2,
+     "collect": 1
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Печать",
+     "en": "Seal",
+     "cost": 1,
+     "target": "none",
+     "block": 8
+    }
+   },
+   "wings": {
+    "ru": "Обгорелые крылья",
+    "en": "Burnt Wings",
+    "hp": 13,
+    "fx": {
+     "dmg": 3,
+     "dodge_cost": 2
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Пепел крыльев",
+     "en": "Wing Ash",
+     "cost": 1,
+     "target": "none",
+     "block": 7,
+     "draw": 1
+    }
+   }
+  }
+ },
+ "rusalka": {
+  "ru": "Русалки",
+  "en": "Rusalki",
+  "district": true,
+  "weak": "silver",
+  "foreign": "fire",
+  "habit": "song",
+  "habit_ru": "Песня у воды. После каждого второго хода при двух и более целых частях вы берёте на карту меньше.",
+  "habit_en": "River song. Every second turn, draw one fewer card next turn if at least two parts remain.",
+  "bodies": {
+   "young": {
+    "hp": 55
+   },
+   "grown": {
+    "hp": 69
+   },
+   "old": {
+    "hp": 86
+   }
+  },
+  "parts": {
+   "crown": {
+    "ru": "Венок кувшинок",
+    "en": "Lily wreath",
+    "hp": 11,
+    "fx": {
+     "dmg": 4,
+     "heal_parts": 3
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Венок кувшинок",
+     "en": "Lily wreath",
+     "cost": 1,
+     "target": "none",
+     "heal": 4,
+     "draw": 1
+    }
+   },
+   "comb": {
+    "ru": "Костяной гребень",
+    "en": "Bone comb",
+    "hp": 13,
+    "fx": {
+     "dmg": 5,
+     "draw_minus": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Костяной гребень",
+     "en": "Bone comb",
+     "cost": 1,
+     "target": "any",
+     "dmg": 5,
+     "draw": 1
+    }
+   },
+   "braid": {
+    "ru": "Зелёная коса",
+    "en": "Weed braid",
+    "hp": 15,
+    "fx": {
+     "dmg": 4,
+     "grab": 1
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Зелёная коса",
+     "en": "Weed braid",
+     "cost": 1,
+     "target": "part",
+     "skip": 1,
+     "mark": 2
+    }
+   },
+   "shell": {
+    "ru": "Перламутр",
+    "en": "Pearl shell",
+    "hp": 12,
+    "fx": {
+     "dmg": 3,
+     "body_armor": 5
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Перламутр",
+     "en": "Pearl shell",
+     "cost": 1,
+     "target": "none",
+     "block": 9
+    },
+    "covers": "part"
+   },
+   "sash": {
+    "ru": "Алый пояс",
+    "en": "Scarlet sash",
+    "hp": 14,
+    "fx": {
+     "dmg": 6,
+     "tax": 1
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Алый пояс",
+     "en": "Scarlet sash",
+     "cost": 1,
+     "target": "none",
+     "energy": 2
+    }
+   },
+   "net": {
+    "ru": "Сеть из тины",
+    "en": "Weed net",
+    "hp": 13,
+    "fx": {
+     "dmg": 4,
+     "roots": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Сеть из тины",
+     "en": "Weed net",
+     "cost": 1,
+     "target": "part",
+     "trap": {
+      "dmg": 6,
+      "cancel": 1
+     }
+    }
+   }
+  }
+ },
+ "vodyanoy": {
+  "ru": "Водяные",
+  "en": "Water Masters",
+  "district": true,
+  "weak": "aspen",
+  "foreign": "salt",
+  "habit": "tide",
+  "habit_ru": "Прилив. В конце каждого второго хода зверя тело получает 5 брони на один ход.",
+  "habit_en": "High tide. After every second beast turn the body gains 5 armour for one turn.",
+  "bodies": {
+   "young": {
+    "hp": 58
+   },
+   "grown": {
+    "hp": 72
+   },
+   "old": {
+    "hp": 89
+   }
+  },
+  "parts": {
+   "fin": {
+    "ru": "Спинной плавник",
+    "en": "Dorsal fin",
+    "hp": 14,
+    "fx": {
+     "dmg": 6,
+     "pierce": 3
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Спинной плавник",
+     "en": "Dorsal fin",
+     "cost": 1,
+     "target": "any",
+     "dmg": 7,
+     "strip": 1
+    }
+   },
+   "gills": {
+    "ru": "Жабры",
+    "en": "Gills",
+    "hp": 12,
+    "fx": {
+     "dmg": 4,
+     "heal_body": 4
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Жабры",
+     "en": "Gills",
+     "cost": 1,
+     "target": "none",
+     "heal": 5
+    }
+   },
+   "coin": {
+    "ru": "Мельничный пятак",
+    "en": "Mill coin",
+    "hp": 10,
+    "fx": {
+     "dmg": 4,
+     "tax": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Мельничный пятак",
+     "en": "Mill coin",
+     "cost": 1,
+     "target": "none",
+     "draw": 2
+    }
+   },
+   "scales": {
+    "ru": "Речная броня",
+    "en": "River scales",
+    "hp": 16,
+    "fx": {
+     "dmg": 3,
+     "parts_armor": 3
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Речная броня",
+     "en": "River scales",
+     "cost": 1,
+     "target": "none",
+     "block": 8,
+     "draw": 1
+    },
+    "covers": "body"
+   },
+   "anchor": {
+    "ru": "Ржавый якорь",
+    "en": "Rusty anchor",
+    "hp": 17,
+    "fx": {
+     "dmg": 7
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Ржавый якорь",
+     "en": "Rusty anchor",
+     "cost": 2,
+     "target": "part",
+     "dmg": 10,
+     "mark": 1
+    }
+   },
+   "trap": {
+    "ru": "Верша",
+    "en": "Fish trap",
+    "hp": 12,
+    "fx": {
+     "dmg": 4,
+     "grab": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Верша",
+     "en": "Fish trap",
+     "cost": 1,
+     "target": "part",
+     "trap": {
+      "dmg": 8,
+      "cancel": 1
+     }
+    }
+   }
+  }
+ },
+ "bolotnik": {
+  "ru": "Болотники",
+  "en": "Bog Walkers",
+  "district": true,
+  "weak": "fire",
+  "foreign": "iron",
+  "habit": "bog",
+  "habit_ru": "Трясина. Если вы оставили силу в конце хода, тело восстанавливает 4 здоровья после ответа зверя.",
+  "habit_en": "Quagmire. Leave any power unspent and the body heals 4 after the beast acts.",
+  "bodies": {
+   "young": {
+    "hp": 55
+   },
+   "grown": {
+    "hp": 69
+   },
+   "old": {
+    "hp": 86
+   }
+  },
+  "parts": {
+   "reeds": {
+    "ru": "Рогоз",
+    "en": "Reed tuft",
+    "hp": 12,
+    "fx": {
+     "dmg": 4,
+     "shroud": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Рогоз",
+     "en": "Reed tuft",
+     "cost": 1,
+     "target": "none",
+     "reveal": 1,
+     "draw": 1
+    }
+   },
+   "toad": {
+    "ru": "Жаба",
+    "en": "Toad",
+    "hp": 11,
+    "fx": {
+     "dmg": 3,
+     "venom": 2
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Жаба",
+     "en": "Toad",
+     "cost": 1,
+     "target": "part",
+     "dmg": 4,
+     "poison": 3
+    }
+   },
+   "jug": {
+    "ru": "Кувшин с омутом",
+    "en": "Bottomless jug",
+    "hp": 12,
+    "fx": {
+     "dmg": 5,
+     "night": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Кувшин с омутом",
+     "en": "Bottomless jug",
+     "cost": 1,
+     "target": "none",
+     "energy": 1,
+     "draw": 1
+    }
+   },
+   "peat": {
+    "ru": "Торфяной панцирь",
+    "en": "Peat shield",
+    "hp": 16,
+    "fx": {
+     "dmg": 4,
+     "body_armor": 4
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Торфяной панцирь",
+     "en": "Peat shield",
+     "cost": 1,
+     "target": "none",
+     "block": 10
+    },
+    "covers": "part"
+   },
+   "lamp": {
+    "ru": "Блуждающий огонь",
+    "en": "Marsh light",
+    "hp": 10,
+    "fx": {
+     "dmg": 4,
+     "hide": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Блуждающий огонь",
+     "en": "Marsh light",
+     "cost": 1,
+     "target": "part",
+     "reveal": 1,
+     "mark": 3
+    }
+   },
+   "roots": {
+    "ru": "Корневище",
+    "en": "Root mass",
+    "hp": 15,
+    "fx": {
+     "dmg": 6,
+     "half_block": 1
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Корневище",
+     "en": "Root mass",
+     "cost": 1,
+     "target": "part",
+     "dmg": 6,
+     "skip": 1
+    }
+   }
+  }
+ },
+ "kikimora": {
+  "ru": "Кикиморы",
+  "en": "Kikimoras",
+  "district": true,
+  "weak": "iron",
+  "foreign": "aspen",
+  "habit": "spindle",
+  "habit_ru": "Прялка. Сыграйте три карты из руки за ход, и в этот ход каждый удар зверя станет на 1 сильнее.",
+  "habit_en": "Spinning wheel. Play three cards from your hand in one turn and each beast blow deals 1 more that turn.",
+  "bodies": {
+   "young": {
+    "hp": 56
+   },
+   "grown": {
+    "hp": 70
+   },
+   "old": {
+    "hp": 87
+   }
+  },
+  "parts": {
+   "spindle": {
+    "ru": "Веретено",
+    "en": "Spindle",
+    "hp": 13,
+    "fx": {
+     "dmg": 5,
+     "pierce": 3
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Веретено",
+     "en": "Spindle",
+     "cost": 1,
+     "target": "any",
+     "dmg": 4,
+     "hits": 2
+    }
+   },
+   "shuttle": {
+    "ru": "Челнок",
+    "en": "Shuttle",
+    "hp": 12,
+    "fx": {
+     "dmg": 2,
+     "hits": 2
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Челнок",
+     "en": "Shuttle",
+     "cost": 1,
+     "target": "any",
+     "dmg": 3,
+     "hits": 2,
+     "draw": 1
+    }
+   },
+   "wing": {
+    "ru": "Серое крыло",
+    "en": "Grey wing",
+    "hp": 14,
+    "fx": {
+     "dmg": 5,
+     "evade": 1
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Серое крыло",
+     "en": "Grey wing",
+     "cost": 1,
+     "target": "none",
+     "block": 6,
+     "draw": 1
+    }
+   },
+   "tow": {
+    "ru": "Кудель",
+    "en": "Tow",
+    "hp": 11,
+    "fx": {
+     "dmg": 4,
+     "tax": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Кудель",
+     "en": "Tow",
+     "cost": 1,
+     "target": "none",
+     "purge": 2,
+     "draw": 2
+    }
+   },
+   "keys": {
+    "ru": "Связка ключей",
+    "en": "Keyring",
+    "hp": 14,
+    "fx": {
+     "dmg": 4,
+     "lock": 1
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Связка ключей",
+     "en": "Keyring",
+     "cost": 1,
+     "target": "any",
+     "dmg": 6,
+     "strip": 1
+    }
+   },
+   "doll": {
+    "ru": "Соломенная кукла",
+    "en": "Straw doll",
+    "hp": 12,
+    "fx": {
+     "dmg": 4,
+     "curse": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Соломенная кукла",
+     "en": "Straw doll",
+     "cost": 1,
+     "target": "part",
+     "turn": 1
+    }
+   }
+  }
+ },
+ "shishiga": {
+  "ru": "Шишиги",
+  "en": "Shishigas",
+  "district": true,
+  "weak": "silver",
+  "foreign": "salt",
+  "habit": "pounce",
+  "habit_ru": "Наскок. Если в начале атаки части у вас нет защиты, каждый её удар сильнее на 2.",
+  "habit_en": "Pounce. A part that starts its attack while you have no guard deals 2 more per hit.",
+  "bodies": {
+   "young": {
+    "hp": 54
+   },
+   "grown": {
+    "hp": 68
+   },
+   "old": {
+    "hp": 85
+   }
+  },
+  "parts": {
+   "skull": {
+    "ru": "Вороний череп",
+    "en": "Raven skull",
+    "hp": 13,
+    "fx": {
+     "dmg": 5,
+     "pierce": 2
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Вороний череп",
+     "en": "Raven skull",
+     "cost": 1,
+     "target": "any",
+     "dmg": 8
+    }
+   },
+   "eye": {
+    "ru": "Совиный глаз",
+    "en": "Owl eye",
+    "hp": 10,
+    "fx": {
+     "dmg": 4,
+     "dark": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Совиный глаз",
+     "en": "Owl eye",
+     "cost": 1,
+     "target": "none",
+     "reveal": 1,
+     "draw": 2
+    }
+   },
+   "mane": {
+    "ru": "Седая прядь",
+    "en": "Grey lock",
+    "hp": 12,
+    "fx": {
+     "dmg": 4,
+     "roots": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Седая прядь",
+     "en": "Grey lock",
+     "cost": 1,
+     "target": "part",
+     "skip": 1,
+     "draw": 1
+    }
+   },
+   "cone": {
+    "ru": "Шишка с хвоей",
+    "en": "Needle cone",
+    "hp": 14,
+    "fx": {
+     "dmg": 5,
+     "parts_armor": 2
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Шишка с хвоей",
+     "en": "Needle cone",
+     "cost": 1,
+     "target": "none",
+     "trap_all": 4
+    }
+   },
+   "claw": {
+    "ru": "Птичья лапа",
+    "en": "Bird claw",
+    "hp": 15,
+    "fx": {
+     "dmg": 6,
+     "grab": 1
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Птичья лапа",
+     "en": "Bird claw",
+     "cost": 1,
+     "target": "part",
+     "dmg": 6,
+     "bleed_plus": 1
+    }
+   },
+   "bur": {
+    "ru": "Репьи",
+    "en": "Burrs",
+    "hp": 11,
+    "fx": {
+     "dmg": 4,
+     "tax": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Репьи",
+     "en": "Burrs",
+     "cost": 1,
+     "target": "part",
+     "mark": 2,
+     "dmg": 5
+    }
+   }
+  }
+ },
+ "moroznik": {
+  "ru": "Морозники",
+  "en": "Frost Walkers",
+  "district": true,
+  "weak": "fire",
+  "foreign": "silver",
+  "habit": "frost",
+  "habit_ru": "Озноб. Каждый удар зверя, прошедший сквозь защиту, повышает цену одной карты в следующей руке на 1.",
+  "habit_en": "Chill. Each beast blow that gets through guard adds 1 to the cost of a card in your next hand.",
+  "bodies": {
+   "young": {
+    "hp": 54
+   },
+   "grown": {
+    "hp": 68
+   },
+   "old": {
+    "hp": 85
+   }
+  },
+  "parts": {
+   "crown": {
+    "ru": "Ледяной венец",
+    "en": "Ice crown",
+    "hp": 14,
+    "fx": {
+     "dmg": 5,
+     "parts_armor": 2
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Ледяной венец",
+     "en": "Ice crown",
+     "cost": 1,
+     "target": "none",
+     "block": 7,
+     "power_next": 1
+    }
+   },
+   "flake": {
+    "ru": "Снежная звезда",
+    "en": "Frost star",
+    "hp": 11,
+    "fx": {
+     "dmg": 4,
+     "draw_minus": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Снежная звезда",
+     "en": "Frost star",
+     "cost": 1,
+     "target": "all",
+     "dmg": 5
+    }
+   },
+   "ice": {
+    "ru": "Сосулька",
+    "en": "Icicle",
+    "hp": 12,
+    "fx": {
+     "dmg": 6,
+     "pierce": 3
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Сосулька",
+     "en": "Icicle",
+     "cost": 1,
+     "target": "any",
+     "dmg": 8,
+     "strip": 1
+    }
+   },
+   "fur": {
+    "ru": "Меховой ворот",
+    "en": "Fur mantle",
+    "hp": 16,
+    "fx": {
+     "dmg": 3,
+     "body_armor": 5
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Меховой ворот",
+     "en": "Fur mantle",
+     "cost": 1,
+     "target": "none",
+     "block": 11
+    },
+    "covers": "part"
+   },
+   "lock": {
+    "ru": "Мёрзлый замок",
+    "en": "Frozen lock",
+    "hp": 13,
+    "fx": {
+     "dmg": 4,
+     "lock": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Мёрзлый замок",
+     "en": "Frozen lock",
+     "cost": 1,
+     "target": "part",
+     "skip": 1,
+     "block": 4
+    }
+   },
+   "bell": {
+    "ru": "Бубенец",
+    "en": "Sleigh bell",
+    "hp": 10,
+    "fx": {
+     "dmg": 4,
+     "half_block": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Бубенец",
+     "en": "Sleigh bell",
+     "cost": 1,
+     "target": "none",
+     "energy": 1,
+     "draw": 2
+    }
+   }
+  }
+ },
+ "bannik": {
+  "ru": "Банники",
+  "en": "Bathhouse Spirits",
+  "district": true,
+  "weak": "salt",
+  "foreign": "fire",
+  "habit": "steam",
+  "habit_ru": "Густой пар. После каждого третьего хода зверя карты дают вдвое меньше защиты на один ход.",
+  "habit_en": "Scalding steam. After every third beast turn, cards grant half guard for one turn.",
+  "bodies": {
+   "young": {
+    "hp": 58
+   },
+   "grown": {
+    "hp": 72
+   },
+   "old": {
+    "hp": 89
+   }
+  },
+  "parts": {
+   "hat": {
+    "ru": "Войлочный колпак",
+    "en": "Felt hat",
+    "hp": 13,
+    "fx": {
+     "dmg": 4,
+     "hide": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Войлочный колпак",
+     "en": "Felt hat",
+     "cost": 1,
+     "target": "none",
+     "reveal": 1,
+     "block": 6
+    }
+   },
+   "whisk": {
+    "ru": "Банный веник",
+    "en": "Birch whisk",
+    "hp": 14,
+    "fx": {
+     "dmg": 2,
+     "hits": 2
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Банный веник",
+     "en": "Birch whisk",
+     "cost": 2,
+     "target": "any",
+     "dmg": 3,
+     "hits": 3
+    }
+   },
+   "ladle": {
+    "ru": "Ковш",
+    "en": "Dipper",
+    "hp": 12,
+    "fx": {
+     "dmg": 4,
+     "heal_parts": 4
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Ковш",
+     "en": "Dipper",
+     "cost": 1,
+     "target": "none",
+     "heal": 4,
+     "purge": 1
+    }
+   },
+   "rock": {
+    "ru": "Камень из печи",
+    "en": "Sauna stone",
+    "hp": 17,
+    "fx": {
+     "dmg": 6,
+     "body_armor": 3
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Камень из печи",
+     "en": "Sauna stone",
+     "cost": 2,
+     "target": "any",
+     "dmg": 9,
+     "block": 3
+    }
+   },
+   "bucket": {
+    "ru": "Шайка",
+    "en": "Iron pail",
+    "hp": 15,
+    "fx": {
+     "dmg": 5,
+     "strip_block": 1
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Шайка",
+     "en": "Iron pail",
+     "cost": 1,
+     "target": "any",
+     "dmg": 7,
+     "strip": 1
+    }
+   },
+   "towel": {
+    "ru": "Узел полотенца",
+    "en": "Towel knot",
+    "hp": 12,
+    "fx": {
+     "dmg": 4,
+     "grab": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Узел полотенца",
+     "en": "Towel knot",
+     "cost": 1,
+     "target": "part",
+     "trap": {
+      "dmg": 7,
+      "cancel": 1
+     }
+    }
+   }
+  }
+ },
+ "poludnitsa": {
+  "ru": "Полудницы",
+  "en": "Noonwraiths",
+  "district": true,
+  "weak": "aspen",
+  "foreign": "fire",
+  "habit": "noon",
+  "habit_ru": "Зной. Каждый третий ход все удары зверя сильнее на 3. Приберегите защиту.",
+  "habit_en": "Heat haze. Every third turn all beast blows deal 3 more. Save your guard.",
+  "bodies": {
+   "young": {
+    "hp": 53
+   },
+   "grown": {
+    "hp": 67
+   },
+   "old": {
+    "hp": 84
+   }
+  },
+  "parts": {
+   "wreath": {
+    "ru": "Венок из ржи",
+    "en": "Rye crown",
+    "hp": 13,
+    "fx": {
+     "dmg": 4,
+     "heal_parts": 3
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Венок из ржи",
+     "en": "Rye crown",
+     "cost": 1,
+     "target": "none",
+     "heal": 3,
+     "draw": 1
+    }
+   },
+   "sun": {
+    "ru": "Солнечный лик",
+    "en": "Sun face",
+    "hp": 14,
+    "fx": {
+     "dmg": 6,
+     "bonus_open": 2
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Солнечный лик",
+     "en": "Sun face",
+     "cost": 1,
+     "target": "any",
+     "dmg": 8,
+     "execute": 1
+    }
+   },
+   "veil": {
+    "ru": "Полотняная фата",
+    "en": "Linen veil",
+    "hp": 12,
+    "fx": {
+     "dmg": 4,
+     "shroud": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Полотняная фата",
+     "en": "Linen veil",
+     "cost": 1,
+     "target": "none",
+     "reveal": 1,
+     "draw": 2
+    }
+   },
+   "poppy": {
+    "ru": "Мак",
+    "en": "Poppy",
+    "hp": 10,
+    "fx": {
+     "dmg": 4,
+     "lull": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Мак",
+     "en": "Poppy",
+     "cost": 1,
+     "target": "part",
+     "skip": 1,
+     "heal": 2
+    }
+   },
+   "sheaf": {
+    "ru": "Последний сноп",
+    "en": "Last sheaf",
+    "hp": 16,
+    "fx": {
+     "dmg": 5
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Последний сноп",
+     "en": "Last sheaf",
+     "cost": 1,
+     "target": "none",
+     "block": 8,
+     "power_next": 1
+    },
+    "covers": "part"
+   },
+   "glass": {
+    "ru": "Песочные часы",
+    "en": "Hourglass",
+    "hp": 12,
+    "fx": {
+     "dmg": 4,
+     "ramp": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Песочные часы",
+     "en": "Hourglass",
+     "cost": 1,
+     "target": "none",
+     "energy": 1,
+     "power_next": 1
+    }
+   }
+  }
+ },
+ "mora": {
+  "ru": "Моры",
+  "en": "Moras",
+  "district": true,
+  "weak": "salt",
+  "foreign": "iron",
+  "habit": "nightmare",
+  "habit_ru": "Дрёма. В чётный ход ударьте по части, иначе в следующей руке уснёт самая дорогая карта.",
+  "habit_en": "Drowsiness. Hit a part on even turns or the costliest card in your next hand falls asleep.",
+  "bodies": {
+   "young": {
+    "hp": 56
+   },
+   "grown": {
+    "hp": 70
+   },
+   "old": {
+    "hp": 87
+   }
+  },
+  "parts": {
+   "band": {
+    "ru": "Повязка",
+    "en": "Blindfold",
+    "hp": 11,
+    "fx": {
+     "dmg": 4,
+     "dark": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Повязка",
+     "en": "Blindfold",
+     "cost": 1,
+     "target": "part",
+     "reveal": 1,
+     "skip": 1
+    }
+   },
+   "moth": {
+    "ru": "Ночной мотылёк",
+    "en": "Night moth",
+    "hp": 12,
+    "fx": {
+     "dmg": 4,
+     "draw_minus": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Ночной мотылёк",
+     "en": "Night moth",
+     "cost": 1,
+     "target": "any",
+     "dmg": 4,
+     "draw": 2
+    }
+   },
+   "braid": {
+    "ru": "Чёрная коса",
+    "en": "Black braid",
+    "hp": 14,
+    "fx": {
+     "dmg": 5,
+     "half_block": 1
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Чёрная коса",
+     "en": "Black braid",
+     "cost": 2,
+     "target": "part",
+     "dmg": 5,
+     "turn": 1
+    }
+   },
+   "mask": {
+    "ru": "Фарфоровая маска",
+    "en": "Porcelain mask",
+    "hp": 13,
+    "fx": {
+     "dmg": 4,
+     "body_armor": 5
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Фарфоровая маска",
+     "en": "Porcelain mask",
+     "cost": 1,
+     "target": "none",
+     "block": 9,
+     "reveal": 1
+    },
+    "covers": "part"
+   },
+   "moon": {
+    "ru": "Ущербный месяц",
+    "en": "Waning moon",
+    "hp": 12,
+    "fx": {
+     "dmg": 5,
+     "night": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Ущербный месяц",
+     "en": "Waning moon",
+     "cost": 1,
+     "target": "part",
+     "dmg": 6,
+     "mark": 2
+    }
+   },
+   "knot": {
+    "ru": "Сонный узел",
+    "en": "Sleep knot",
+    "hp": 14,
+    "fx": {
+     "dmg": 4,
+     "lock": 1
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Сонный узел",
+     "en": "Sleep knot",
+     "cost": 1,
+     "target": "part",
+     "trap": {
+      "dmg": 6,
+      "cancel": 1
+     },
+     "draw": 1
+    }
+   }
+  }
+ },
+ "domovoy": {
+  "ru": "Домовые",
+  "en": "Hearth Keepers",
+  "district": true,
+  "weak": "iron",
+  "foreign": "silver",
+  "habit": "hearth",
+  "habit_ru": "Семейный круг. Каждая отсечённая часть восстанавливает остальным частям по 3 прочности.",
+  "habit_en": "Family circle. Every cut restores 3 HP to each remaining part.",
+  "bodies": {
+   "young": {
+    "hp": 57
+   },
+   "grown": {
+    "hp": 71
+   },
+   "old": {
+    "hp": 88
+   }
+  },
+  "parts": {
+   "cap": {
+    "ru": "Рыжий колпак",
+    "en": "Russet cap",
+    "hp": 12,
+    "fx": {
+     "dmg": 4,
+     "steal": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Рыжий колпак",
+     "en": "Russet cap",
+     "cost": 1,
+     "target": "none",
+     "draw": 2,
+     "purge": 1
+    }
+   },
+   "ring": {
+    "ru": "Дверное кольцо",
+    "en": "Door ring",
+    "hp": 14,
+    "fx": {
+     "dmg": 5,
+     "door": 1
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Дверное кольцо",
+     "en": "Door ring",
+     "cost": 1,
+     "target": "none",
+     "block": 7,
+     "draw": 1
+    }
+   },
+   "broom": {
+    "ru": "Помело",
+    "en": "Broom",
+    "hp": 13,
+    "fx": {
+     "dmg": 4,
+     "knock": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Помело",
+     "en": "Broom",
+     "cost": 1,
+     "target": "all",
+     "dmg": 5
+    }
+   },
+   "pouch": {
+    "ru": "Мешок пшена",
+    "en": "Millet sack",
+    "hp": 15,
+    "fx": {
+     "dmg": 4,
+     "heal_body": 4
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Мешок пшена",
+     "en": "Millet sack",
+     "cost": 1,
+     "target": "none",
+     "heal": 5,
+     "draw": 1
+    }
+   },
+   "shoe": {
+    "ru": "Подкова",
+    "en": "Horseshoe",
+    "hp": 16,
+    "fx": {
+     "dmg": 6,
+     "body_armor": 3
+    },
+    "value": 3,
+    "trophy": {
+     "ru": "Подкова",
+     "en": "Horseshoe",
+     "cost": 1,
+     "target": "any",
+     "dmg": 7,
+     "block": 4
+    }
+   },
+   "bast": {
+    "ru": "Лапоть",
+    "en": "Bast shoe",
+    "hp": 12,
+    "fx": {
+     "dmg": 5,
+     "swap": 1
+    },
+    "value": 2,
+    "trophy": {
+     "ru": "Лапоть",
+     "en": "Bast shoe",
+     "cost": 1,
+     "target": "none",
+     "energy": 1,
+     "draw": 1
+    }
+   }
+  }
+ },
+ "vozhak": {
+  "ru": "Вожак",
+  "en": "The Pack Leader",
+  "boss": true,
+  "weak": "silver",
+  "foreign": "aspen",
+  "habit": "regrow",
+  "habit_ru": "Отрастают: через три хода отрубленная часть вырастает снова – слабее и без трофея. Первый трофей остаётся у вас.",
+  "habit_en": "They grow back: a severed part regrows in three turns – weaker, and with no trophy; you keep the first one.",
+  "bodies": {
+   "boss": {
+    "hp": 135
+   }
+  },
+  "parts": {
+   "pelt": {
+    "ru": "Седая шкура",
+    "en": "Grey Pelt",
+    "hp": 18,
+    "fx": {
+     "dmg": 7
+    },
+    "value": 6,
+    "trophy": {
+     "ru": "Шкура вожака",
+     "en": "Leader's Pelt",
+     "cost": 2,
+     "target": "none",
+     "block": 16,
+     "keep_block": 1
+    }
+   }
+  }
+ },
+ "barynya": {
+  "ru": "Барыня",
+  "en": "The Mistress",
+  "boss": true,
+  "weak": "aspen",
+  "foreign": "silver",
+  "habit": "drain",
+  "habit_ru": "Пьют: сколько урона дошло до охотника, на столько лечится тело.",
+  "habit_en": "They drink: damage that gets through to you heals the body.",
+  "bodies": {
+   "boss": {
+    "hp": 140
+   }
+  },
+  "parts": {
+   "veil": {
+    "ru": "Вуаль",
+    "en": "Veil",
+    "hp": 20,
+    "fx": {
+     "dmg": 4,
+     "lock": 1
+    },
+    "value": 6,
+    "trophy": {
+     "ru": "Вуаль барыни",
+     "en": "Mistress's Veil",
+     "cost": 1,
+     "target": "part",
+     "skip": 1,
+     "reveal": 1
+    }
+   }
+  }
+ },
+ "hozyain": {
+  "ru": "Хозяин леса",
+  "en": "The Master of the Wood",
+  "boss": true,
+  "weak": "fire",
+  "foreign": "salt",
+  "habit": "grow",
+  "habit_ru": "Растут: части каждый ход набирают по 2 прочности.",
+  "habit_en": "They grow: every turn each part gains 2 toughness.",
+  "bodies": {
+   "boss": {
+    "hp": 190
+   }
+  },
+  "parts": {
+   "crown": {
+    "ru": "Венец",
+    "en": "Antler Crown",
+    "hp": 24,
+    "fx": {
+     "dmg": 8,
+     "parts_armor": 4
+    },
+    "value": 6,
+    "trophy": {
+     "ru": "Венец",
+     "en": "Antler Crown",
+     "cost": 2,
+     "target": "all",
+     "dmg": 7
+    }
+   }
+  }
+ },
+ "matka": {
+  "ru": "Матка",
+  "en": "The Queen",
+  "boss": true,
+  "weak": "fire",
+  "foreign": "iron",
+  "habit": "brood",
+  "habit_ru": "Плодятся: частей много, и все слабые; каждые два хода одна отрубленная отрастает.",
+  "habit_en": "They breed: many weak parts; every two turns a severed one grows back.",
+  "bodies": {
+   "boss": {
+    "hp": 130
+   }
+  },
+  "parts": {
+   "comb": {
+    "ru": "Соты",
+    "en": "Comb",
+    "hp": 22,
+    "fx": {
+     "dmg": 3,
+     "venom": 2
+    },
+    "value": 6,
+    "trophy": {
+     "ru": "Соты",
+     "en": "Comb",
+     "cost": 1,
+     "target": "none",
+     "heal": 6,
+     "draw": 1
+    }
+   }
+  }
+ },
+ "zvonar": {
+  "ru": "Звонарь",
+  "en": "The Bell-Ringer",
+  "boss": true,
+  "weak": "aspen",
+  "foreign": "silver",
+  "habit": "postmortem",
+  "habit_ru": "Не кровоточат, а отрубленная часть ещё один ход действует сама.",
+  "habit_en": "They do not bleed; a severed part acts one more turn by itself.",
+  "bodies": {
+   "boss": {
+    "hp": 130
+   }
+  },
+  "parts": {
+   "bell": {
+    "ru": "Колокол",
+    "en": "Bell",
+    "hp": 22,
+    "fx": {
+     "dmg": 6,
+     "raise": 1
+    },
+    "value": 6,
+    "trophy": {
+     "ru": "Язык колокола",
+     "en": "Bell Clapper",
+     "cost": 2,
+     "target": "any",
+     "dmg": 16
+    }
+   }
+  }
+ },
+ "nyanka": {
+  "ru": "Нянька",
+  "en": "The Nanny",
+  "boss": true,
+  "weak": "salt",
+  "foreign": "aspen",
+  "habit": "anchors",
+  "habit_ru": "Якоря: тела нельзя коснуться, пока цел хоть один якорь. Части – вещи в доме.",
+  "habit_en": "Anchors: the body cannot be touched while any anchor stands. The parts are things in the house.",
+  "bodies": {
+   "boss": {
+    "hp": 110
+   }
+  },
+  "parts": {
+   "spindle": {
+    "ru": "Веретено",
+    "en": "Spindle",
+    "hp": 20,
+    "fx": {
+     "dmg": 4,
+     "lull": 1
+    },
+    "value": 6,
+    "trophy": {
+     "ru": "Веретено",
+     "en": "Spindle",
+     "cost": 0,
+     "target": "part",
+     "skip": 1,
+     "draw": 1
+    }
+   }
+  }
+ },
+ "shinkar": {
+  "ru": "Шинкарь",
+  "en": "The Tavern-Keeper",
+  "boss": true,
+  "weak": "silver",
+  "foreign": "fire",
+  "habit": "deal",
+  "habit_ru": "Сделки: кладут в руку «Договор» – сильную карту с отложенной платой.",
+  "habit_en": "Deals: they put a Contract in your hand – a strong card paid for later.",
+  "bodies": {
+   "boss": {
+    "hp": 175
+   }
+  },
+  "parts": {
+   "ledger": {
+    "ru": "Долговая книга",
+    "en": "Ledger",
+    "hp": 22,
+    "fx": {
+     "dmg": 3,
+     "collect": 1
+    },
+    "value": 6,
+    "trophy": {
+     "ru": "Долговая книга",
+     "en": "Ledger",
+     "cost": 0,
+     "target": "none",
+     "energy": 2,
+     "draw": 1,
+     "exhaust": 1
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,266 @@
+{
+  "tap": [
+    "нажмите, чтобы продолжить",
+    "tap to go on"
+  ],
+  "fight": {
+    "body": [
+      "Чтобы победить, опустите здоровье тела до нуля.",
+      "Bring the body to zero health to win."
+    ],
+    "parts": [
+      "Красная метка — следующая атака. Руки ударят на 4. Ослабьте их, затем добейте тело.",
+      "Red marks the attacker. The Arms will hit for 4. Bring the body to zero to win. Try weakening the Arms first."
+    ],
+    "trophy": [
+      "Сбейте прочность части до нуля – её отрубят, и она станет трофеем: это деньги и новые карты. Но если тело умрёт раньше, целые части пропадут. Сначала части – потом тело.",
+      "Bring a part's strength to zero and it is severed – a trophy: money and new cards. But if the body dies first, the parts still on it are lost. Parts first – then the body."
+    ],
+    "status": [
+      "Число у свечи — ваша сила. Цена карты указана на печати. Нажмите на любой показатель или на прогноз удара, чтобы узнать подробности.",
+      "The number by the candle is your power. The seal shows a card’s cost. Tap any stat or the attack forecast for details."
+    ],
+    "play": [
+      "Нажмите «Соль», затем «Руки».",
+      "Tap Salt, then Arms."
+    ],
+    "guard": [
+      "«Уклон» даёт защиту на один ход. Посмотрите, как изменится прогноз потери здоровья.",
+      "Sidestep gives guard for one turn. Watch how it changes your predicted health loss."
+    ],
+    "end": [
+      "Сыграйте карту или завершите ход.",
+      "Play a card or end your turn."
+    ],
+    "journal": [
+      "Нажмите «Журнал», чтобы посмотреть прошлые ходы и объяснения правил.",
+      "This is the journal: what happened in the fight. A new rule is written into it once. Tap Log to read it."
+    ],
+    "journal_wide": [
+      "Справа журнал: что случилось в бою. Новое правило записывается в нём один раз.",
+      "On the right is the journal: what happened in the fight. A new rule is written into it once."
+    ],
+    "weak": [
+      "Соль нанесла на 3 урона больше. Бейте одну цель подряд, чтобы усилить натиск.",
+      "Salt dealt 3 extra damage. Hit the same target repeatedly to build onslaught."
+    ],
+    "cut": [
+      "Первый трофей ваш. Рискнёте взять второй? Получите 4 защиты, но в агонии зверь ударит на 10. Можно добить тело сейчас.",
+      "One trophy secured. Risk taking both? Gain 4 guard, but the beast strikes for 10 in agony. You can finish the body instead."
+    ]
+  },
+  "screens": {
+    "hub": [
+      [
+        "Это Приказ – изба охотников между вылазками. Отсюда уходят на охоту.",
+        "This is the Prikaz – the hunters' hut between hunts. From here you go out to hunt."
+      ],
+      [
+        "Бестиарий заполняется тем, что вы увидели: части, слабости, привычки. Загляните в него перед охотой.",
+        "The bestiary fills with what you have seen: parts, weaknesses, habits. Look into it before a hunt."
+      ]
+    ],
+    "classes": [
+      [
+        "Выберите ремесло. У каждого своя колода и своя хитрость. Остальные откроются позже.",
+        "Choose a trade. Each has its own deck and its own trick. The others open later."
+      ]
+    ],
+    "board": [
+      [
+        "Доска заказов. Каждый заказ – зверь, место и плата. Узнать, кто это, можно только по следам.",
+        "The order board. Every order is a beast, a place and a fee. You learn what it is only from the trail."
+      ],
+      [
+        "Наверху – здоровье, серебро и обереги. Здоровье само не возвращается: после охоты – немного, остальное лечит знахарка.",
+        "At the top: health, silver and charms. Health does not come back on its own: a little after a hunt, the rest from the healer."
+      ]
+    ],
+    "trail": [
+      [
+        "Это след. Каждое место даёт одну улику: какое семейство, какие части, чего боится.",
+        "This is the trail. Each place gives one clue: which family, which parts, what it fears."
+      ],
+      [
+        "После первого осмотра можно назвать семейство зверя. Угадаете — получите лишнюю силу. Каждый следующий осмотр приближает ночь.",
+        "After one search you can name the beast’s family. Guess right for extra power. Each further search brings night closer."
+      ]
+    ],
+    "pack": [
+      [
+        "Сборы. В бой идёт только сумка на 12 карт и запас на две. Нажмите карту, чтобы переложить её.",
+        "Packing. Only the 12-card satchel and a 2-card reserve go into the fight. Tap a card to move it."
+      ],
+      [
+        "Берите материал, которого боится зверь, и то, что срежет его опасные части. Запас можно достать раз за бой – на случай, если догадка неверна.",
+        "Take the material the beast fears and what cuts its dangerous parts. The reserve can be drawn once a fight – in case your guess was wrong."
+      ]
+    ],
+    "reward": [
+      [
+        "Трофеи можно продать Скупщику за серебро или превратить в карту для колоды.",
+        "Trophies can be sold to the Buyer for silver or turned into a card for your deck."
+      ]
+    ],
+    "village": [
+      [
+        "Деревня. Знахарка лечит, в лавке карты и обереги, в кабаке слухи о великом звере. Скупщик берёт трофеи.",
+        "The village. The healer heals, the shop sells cards and charms, the tavern has rumours of the great beast. The Buyer takes trophies."
+      ]
+    ],
+    "road": [
+      [
+        "Дорога между волостями. Выбор здесь стоит денег, здоровья или карт – но бывает и удача.",
+        "The road between districts. A choice here costs silver, health or cards – but sometimes luck comes."
+      ]
+    ]
+  },
+  "status": {
+    "hp": [
+      "Ваше здоровье. Кончится – охотник погиб, забег окончен. Между боями само почти не возвращается.",
+      "Your health. If it runs out the hunter dies and the run is over. It barely comes back between fights."
+    ],
+    "guard": [
+      "Защита. Гасит удары зверя в его ход, потом сгорает. Её дают «Уклон», «Соляной круг» и другие карты.",
+      "Guard. It soaks the beast's blows on its turn, then burns away. Sidestep, Salt Circle and other cards give it."
+    ],
+    "power": [
+      "Это запас силы на карты. Каждая карта стоит столько, сколько указано на её печати. В начале хода сила восстанавливается.",
+      "Spend power to play cards. Each card costs the amount shown on its seal. Power returns at the start of your turn."
+    ],
+    "blow": [
+      "Ночь и свирепость усиливают удары зверя. Прибавка уже учтена в показанном ударе. Каждая отсечённая часть повышает свирепость.",
+      "Night and ferocity strengthen the beast. The attack shown already includes this bonus. Each severed part increases ferocity."
+    ],
+    "onslaught": [
+      "Натиск: удары подряд в одну цель за ход разгоняются: +2, +4, +6. Смена цели сбрасывает натиск.",
+      "Onslaught: hits in a row on one target build up: +2, +4, +6. Switching target resets it."
+    ],
+    "water": [
+      "Вода Мельника. Поднимается каждый ход и топит карты с краёв руки.",
+      "The Miller's water. It rises every turn and drowns cards from the edges of your hand."
+    ],
+    "faith": [
+      "Вера Инквизитора. Растёт в каждый ход зверя – тем быстрее, чем больше у него целых частей, – и в ваши ходы без ударов по частям. Отрубленная часть сбивает её всю; молитва тратит её всю и бьёт прямо в тело.",
+      "The Inquisitor's faith. It grows on every turn of the beast – faster the more of it is whole – and on your turns without striking a part. A severed part breaks all of it; a prayer spends it all and strikes the body itself."
+    ],
+    "debt": [
+      "Долг бесу. В его ход взыскивается здоровьем.",
+      "Your debt to the imp. It is collected in health on its turn."
+    ],
+    "infect": [
+      "Зараза. В начале каждого вашего хода отнимает столько здоровья.",
+      "Infection. At the start of each of your turns it takes this much health."
+    ],
+    "manners": [
+      "Приличия Барыни: пока цела Вуаль, за ход можно сыграть не больше трёх карт.",
+      "The Mistress's manners: while the Veil holds you may play no more than three cards a turn."
+    ],
+    "toll": [
+      "Набат: столько карт сыграно до удара колокола сквозь защиту.",
+      "The toll: cards played toward the bell's blow through your guard."
+    ],
+    "end": [
+      "Конец хода: оставшиеся карты уходят, зверь отвечает своими частями.",
+      "End turn: the cards left go away and the beast answers with its parts."
+    ],
+    "reserve": [
+      "Запас: две карты за поясом, их можно достать раз за бой – на случай, если догадка неверна.",
+      "The reserve: two cards on your belt, drawn once a fight – in case your guess was wrong."
+    ],
+    "trophies": [
+      "Трофеи этого боя: отрубленные части. После боя их можно продать или превратить в карты.",
+      "This fight's trophies: the severed parts. After the fight you can sell them or turn them into cards."
+    ]
+  },
+  "inspect": {
+    "hp": [
+      "Прочность",
+      "Strength"
+    ],
+    "health": [
+      "Здоровье",
+      "Health"
+    ],
+    "does": [
+      "В ход зверя",
+      "On the beast's turn"
+    ],
+    "now": [
+      "Сейчас ходит: удар на %d.",
+      "Acting now: a blow of %d."
+    ],
+    "now_hidden": [
+      "Сейчас ходит, но что сделает – неизвестно.",
+      "Acting now, but what it will do is unknown."
+    ],
+    "weak": [
+      "Боится: %s – урон +3.",
+      "Fears: %s – damage +3."
+    ],
+    "weak_unknown": [
+      "Чего боится – неизвестно. Ищите улики на следе.",
+      "What it fears is unknown. Look for clues on the trail."
+    ],
+    "covers": [
+      "Прикрывает: %s. Пока цела, прикрытое получает половину урона.",
+      "Covers: %s. While it stands, what it covers takes half damage."
+    ],
+    "covered": [
+      "Прикрыто: получает половину урона, пока цел тот, кто прикрывает.",
+      "Covered: takes half damage while its cover stands."
+    ],
+    "armor": [
+      "Броня %d: столько урона снимается с каждого удара.",
+      "Armour %d: that much is taken off every hit."
+    ],
+    "bleed": [
+      "Истекает кровью: −%d в конце вашего хода.",
+      "Bleeding: −%d at the end of your turn."
+    ],
+    "body_note": [
+      "Тело умрёт – бой окончен, но целые части пропадут.",
+      "When the body dies the fight is over, but the parts still on it are lost."
+    ],
+    "part_note": [
+      "Отрубите – станет трофеем, и её действие пропадёт.",
+      "Sever it – it becomes a trophy and its action is gone."
+    ],
+    "sil": [
+      "Силуэт: о части нет улик. Видна только прочность; остальное откроется, когда она сработает.",
+      "A silhouette: there are no clues about this part. Only its strength shows; the rest is revealed when it acts."
+    ],
+    "cost": [
+      "Цена: %d",
+      "Cost: %d"
+    ],
+    "t_any": [
+      "Цель: тело или любая часть.",
+      "Target: the body or any part."
+    ],
+    "t_part": [
+      "Цель: только части.",
+      "Target: parts only."
+    ],
+    "t_body": [
+      "Цель: только тело.",
+      "Target: the body only."
+    ],
+    "t_none": [
+      "Разыгрывается без цели.",
+      "Played on yourself, no target."
+    ],
+    "t_all": [
+      "Бьёт по всем частям сразу.",
+      "Hits every part at once."
+    ],
+    "mat": [
+      "Материал: %s. Если зверь его боится – +3 урона; чужой материал не ранит и злит.",
+      "Material: %s. If the beast fears it – +3 damage; a foreign material does not wound and enrages."
+    ],
+    "hold": [
+      "Удерживайте карту, чтобы прочесть её. Нажмите на метку или показатель для справки.",
+      "Hold a card to read it. Tap a mark or a stat to learn what they mean."
+    ]
+  }
+}

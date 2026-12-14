@@ -1,0 +1,110 @@
+{
+ "bounties": {
+  "raven_feather": {
+   "ru": "Воронье перо", "en": "Raven Feather",
+   "desc_ru": "Если добыли трофей, следующий ход начнёте с лишней картой и +1 силой. Раз за ход.",
+   "desc_en": "Earn a trophy to start the next turn with an extra card and +1 power. Once per turn.",
+   "fx": {"cut_momentum": 1}
+  },
+  "wolf_beads": {
+   "ru": "Волчьи бусы", "en": "Wolf Beads",
+   "desc_ru": "Каждый трофей в этом бою даёт +2 к урону карт по оставшимся частям.",
+   "desc_en": "Each trophy earned this fight adds 2 damage to card strikes against remaining parts.",
+   "fx": {"cut_fury": 2}
+  },
+  "mill_mirror": {
+   "ru": "Зеркало мельника", "en": "Miller’s Mirror",
+   "desc_ru": "Удары картами по телу получают половину вашей защиты как урон, до +8. Защита сохраняется.",
+   "desc_en": "Card strikes against the body add half your guard as damage, up to +8. You keep the guard.",
+   "fx": {"guard_strike": 8}
+  }
+ },
+ "relics": {
+  "iron_song": {
+   "ru": "Песнь кузни", "en": "Forge Song",
+   "desc_ru": "Удары железом наносят на 4 урона больше.",
+   "desc_en": "Iron strikes deal 4 extra damage.",
+   "fx": {"mat_iron": 4}
+  },
+  "red_sap": {
+   "ru": "Красная живица", "en": "Crimson Sap",
+   "desc_ru": "Кровотечение сильнее на 2 за каждую отсечённую часть. Отсечение лечит на 1.",
+   "desc_en": "Bleeding deals 2 more damage per severed part. Each cut heals 1 HP.",
+   "fx": {"bleed_start": 2, "heal_cut": 1}
+  },
+  "mirror_scale": {
+   "ru": "Зеркальная чешуя", "en": "Mirror Scale",
+   "desc_ru": "Карты защиты дают на 3 больше до штрафов. Зверь получает 2 урона в ответ на удар.",
+   "desc_en": "Block cards grant 3 extra guard before penalties. Attacking parts take 2 damage.",
+   "fx": {"guard_plus": 3, "thorns": 2}
+  },
+  "witch_sight": {
+   "ru": "Ведьмин глаз", "en": "Witch Sight",
+   "desc_ru": "Удары по слабости наносят ещё 4 урона. В начале боя открывается одна тень.",
+   "desc_en": "Weakness hits deal 4 extra damage. Reveal one shadow at the start of combat.",
+   "fx": {"weak_plus": 4, "reveal_start": 1}
+  },
+  "spider_thread": {
+   "ru": "Паучья нить", "en": "Spider Thread",
+   "desc_ru": "Капканы наносят ещё 5 урона. Первый ход начинается с дополнительной картой.",
+   "desc_en": "Traps deal 5 extra damage. Draw one extra card on turn one.",
+   "fx": {"trap_plus": 5, "draw_first": 1}
+  }
+ },
+ "encounters": {
+  "bell": {
+   "ru": "Немой звонарь", "en": "The Silent Ringer",
+   "story_ru": "Старик держит колокольчик без языка. «За медяк покажу, где зверь прячет сердце». Говорит он голосом Игната.",
+   "story_en": "An old man holds a bell with no clapper. “Spare a coin and I’ll show you where the beast hides its heart.” His voice is Ignat’s.",
+   "choices": [
+    {"ru": "Заплатить звонарю", "en": "Pay the ringer", "gold": -8, "reveal_start": 2},
+    {"ru": "Продать ему свой голос", "en": "Sell him your voice", "gold": 18, "draw_first": -1}
+   ]
+  },
+  "twins": {
+   "ru": "Две сестры", "en": "Two Sisters",
+   "story_ru": "У костра две женщины с одним лицом. Одна держит чашу, другая точит нож. «Кому дашь руку, охотник?»",
+   "story_en": "Two women by the fire share a face. One offers a cup. The other sharpens a knife. “Whose hand will you take, hunter?”",
+   "choices": [
+    {"ru": "Выпить из чаши", "en": "Drink from the cup", "hp": 7, "power_first": -1},
+    {"ru": "Протянуть ладонь", "en": "Offer your palm", "hp": -3, "power_first": 1}
+   ]
+  },
+  "hound": {
+   "ru": "Пёс без тени", "en": "The Shadowless Hound",
+   "story_ru": "Пёс грызёт ремень пустой сумки. На пряжке твоё имя. Пёс поднимается и ждёт, куда ты укажешь.",
+   "story_en": "A hound gnaws an empty satchel. Your name is etched on the buckle. The hound stands, waiting for you to point.",
+   "choices": [
+    {"ru": "Послать по следу", "en": "Send it tracking", "reveal_start": 1, "draw_first": 1},
+    {"ru": "Оставить на страже", "en": "Keep it on guard", "guard_first": 6}
+   ]
+  },
+  "thread": {
+   "ru": "Портниха", "en": "The Seamstress",
+   "story_ru": "Из земли тянется нитка. Старуха наматывает её на палец. «Другой конец на звере. Дёрнуть?»",
+   "story_en": "A thread rises from the earth. An old woman winds it around her finger. “The other end is tied to the beast. Shall I pull?”",
+   "choices": [
+    {"ru": "Потянуть за нить", "en": "Tug the thread", "gold": -10, "part_plus": 3},
+    {"ru": "Обмотать запястье", "en": "Wrap your wrist", "guard_first": 4}
+   ]
+  },
+  "ink": {
+   "ru": "Беглый писарь", "en": "The Runaway Clerk",
+   "story_ru": "Писарь выскочил из кустов с приказной книгой. В графе «погибшие» сохнут чернила. Последняя строка про тебя.",
+   "story_en": "A clerk stumbles out of the bushes clutching a ledger. The ink is still wet on the roll of the dead. Yours is the last name.",
+   "choices": [
+    {"ru": "Выкупить страницу", "en": "Buy the page", "gold": -12, "hp": 8},
+    {"ru": "Взять плату за молчание", "en": "Take hush money", "gold": 14, "hp": -2}
+   ]
+  },
+  "mirror": {
+   "ru": "Отражение", "en": "The Reflection",
+   "story_ru": "В луже ты уже вернулся с охоты. Двойник протягивает тебе через воду тяжёлый кошель и тихо качает головой.",
+   "story_en": "In a puddle you have already returned from the hunt. Your double offers a heavy purse through the water, slowly shaking its head.",
+   "choices": [
+    {"ru": "Взять кошель", "en": "Take the purse", "gold": 24, "power_first": -1},
+    {"ru": "Спросить о звере", "en": "Ask about the beast", "weak_plus": 3}
+   ]
+  }
+ }
+}

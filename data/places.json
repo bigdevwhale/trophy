@@ -1,0 +1,86 @@
+{
+ "pond": {
+  "ru": "Мельничный пруд",
+  "en": "Mill Pond",
+  "art": "pond",
+  "region": "swamp",
+  "rule_ru": "Вода: ваша защита на четверть слабее, огонь не бьёт по слабости.",
+  "rule_en": "Water: your guard is a quarter weaker, fire never hits a weakness.",
+  "block_mul": 0.75,
+  "no_fire": 1
+ },
+ "gat": {
+  "ru": "Болотная гать",
+  "en": "Bog Causeway",
+  "art": "gat",
+  "region": "swamp",
+  "rule_ru": "Узко: зверь не может уйти, а вы не можете достать запас.",
+  "rule_en": "Narrow: the beast cannot get away, and you cannot reach your reserve.",
+  "no_flee": 1,
+  "no_reserve": 1
+ },
+ "forest": {
+  "ru": "Чёрный лес",
+  "en": "Black Forest",
+  "art": "forest",
+  "region": "forest",
+  "rule_ru": "Темно: ещё одна часть скрыта силуэтом.",
+  "rule_en": "Dark: one more part is hidden as a silhouette.",
+  "extra_silhouette": 1
+ },
+ "burelom": {
+  "ru": "Бурелом",
+  "en": "Windfall",
+  "art": "burelom",
+  "region": "forest",
+  "rule_ru": "Завал: зверь не уйдёт, но и вы пробираетесь с трудом – в первый ход на карту меньше.",
+  "rule_en": "Deadfall: the beast cannot get away, but you come in awkwardly – one card fewer on the first turn.",
+  "no_flee": 1,
+  "first_draw_minus": 1
+ },
+ "ovrag": {
+  "ru": "Овраг",
+  "en": "Ravine",
+  "art": "ovrag",
+  "region": "forest",
+  "rule_ru": "Склон: вы выше – первый удар каждого хода сильнее на 3.",
+  "rule_en": "The slope: you stand higher – the first blow of every turn deals 3 more.",
+  "first_hit_plus": 3
+ },
+ "hall": {
+  "ru": "Барская зала",
+  "en": "Manor Hall",
+  "art": "hall",
+  "region": "manor",
+  "rule_ru": "Свечи и зеркала: на одну часть в силуэте меньше.",
+  "rule_en": "Candles and mirrors: one part fewer hidden in silhouette.",
+  "extra_silhouette": -1
+ },
+ "pogost": {
+  "ru": "Погост",
+  "en": "Churchyard",
+  "art": "pogost",
+  "region": "manor",
+  "rule_ru": "Освящённая земля: ваше лечение вдвое сильнее.",
+  "rule_en": "Hallowed ground: your healing is twice as strong.",
+  "heal_mul": 2
+ },
+ "chapel": {
+  "ru": "Разорённая часовня",
+  "en": "Ruined Chapel",
+  "art": "chapel",
+  "region": "manor",
+  "rule_ru": "Ладан: каждый ход вы начинаете с 3 защиты.",
+  "rule_en": "Incense: you begin every turn with 3 guard.",
+  "start_block": 3
+ },
+ "torf": {
+  "ru": "Торфяник",
+  "en": "Peat Bog",
+  "art": "torf",
+  "region": "swamp",
+  "rule_ru": "Тлеющий торф: удары огнём наносят на 3 больше.",
+  "rule_en": "Smouldering peat: fire blows deal 3 more.",
+  "mat_fire": 3
+ }
+}

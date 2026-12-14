@@ -1,0 +1,45 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+
+config/name="Trophy"
+config/name_localized={
+"ru": "Трофей"
+}
+config/version="0.1.0"
+config/quit_on_go_back=false
+run/main_scene="res://game/main.tscn"
+config/icon="res://art/launcher/trophy.png"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Trophy"
+config/features=PackedStringArray("4.5", "GL Compatibility")
+
+[autoload]
+
+Snd="*res://game/sound.gd"
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=6
+
+[debug]
+
+gdscript/warnings/inference_on_variant=0
+
+[gui]
+
+theme/custom_font="res://art/type/Alegreya.ttf"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.07, 0.09, 0.09, 1)

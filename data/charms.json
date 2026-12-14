@@ -1,0 +1,547 @@
+{
+ "_doc": "Charms (50). fx keys (fight, read by battle.gd): block_start, draw_first, power_first, weak_plus, mat_<mat>, trap_plus,\npoison_plus, bleed_start, reveal_start, thorns, heal_cut, body_plus, part_plus, guard_plus, natisk_plus.\nfx keys (run, read by run.gd): max_hp, gold_fight, heal_fight, shop_off, clue_extra, sell_plus, heal_price_off.",
+ "salt_pouch": {
+  "ru": "Мешочек соли",
+  "en": "Salt Pouch",
+  "fx": {
+   "mat_salt": 2
+  },
+  "desc_ru": "Удары солью +2.",
+  "desc_en": "Salt blows +2.",
+  "rare": 0
+ },
+ "silver_ring": {
+  "ru": "Серебряное кольцо",
+  "en": "Silver Ring",
+  "fx": {
+   "mat_silver": 2
+  },
+  "desc_ru": "Удары серебром +2.",
+  "desc_en": "Silver blows +2.",
+  "rare": 0
+ },
+ "aspen_chip": {
+  "ru": "Осиновая щепа",
+  "en": "Aspen Chip",
+  "fx": {
+   "mat_aspen": 2
+  },
+  "desc_ru": "Удары осиной +2.",
+  "desc_en": "Aspen blows +2.",
+  "rare": 0
+ },
+ "tinder": {
+  "ru": "Огниво",
+  "en": "Tinderbox",
+  "fx": {
+   "mat_fire": 2
+  },
+  "desc_ru": "Удары огнём +2.",
+  "desc_en": "Fire blows +2.",
+  "rare": 0
+ },
+ "horseshoe": {
+  "ru": "Подкова",
+  "en": "Horseshoe",
+  "fx": {
+   "mat_iron": 2
+  },
+  "desc_ru": "Удары железом +2.",
+  "desc_en": "Iron blows +2.",
+  "rare": 0
+ },
+ "wolf_tooth": {
+  "ru": "Волчий зуб на шнурке",
+  "en": "Wolf Tooth on a Cord",
+  "fx": {
+   "weak_plus": 2
+  },
+  "desc_ru": "Удары по слабости +2.",
+  "desc_en": "Hitting a weakness deals 2 more.",
+  "rare": 0
+ },
+ "rowan": {
+  "ru": "Рябиновые бусы",
+  "en": "Rowan Beads",
+  "fx": {
+   "block_start": 2
+  },
+  "desc_ru": "Каждый ход начинаете с 2 защиты.",
+  "desc_en": "You begin every turn with 2 guard.",
+  "rare": 0
+ },
+ "belt_knot": {
+  "ru": "Узел на поясе",
+  "en": "Knot in the Belt",
+  "fx": {
+   "draw_first": 2
+  },
+  "desc_ru": "В первый ход +2 карты.",
+  "desc_en": "+2 cards on the first turn.",
+  "rare": 0
+ },
+ "rooster": {
+  "ru": "Петушиное перо",
+  "en": "Rooster Feather",
+  "fx": {
+   "power_first": 1
+  },
+  "desc_ru": "В первый ход +1 силы.",
+  "desc_en": "+1 power on the first turn.",
+  "rare": 0
+ },
+ "snare_wire": {
+  "ru": "Проволока",
+  "en": "Snare Wire",
+  "fx": {
+   "trap_plus": 3
+  },
+  "desc_ru": "Капканы +3 урона.",
+  "desc_en": "Traps deal 3 more.",
+  "rare": 0
+ },
+ "hemlock": {
+  "ru": "Болиголов",
+  "en": "Hemlock",
+  "fx": {
+   "poison_plus": 1
+  },
+  "desc_ru": "Каждый яд на части сильнее на 1.",
+  "desc_en": "Every poison on a part is 1 stronger.",
+  "rare": 0
+ },
+ "butcher_hook": {
+  "ru": "Мясницкий крюк",
+  "en": "Butcher's Hook",
+  "fx": {
+   "bleed_start": 1
+  },
+  "desc_ru": "Кровотечение +1 с начала боя.",
+  "desc_en": "Bleeding +1 from the start of the fight.",
+  "rare": 0
+ },
+ "lantern_glass": {
+  "ru": "Фонарное стекло",
+  "en": "Lantern Glass",
+  "fx": {
+   "reveal_start": 1
+  },
+  "desc_ru": "В начале боя раскрыт один силуэт.",
+  "desc_en": "One silhouette is revealed when the fight begins.",
+  "rare": 0
+ },
+ "thorn_collar": {
+  "ru": "Колючий ворот",
+  "en": "Thorn Collar",
+  "fx": {
+   "thorns": 2
+  },
+  "desc_ru": "Ударившая вас часть получает 2 урона.",
+  "desc_en": "A part that hits you takes 2.",
+  "rare": 0
+ },
+ "bone_needle": {
+  "ru": "Костяная игла",
+  "en": "Bone Needle",
+  "fx": {
+   "heal_cut": 2
+  },
+  "desc_ru": "За каждую отрубленную часть +2 здоровья.",
+  "desc_en": "+2 health for every part you sever.",
+  "rare": 0
+ },
+ "cleaver_mark": {
+  "ru": "Зарубка на топоре",
+  "en": "Notch on the Axe",
+  "fx": {
+   "part_plus": 1
+  },
+  "desc_ru": "Удары по частям +1.",
+  "desc_en": "Blows to parts +1.",
+  "rare": 0
+ },
+ "heart_nail": {
+  "ru": "Гвоздь от гроба",
+  "en": "Coffin Nail",
+  "fx": {
+   "body_plus": 2
+  },
+  "desc_ru": "Удары по телу +2.",
+  "desc_en": "Blows to the body +2.",
+  "rare": 0
+ },
+ "tin_icon": {
+  "ru": "Жестяной образок",
+  "en": "Tin Icon",
+  "fx": {
+   "guard_plus": 1
+  },
+  "desc_ru": "Защита с каждой карты +1.",
+  "desc_en": "Every guard +1.",
+  "rare": 0
+ },
+ "grip_tape": {
+  "ru": "Обмотка рукояти",
+  "en": "Grip Wrapping",
+  "fx": {
+   "natisk_plus": 1
+  },
+  "desc_ru": "Натиск +1 за удар.",
+  "desc_en": "Onslaught +1 per blow.",
+  "rare": 0
+ },
+ "bear_fat": {
+  "ru": "Медвежий жир",
+  "en": "Bear Fat",
+  "fx": {
+   "max_hp": 5
+  },
+  "desc_ru": "+5 к здоровью.",
+  "desc_en": "+5 maximum health.",
+  "rare": 0
+ },
+ "purse": {
+  "ru": "Кожаный кошель",
+  "en": "Leather Purse",
+  "fx": {
+   "gold_fight": 6
+  },
+  "desc_ru": "+6 серебра за каждую охоту.",
+  "desc_en": "+6 silver after every hunt.",
+  "rare": 0
+ },
+ "plantain": {
+  "ru": "Подорожник",
+  "en": "Plantain Leaf",
+  "fx": {
+   "heal_fight": 3
+  },
+  "desc_ru": "После боя +3 здоровья.",
+  "desc_en": "+3 health after every fight.",
+  "rare": 0
+ },
+ "haggler": {
+  "ru": "Купеческая гирька",
+  "en": "Merchant's Weight",
+  "fx": {
+   "shop_off": 25
+  },
+  "desc_ru": "В лавке на четверть дешевле.",
+  "desc_en": "A quarter off in the shop.",
+  "rare": 0
+ },
+ "dowsing": {
+  "ru": "Лоза",
+  "en": "Dowsing Rod",
+  "fx": {
+   "clue_extra": 1
+  },
+  "desc_ru": "На следе можно осмотреть ещё одно место.",
+  "desc_en": "You may search one more place on the trail.",
+  "rare": 0
+ },
+ "scales": {
+  "ru": "Весы",
+  "en": "Scales",
+  "fx": {
+   "sell_plus": 25
+  },
+  "desc_ru": "Трофеи продаются на четверть дороже.",
+  "desc_en": "Trophies sell for a quarter more.",
+  "rare": 0
+ },
+ "herb_bundle": {
+  "ru": "Пучок трав",
+  "en": "Herb Bundle",
+  "fx": {
+   "heal_price_off": 5
+  },
+  "desc_ru": "Знахарка берёт на 5 меньше.",
+  "desc_en": "The wise woman charges 5 less.",
+  "rare": 0
+ },
+ "salt_circle": {
+  "ru": "Соль в узелке",
+  "en": "Salt in a Knot",
+  "fx": {
+   "block_start": 1,
+   "mat_salt": 1
+  },
+  "desc_ru": "Каждый ход 1 защиты, удары солью +1.",
+  "desc_en": "1 guard every turn, salt +1.",
+  "rare": 0
+ },
+ "grave_dirt": {
+  "ru": "Земля с погоста",
+  "en": "Graveyard Earth",
+  "fx": {
+   "body_plus": 1,
+   "heal_cut": 1
+  },
+  "desc_ru": "По телу +1, за отрубленное +1 здоровья.",
+  "desc_en": "Body +1, +1 health per severed part.",
+  "rare": 0
+ },
+ "raven_skull": {
+  "ru": "Вороний череп",
+  "en": "Raven Skull",
+  "fx": {
+   "reveal_start": 1,
+   "draw_first": 1
+  },
+  "desc_ru": "Один силуэт раскрыт, в первый ход +1 карта.",
+  "desc_en": "One silhouette revealed, +1 card on the first turn.",
+  "rare": 0
+ },
+ "church_wax": {
+  "ru": "Церковный воск",
+  "en": "Church Wax",
+  "fx": {
+   "guard_plus": 2,
+   "max_hp": -3
+  },
+  "desc_ru": "Защита +2, но здоровье −3.",
+  "desc_en": "Guard +2, but maximum health −3.",
+  "rare": 0
+ },
+ "black_thread": {
+  "ru": "Чёрная нитка",
+  "en": "Black Thread",
+  "fx": {
+   "part_plus": 2,
+   "heal_fight": -2
+  },
+  "desc_ru": "По частям +2, после боя −2 здоровья.",
+  "desc_en": "Parts +2, −2 health after every fight.",
+  "rare": 0
+ },
+ "iron_filings": {
+  "ru": "Железные опилки",
+  "en": "Iron Filings",
+  "fx": {
+   "mat_iron": 1,
+   "trap_plus": 2
+  },
+  "desc_ru": "Железо +1, капканы +2.",
+  "desc_en": "Iron +1, traps +2.",
+  "rare": 0
+ },
+ "dried_frog": {
+  "ru": "Сушёная лягушка",
+  "en": "Dried Frog",
+  "fx": {
+   "poison_plus": 2,
+   "max_hp": -2
+  },
+  "desc_ru": "Яд +2, здоровье −2.",
+  "desc_en": "Poison +2, maximum health −2.",
+  "rare": 0
+ },
+ "wedding_ring": {
+  "ru": "Чужое обручальное кольцо",
+  "en": "A Stranger's Wedding Ring",
+  "fx": {
+   "gold_fight": 10,
+   "sell_plus": -10
+  },
+  "desc_ru": "+10 серебра за охоту, трофеи дешевле.",
+  "desc_en": "+10 silver per hunt, trophies sell for less.",
+  "rare": 0
+ },
+ "pike_jaw": {
+  "ru": "Щучья челюсть",
+  "en": "Pike Jaw",
+  "fx": {
+   "weak_plus": 1,
+   "part_plus": 1
+  },
+  "desc_ru": "Слабость +1, по частям +1.",
+  "desc_en": "Weakness +1, parts +1.",
+  "rare": 0
+ },
+ "hare_foot": {
+  "ru": "Заячья лапка",
+  "en": "Hare's Foot",
+  "fx": {
+   "draw_first": 1,
+   "power_first": 1
+  },
+  "desc_ru": "В первый ход +1 карта и +1 силы.",
+  "desc_en": "+1 card and +1 power on the first turn.",
+  "rare": 0
+ },
+ "bell_tongue": {
+  "ru": "Язычок от колокольчика",
+  "en": "Little Bell's Clapper",
+  "fx": {
+   "thorns": 1,
+   "block_start": 1
+  },
+  "desc_ru": "Колючки 1, каждый ход 1 защиты.",
+  "desc_en": "Thorns 1, 1 guard every turn.",
+  "rare": 0
+ },
+ "wax_seal": {
+  "ru": "Сломанная печать",
+  "en": "Broken Seal",
+  "fx": {
+   "natisk_plus": 1,
+   "body_plus": 1
+  },
+  "desc_ru": "Натиск +1, по телу +1.",
+  "desc_en": "Onslaught +1, body +1.",
+  "rare": 0
+ },
+ "moth": {
+  "ru": "Мёртвая бабочка",
+  "en": "Dead Moth",
+  "fx": {
+   "clue_extra": 1,
+   "max_hp": -3
+  },
+  "desc_ru": "Ещё одно место на следе, здоровье −3.",
+  "desc_en": "One more place on the trail, maximum health −3.",
+  "rare": 0
+ },
+ "tooth_box": {
+  "ru": "Шкатулка с зубами",
+  "en": "Box of Teeth",
+  "fx": {
+   "sell_plus": 40,
+   "max_hp": -4
+  },
+  "desc_ru": "Трофеи дороже на 40%, здоровье −4.",
+  "desc_en": "Trophies sell for 40% more, maximum health −4.",
+  "rare": 0
+ },
+ "ignat_flask": {
+  "ru": "Фляга Игната",
+  "en": "Ignat's Flask",
+  "fx": {
+   "heal_fight": 5
+  },
+  "desc_ru": "После боя +5 здоровья.",
+  "desc_en": "+5 health after every fight.",
+  "rare": 1
+ },
+ "ignat_whetstone": {
+  "ru": "Брусок Игната",
+  "en": "Ignat's Whetstone",
+  "fx": {
+   "part_plus": 2,
+   "natisk_plus": 1
+  },
+  "desc_ru": "По частям +2, натиск +1.",
+  "desc_en": "Parts +2, onslaught +1.",
+  "rare": 1
+ },
+ "ignat_glove": {
+  "ru": "Перчатка Игната",
+  "en": "Ignat's Glove",
+  "fx": {
+   "guard_plus": 2,
+   "block_start": 2
+  },
+  "desc_ru": "Защита +2, каждый ход 2 защиты.",
+  "desc_en": "Guard +2, 2 guard every turn.",
+  "rare": 1
+ },
+ "buyer_coin": {
+  "ru": "Монета Скупщика",
+  "en": "The Buyer's Coin",
+  "fx": {
+   "sell_plus": 50,
+   "gold_fight": 5
+  },
+  "desc_ru": "Трофеи в полтора раза дороже, +5 серебра за охоту.",
+  "desc_en": "Trophies sell for half as much again, +5 silver per hunt.",
+  "rare": 1
+ },
+ "seam_thread": {
+  "ru": "Нить со шва",
+  "en": "Thread from the Seam",
+  "fx": {
+   "weak_plus": 3,
+   "heal_cut": 2
+  },
+  "desc_ru": "Слабость +3, за отрубленное +2 здоровья.",
+  "desc_en": "Weakness +3, +2 health per severed part.",
+  "rare": 1
+ },
+ "pelt_tuft": {
+  "ru": "Клок седой шерсти",
+  "en": "Tuft of Grey Fur",
+  "fx": {
+   "max_hp": 8
+  },
+  "desc_ru": "+8 к здоровью.",
+  "desc_en": "+8 maximum health.",
+  "rare": 1
+ },
+ "veil_lace": {
+  "ru": "Кружево с вуали",
+  "en": "Lace from the Veil",
+  "fx": {
+   "reveal_start": 2
+  },
+  "desc_ru": "В начале боя раскрыты два силуэта.",
+  "desc_en": "Two silhouettes revealed when the fight begins.",
+  "rare": 1
+ },
+ "comb_wax": {
+  "ru": "Воск из сот",
+  "en": "Wax from the Comb",
+  "fx": {
+   "heal_fight": 3,
+   "poison_plus": 1
+  },
+  "desc_ru": "После боя +3 здоровья, яд +1.",
+  "desc_en": "+3 health after every fight, poison +1.",
+  "rare": 1
+ },
+ "bell_shard": {
+  "ru": "Осколок колокола",
+  "en": "Bell Shard",
+  "fx": {
+   "thorns": 3
+  },
+  "desc_ru": "Ударившая вас часть получает 3 урона.",
+  "desc_en": "A part that hits you takes 3.",
+  "rare": 1
+ },
+ "ledger_page": {
+  "ru": "Лист из долговой книги",
+  "en": "Page from the Ledger",
+  "fx": {
+   "gold_fight": 12,
+   "shop_off": 15
+  },
+  "desc_ru": "+12 серебра за охоту, лавка дешевле.",
+  "desc_en": "+12 silver per hunt, the shop is cheaper.",
+  "rare": 1
+ },
+ "storm_stone": {
+  "ru": "Громовой камень",
+  "en": "Thunderstone",
+  "fx": {},
+  "desc_ru": "Гроза: раз за бой, если за один ход по слабостям ударили тремя разными материалами, – +2 силы, до 2 карт и по 8 урона каждой целой части.",
+  "desc_en": "Storm: once per fight, after weakness hits with three different materials in one turn, gain 2 power, draw up to 2 cards and hit every intact part for 8.",
+  "rare": 0
+ },
+ "reaper_sickle": {
+  "ru": "Серп жнеца",
+  "en": "Reaper's Sickle",
+  "fx": {},
+  "desc_ru": "Жатва: раз за бой, если за ход вы разыграли защиту и взяли два новых трофея, – 4 защиты и +12 к следующему удару по телу.",
+  "desc_en": "Reaping: once per fight, after you gain guard from a card and take two new trophies in one turn, gain 4 guard and +12 to the next body hit.",
+  "rare": 0
+ },
+ "last_breath": {
+  "ru": "Ладанка «Последний вздох»",
+  "en": "Last Breath Locket",
+  "fx": {},
+  "desc_ru": "Второе дыхание: раз за бой, начав ход с третью здоровья или меньше, разыграйте защиту и попадите в слабость – +2 силы, до 2 карт и двойной следующий удар по телу.",
+  "desc_en": "Second Wind: once per fight, start a turn at a third of your health or less, gain guard from a card and hit a weakness to gain 2 power, draw up to 2 cards and double the next body hit.",
+  "rare": 0
+ }
+}

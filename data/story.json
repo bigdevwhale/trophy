@@ -1,0 +1,454 @@
+{
+ "_doc": "Story text. Sheets: [scene art, ru, en]. Lines in the district's speech; dash is '–'.",
+ "prologue": {
+  "road": [
+   [
+    "sc_uezd",
+    "Сырой уезд. Три дня пути болотами, чёрный лес до самого неба, усадьбы, где давно не зажигают окон. На ночь здесь загоняют скот в избу – и ложатся рядом с ним.",
+    "The Damp District. Three days of bog road, a black forest up to the sky, manors whose windows have not been lit in years. At night folk drive the cattle into the hut – and sleep beside them."
+   ],
+   [
+    "sc_night",
+    "Нечисть здесь водилась всегда. Утопленники в омутах, ведьмы на хуторах, упыри на погостах. С ними жили, как живут с волками: знали, куда не ходить после заката.",
+    "The unclean things were always here. The drowned in the pools, witches on the farmsteads, upyrs in the churchyards. Folk lived with them the way one lives with wolves: knowing where not to walk after dark."
+   ],
+   [
+    "sc_wrong",
+    "Этой весной что-то сломалось. У мельницы видели утопленника с волчьей пастью. На Выселках – ведьму с крыльями упыря. Будто кто-то собирает их из чужих частей – и шьёт красной ниткой.",
+    "This spring something broke. By the mill they saw a drowned one with a wolf's jaw. At the Outskirts – a witch with an upyr's wings. As if someone builds them from other creatures' parts – and sews them with red thread."
+   ],
+   [
+    "sc_ignat_notes",
+    "Приказ послал туда Игната, лучшего из своих охотников. Игнат брал со зверя всё – до последнего когтя. Осенью от него перестали приходить отчёты.",
+    "The Prikaz sent Ignat there, the best of its hunters. Ignat took everything from a beast – down to the last claw. In autumn his reports stopped coming."
+   ],
+   [
+    "sc_road",
+    "Теперь едете вы. Вы – охотник Приказа. Не герой: вам платят. За каждого зверя – и за каждую часть, которую привезёте.",
+    "Now it is you on the road. You are a hunter of the Prikaz. Not a hero: you are paid. For every beast – and for every part you bring back."
+   ],
+   [
+    "sc_driver",
+    "Возница молчит всю дорогу. У околицы он, не глядя, отдаёт вам сумку Игната: «Нашли на гати. Больше ничего не нашли».",
+    "The driver says nothing the whole way. At the village edge he hands you Ignat's satchel without looking: \"Found it on the causeway. Found nothing else.\""
+   ],
+   [
+    "sc_ledger",
+    "В сумке – бестиарий, исписанный по полям мелким почерком. На первой странице: «Бей в часть, а не в тело. Тело – конец, части – деньги. Только не жадничай. – И.»",
+    "In the satchel – a bestiary, its margins full of small handwriting. On the first page: \"Strike the part, not the body. The body is the end, the parts are the money. Just don't get greedy. – I.\""
+   ],
+   [
+    "sc_wolf",
+    "Десять семейств, и у каждого свой страх. Утопленник боится соли, оборотень – серебра, упырь – осины, ведьма – железа, леший – огня. Узнай, кто перед тобой, – и возьми то, чего он боится.",
+    "Ten families, and each has its own fear. The drowned fear salt, werewolves silver, upyrs aspen, witches iron, leshies fire. Learn what stands before you – and take what it fears."
+   ]
+  ],
+  "mokroe": [
+   "sc_swamp",
+   "Деревня Мокрое. Староста ведёт вас к колодцу: «Скотина цела, никого не тронул. Только каждую ночь у колодца кто-то стоит. И дышит – мокро так».",
+   "The village of Mokroe. The elder leads you to the well: \"The cattle are whole, he touched no one. Only every night someone stands by the well. And breathes – wet, like.\""
+  ],
+  "pack": [
+   "Сумка уже собрана прежним хозяином. Положите в неё соль – больше ничего не нужно.",
+   "The satchel was packed by its last owner. Put the salt in – nothing more is needed."
+  ],
+  "buyer": [
+   "sc_buyer",
+   "У избы старосты вас уже ждут – будто знали, когда вы вернётесь. Человек в длинном пальто приподнимает шляпу. «Позвольте взглянуть на добычу. За такое дам вдвое против цены».",
+   "Someone is already waiting at the elder's hut, as if he knew when you'd be back. A man in a long coat lifts his hat. “Let me see your haul. I’ll pay twice the usual price for that.”"
+  ],
+  "buyer_sold": [
+   "«Благодарю. Вы аккуратно работаете. Это редкость».",
+   "\"Thank you. You work neatly. That's rare.\""
+  ],
+  "buyer_kept": [
+   "«Как угодно. Я подожду. Я всегда жду».",
+   "\"As you wish. I'll wait. I always wait.\""
+  ],
+  "report": [
+   "prikaz",
+   "Дьяк принимает отчёт, не поднимая глаз. «Утопленник. Молодой. Руки при нём свои были?» Долго смотрит на запись. Выдаёт грамоту на уезд: «Езжайте. Игната не ищите».",
+   "The clerk takes the report without looking up. \"A drowned one. Young. Were the arms his own?\" He looks at the line a long time. He issues you a warrant for the district: \"Go. Don't look for Ignat.\""
+  ]
+ },
+ "arrive": {
+  "swamp": [
+   "sc_swamp",
+   "Болота. Здесь на ночь запирают скотину в избе и не ходят к воде.",
+   "The marshes. Here they lock the cattle inside the hut at night and keep away from the water."
+  ]
+ },
+ "dyak": {
+  "start": [
+   [
+    "«Грамота. Болотная волость. Три заказа – и к мельнице: там что-то большое».",
+    "\"Your warrant. The marsh district. Three jobs – then to the mill: something big lives there.\""
+   ],
+   [
+    "«Опять вы. Хорошо. Прежние не возвращались так часто».",
+    "\"You again. Good. The others didn't come back so often.\""
+   ],
+   [
+    "«Бестиарий при вас? Пометки на полях не стирайте. Он бы не хотел».",
+    "\"Have you the bestiary? Don't rub out the notes in the margins. He wouldn't want that.\""
+   ]
+  ],
+  "win": [
+   [
+    "«{boss}…» Дьяк вычёркивает имя из книги. За окном впервые за ночь поют петухи.",
+    "“{boss}…” The clerk strikes the name from his book. Outside, the roosters crow for the first time tonight."
+   ]
+  ],
+  "lose": [
+   [
+    "«Принесли вас. Не те, кто должен был. Отдохните. Уезд подождёт».",
+    "\"You were brought back. Not by those who should have. Rest. The district will wait.\""
+   ],
+   [
+    "«Опять. Вас подобрали на тракте. Кто – не сказали».",
+    "\"Again. They picked you up on the road. They didn't say who.\""
+   ]
+  ],
+  "ask": [
+   "«Скупщик? Платит исправно. Больше ничего не знаю». Дьяк пишет дальше.",
+   "\"The buyer? He pays properly. I know nothing else.\" The clerk goes on writing."
+  ]
+ },
+ "notes": [
+  [
+   "Упыря бери до первых петухов. После – только жечь.",
+   "Take the vampire before the first cock-crow. After that – only fire."
+  ],
+  [
+   "У воды не ночуй. Утопленник тихий, пока ты не спишь.",
+   "Don't sleep by the water. The drowned are quiet until you sleep."
+  ],
+  [
+   "Ведьмину ногу руби первой. Уйдёт – вернётся злее.",
+   "Cut the witch's leg first. If she gets away she'll come back worse."
+  ],
+  [
+   "Свидетелю верь наполовину. Следу – целиком.",
+   "Trust a witness by half. Trust a track entirely."
+  ],
+  [
+   "Скупщику в Мокром продал руки. Платит хорошо. Спрашивает, откуда шов.",
+   "Sold the arms to the buyer in Mokroe. He pays well. Asks where the seam came from."
+  ],
+  [
+   "Лешего не руби у дерева. Он из дерева.",
+   "Don't cut a leshy by a tree. He's made of tree."
+  ],
+  [
+   "Духа держит дом. Разбери дом – дух уйдёт сам.",
+   "A spirit is held by the house. Take the house apart and the spirit leaves by itself."
+  ],
+  [
+   "Подменыш врёт глазами. Смотри на руки.",
+   "A changeling lies with its eyes. Watch its hands."
+  ],
+  [
+   "С бесом не торгуйся. Даже если выгодно. Особенно если выгодно.",
+   "Don't bargain with an imp. Even if it pays. Especially if it pays."
+  ],
+  [
+   "Мертвяк бьёт и без руки. Отрубил – отойди.",
+   "The dead strike even without an arm. Cut it off – step back."
+  ],
+  [
+   "Рой не кончается. Кончается матка.",
+   "A swarm never ends. The queen does."
+  ],
+  [
+   "Скупщик спрашивал про шов. Я не сказал. Он улыбнулся, как будто я сказал.",
+   "The Buyer asked about the seam. I didn't tell him. He smiled as if I had."
+  ],
+  [
+   "Шов идёт через всю грудь. Я его не шил. Я помню, как его шили.",
+   "The seam runs across my whole chest. I didn't sew it. I remember it being sewn."
+  ],
+  [
+   "Не хватает одной части. Он собирает. Я тоже собирал. Для него.",
+   "One part is missing. He collects. So did I. For him."
+  ],
+  [
+   "Если читаешь это – не продавай ему последнюю. Или продай. Я уже не знаю, что правильно.",
+   "If you are reading this – don't sell him the last one. Or do. I no longer know what's right."
+  ]
+ ],
+ "buyer": {
+  "hello": [
+   [
+    "«А, вот и вы. Я как раз здесь проездом».",
+    "\"Ah, there you are. I happen to be passing through.\""
+   ],
+   [
+    "«Что принесли? Покажите. Не спешите».",
+    "\"What have you brought? Show me. No hurry.\""
+   ],
+   [
+    "«Вы снова раньше меня? Нет. Я снова раньше вас».",
+    "\"Here before me again? No. I'm here before you again.\""
+   ]
+  ],
+  "want": [
+   "«Мне нужно вот что: %s. Именно %s. Заплачу сверху».",
+   "\"I'd like %s. Exactly %s. I'll pay extra.\""
+  ],
+  "much": [
+   "«Вы мне очень помогаете. Больше, чем знаете».",
+   "\"You help me a great deal. More than you know.\""
+  ],
+  "none": [
+   "«Ничего? Жаль. Но я никуда не тороплюсь».",
+   "\"Nothing? A pity. But I'm in no hurry.\""
+  ]
+ },
+ "folk": {
+  "starosta": [
+   "Староста: «Вы его видели? Ну и ладно. Мы не смотрим».",
+   "Elder: \"You saw it? Well then. We don't look.\""
+  ],
+  "znakharka": [
+   "Знахарка: «Садись. Не дёргайся. Шить буду, как он учил».",
+   "Wise woman: \"Sit. Don't twitch. I'll stitch it the way he taught.\""
+  ],
+  "kabak": [
+   "Кабатчик: «Слухи? Слухи дорого стоят. Особенно правдивые».",
+   "Innkeeper: \"Rumours? Rumours cost. Especially true ones.\""
+  ],
+  "buyer_eyes": [
+   "Про Скупщика здесь не говорят. Отводят глаза.",
+   "Nobody here talks about the buyer. They look away."
+  ]
+ },
+ "night": [
+  [
+   "sc_night",
+   "Ночь в избе. Скотина дышит за перегородкой. Кто-то ходит по крыше – и затихает.",
+   "A night in the hut. The cattle breathe behind the partition. Someone walks on the roof – then goes quiet."
+  ],
+  [
+   "sc_night",
+   "Знахарка не спит. Сидит у окна и смотрит на дорогу, будто ждёт телегу.",
+   "The wise woman does not sleep. She sits by the window watching the road, as if waiting for a cart."
+  ]
+ ],
+ "brand_alien": [
+  "sc_brand",
+  "На шкуре у отрубленной лапы – выжженное клеймо. Три косые черты под дугой. Не ваше.",
+  "On the hide of the severed paw – a burned brand. Three slanted strokes under an arc. Not yours."
+ ],
+ "brand_own": [
+  "sc_brand",
+  "На этой части – ваше клеймо. Вы его ставили сами. И продали.",
+  "This part bears your brand. You burned it yourself. And sold it."
+ ],
+ "lair": [
+  "sc_lair_miller",
+  "Мельница стоит в чёрной воде. Колесо крутится, хотя ручей давно высох.",
+  "The mill stands in black water. The wheel turns, though the stream ran dry long ago."
+ ],
+ "death": [
+  "sc_death",
+  "Вас нашли в камышах. Чья-то рука в перчатке закрыла вам глаза.",
+  "They found you in the reeds. Someone's gloved hand closed your eyes."
+ ],
+ "regions": {
+  "swamp": {
+   "ru": "Болотная волость",
+   "en": "The Marsh District",
+   "village": "village",
+   "map": "map",
+   "arrive": [
+    "sc_swamp",
+    "Болота. Здесь на ночь запирают скотину в избе и не ходят к воде.",
+    "The marshes. Here they lock the cattle inside the hut at night and keep away from the water."
+   ]
+  },
+  "forest": {
+   "ru": "Чёрный лес",
+   "en": "The Black Forest",
+   "village": "village_forest",
+   "map": "map_forest",
+   "arrive": [
+    "village_forest",
+    "Чёрный лес. Дороги здесь меняются за ночь, а углежоги не спрашивают, откуда вы.",
+    "The Black Forest. The roads here change overnight, and the charcoal burners don't ask where you're from."
+   ]
+  },
+  "manor": {
+   "ru": "Усадьбы и погосты",
+   "en": "Manors and Churchyards",
+   "village": "village_manor",
+   "map": "map_manor",
+   "arrive": [
+    "village_manor",
+    "Усадьбы. Господа уехали, слуги остались. Покойники тоже.",
+    "The manors. The masters have left, the servants stayed. So have the dead."
+   ]
+  }
+ },
+ "road": [
+  "sc_road_event",
+  "Дорога в следующую волость.",
+  "The road to the next district."
+ ],
+ "lairs": {
+  "miller": [
+   "sc_lair_miller",
+   "Мельница стоит в чёрной воде. Колесо крутится, хотя ручей давно высох.",
+   "The mill stands in black water. The wheel turns, though the brook dried up long ago."
+  ],
+  "vozhak": [
+   "lair_vozhak",
+   "Бурелом. Вой со всех сторон сразу. Вожак выходит последним – седой, огромный, на двух ногах.",
+   "The windfall. Howling from every side at once. The leader comes out last – grey, huge, on two legs."
+  ],
+  "barynya": [
+   "lair_barynya",
+   "Барская зала. Свечи горят ровно. Барыня сидит во главе стола под вуалью и ждёт гостя.",
+   "The manor hall. The candles burn steady. The Mistress sits at the head of the table, veiled, waiting for her guest."
+  ],
+  "hozyain": [
+   "lair_hozyain",
+   "Овраг. Деревья сходятся над головой. Хозяин леса стоит, и лес стоит с ним.",
+   "The ravine. Trees close overhead. The Master of the Wood stands, and the wood stands with him."
+  ],
+  "matka": [
+   "lair_matka",
+   "Гать в тумане. Под настилом гудит. Матка поднимается из сот, и с ней – весь рой.",
+   "The causeway in fog. Humming beneath the planks. The Queen rises from her comb, and the whole swarm with her."
+  ],
+  "zvonar": [
+   "lair_zvonar",
+   "Разорённая часовня. Колокол качается сам. Звонарь спускается с колокольни, не касаясь лестницы.",
+   "The ruined chapel. The bell swings by itself. The Bell-Ringer comes down from the tower without touching the ladder."
+  ],
+  "nyanka": [
+   "lair_nyanka",
+   "Детская. Колыбель качается, веретено крутится. Нянька поёт, и вам хочется спать.",
+   "The nursery. The cradle rocks, the spindle spins. The Nanny sings, and you want to sleep."
+  ],
+  "shinkar": [
+   "lair_shinkar",
+   "Шинок на погосте. Шинкарь открывает книгу: «Вы у меня давно записаны».",
+   "A tavern in the churchyard. The Tavern-Keeper opens his ledger: \"You've been in my book a long while.\""
+  ]
+ },
+ "chapters": {
+  "2": [
+   [
+    "sc_chapter2",
+    "Приказ отправляет вас дальше – в Чёрный лес и к усадьбам. Мельник был не один.",
+    "The Prikaz sends you further – into the Black Forest and to the manors. The Miller was not alone."
+   ],
+   [
+    "sc_chapter2",
+    "В бестиарии Игната – новые пометки. Он их не писал. Чернила свежие.",
+    "New notes in Ignat's bestiary. He didn't write them. The ink is fresh."
+   ]
+  ],
+  "3": [
+   [
+    "sc_chapter3",
+    "Скупщик ждёт вас на каждом перекрёстке. Он больше не делает вид, что проезжал мимо.",
+    "The Buyer waits at every crossroads. He no longer pretends to be passing by."
+   ],
+   [
+    "sc_ignat_notes",
+    "Последние записи Игната – про шов. Про то, что он собирал. И для кого.",
+    "Ignat's last notes are about the seam. About what he collected. And for whom."
+   ]
+  ],
+  "4": [
+   [
+    "sc_seam",
+    "Вы находите Игната. Вернее, то, что Скупщик из него собирает. Шов через всю грудь. Не хватает одной части.",
+    "You find Ignat. Or rather, what the Buyer is assembling from him. A seam across the whole chest. One part is missing."
+   ],
+   [
+    "sc_draft",
+    "«Вы принесли последнюю, – говорит Скупщик. – Я знал. Вы аккуратно работаете».",
+    "\"You've brought the last one,\" says the Buyer. \"I knew you would. You work neatly.\""
+   ]
+  ]
+ },
+ "endings": {
+  "burn": [
+   [
+    "sc_end_burn",
+    "Вы поджигаете мастерскую. Скупщик смотрит из темноты и не мешает. «Жаль. Это была хорошая работа».",
+    "You set the workshop alight. The Buyer watches from the dark and does not stop you. \"A pity. It was good work.\""
+   ],
+   [
+    "sc_end_burn",
+    "Игнат горит молча. Утром на пепелище – только нитки.",
+    "Ignat burns in silence. In the morning there is nothing on the ashes but thread."
+   ]
+  ],
+  "give": [
+   [
+    "sc_end_give",
+    "Вы отдаёте часть. Скупщик пришивает её сам – быстро, аккуратно.",
+    "You hand over the part. The Buyer sews it on himself – quickly, neatly."
+   ],
+   [
+    "sc_end_give",
+    "Игнат открывает глаза. Смотрит на вас. Встаёт и уходит в лес, не оглядываясь. Скупщик платит втрое.",
+    "Ignat opens his eyes. Looks at you. Stands and walks into the forest without looking back. The Buyer pays three times over."
+   ]
+  ],
+  "take": [
+   [
+    "sc_end_take",
+    "«Мне нужен кто-то, кто будет собирать дальше», – говорит Скупщик и снимает перчатки.",
+    "\"I need someone to go on collecting,\" says the Buyer, and takes off his gloves."
+   ],
+   [
+    "sc_end_take",
+    "Перчатки вам впору. Длинное пальто тоже. На следующем перекрёстке вас уже ждёт охотник.",
+    "The gloves fit you. So does the long coat. At the next crossroads a hunter is already waiting for you."
+   ]
+  ],
+  "none": [
+   [
+    "sc_end_none",
+    "Вы не продали ему ни одной части. Ему не из чего собрать последнюю.",
+    "You never sold him a single part. He has nothing to make the last one from."
+   ],
+   [
+    "sc_end_none",
+    "Скупщик стоит над пустым столом. «Аккуратно, – говорит он. – Очень аккуратно». И исчезает.",
+    "The Buyer stands over the empty table. \"Neatly,\" he says. \"Very neatly.\" And he is gone."
+   ]
+  ]
+ },
+ "ending_q": [
+  "Скупщик протягивает руку за последней частью.",
+  "The Buyer holds out his hand for the last part."
+ ],
+ "ending_opts": {
+  "burn": [
+   "Сжечь мастерскую",
+   "Burn the workshop"
+  ],
+  "give": [
+   "Отдать часть",
+   "Give him the part"
+  ],
+  "take": [
+   "Занять его место",
+   "Take his place"
+  ],
+  "none": [
+   "Показать пустые руки",
+   "Show your empty hands"
+  ]
+ },
+ "workshop": [
+  "sc_workshop",
+  "Мастерская Игната. Теперь она ваша. На стене – всё, что вы не продали.",
+  "Ignat's workshop. Yours now. On the wall – everything you never sold."
+ ]
+}

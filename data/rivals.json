@@ -1,0 +1,32 @@
+{
+ "hound": {
+  "fam":"wolf","parts":["jaw","claws","scruff"],"tint":"ffbf9d","scene":"sc_night",
+  "ru":"Рыжий Пастырь","en":"Red Shepherd",
+  "intro":["Беглый пастух просит спрятать его до рассвета. Снаружи кто-то считает овец его голосом. Староста кладёт на стол кошель за выдачу беглеца.","A shepherd begs for shelter until dawn. Outside, something counts sheep in his voice. The elder offers a purse for handing him over."],
+  "help":["Спрятать пастуха","Hide the shepherd"],"sell":["Выдать старосте","Turn him in"],
+  "return":["Пастух вернулся волком. На шее бубенец, который вы слышали за дверью.","The shepherd has returned as a wolf. Around his neck hangs the bell you heard outside."],
+  "trait":["Пока цела пасть, каждый удар по вам без защиты сильнее на 4.","While the jaw is intact, each blow against you with no guard gains 4 damage."],
+  "good":["Из волчьей шкуры выбрался живой пастух. До деревни он довёл вас молча.","The shepherd crawls out of the pelt alive. He walks you back in silence."],
+  "bad":["В пасти вы нашли старостин перстень. За вами уже некому прийти.","You find the elder’s ring in its jaws. Nobody is coming for you now."]
+ },
+ "elder": {
+  "fam":"leshy","parts":["moss","horns","roots"],"tint":"bafda5","scene":"sc_swamp",
+  "ru":"Старый Корень","en":"Old Root",
+  "intro":["Из полена у печи проступили буквы вашего имени. Дровосек предлагает купить его. Изнутри доносится стук.","Your name appears in the grain of a log by the stove. A woodcutter offers to buy it. Something knocks from inside."],
+  "help":["Вернуть полено лесу","Return it to the forest"],"sell":["Продать дровосеку","Sell the log"],
+  "return":["В чаще вас ждёт дерево с вашим лицом. За каждым ударом сердца в стволе раздаётся второй.","A tree with your face waits in the thicket. Each heartbeat echoes inside its trunk."],
+  "trait":["Пока цел мох, зверь лечит 7 здоровья в конце хода, если вы не попали по слабости.","While moss survives, the beast heals 7 HP at turn end unless you hit a weakness."],
+  "good":["Под мхом нашлась вырезанная дверь. Из неё вышли трое пропавших лесников.","There is a carved door under the moss. Three missing foresters step out."],
+  "bad":["Среди корней лежит топор дровосека. На рукояти проступает ваше имя.","The woodcutter’s axe lies among the roots. Your name appears on the handle."]
+ },
+ "spinner": {
+  "fam":"kikimora","parts":["spindle","shuttle","keys"],"tint":"dfbbff","scene":"sc_seam",
+  "ru":"Пряха судеб","en":"Fate Spinner",
+  "intro":["Слепая пряха тянет из вашей тени чёрную нить. Купец готов заплатить за весь клубок. «Тогда он будет выбирать, куда ты пойдёшь».","A blind spinner pulls black thread from your shadow. A merchant wants the whole skein. “Then he’ll choose where you walk.”"],
+  "help":["Оборвать нить","Cut the thread"],"sell":["Продать клубок","Sell the skein"],
+  "return":["Вы видите собственную тень на ткацком станке. Веретено крутится в обратную сторону.","Your shadow lies on a loom. The spindle turns backwards."],
+  "trait":["Пока цело веретено, третья карта из руки каждый ход стоит на 1 силу больше.","While the spindle survives, the third card from your hand each turn costs 1 extra power."],
+  "good":["Тень снова повторяет ваши шаги. Только у порога она задержалась, чтобы поклониться.","Your shadow follows you again. At the threshold it lingers to bow."],
+  "bad":["По дороге домой ваша тень пересчитывает монеты, которых вы не трогали.","On the way back, your shadow counts coins you haven’t touched."]
+ }
+}

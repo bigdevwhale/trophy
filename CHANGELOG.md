@@ -1,0 +1,21 @@
+# Changelog
+
+<!--
+Telegram: end each version's section with a hidden block for the StillCraft chat. Start it with a
+line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is fixed), no markdown,
+then close it like any HTML comment. A quiet release ends with "<!-- tg skip -->" instead.
+-->
+
+## [0.1.0] - 2026-12-14
+
+First public release. The game is in Russian and English.
+
+- **The hunt.** Take a job on the board, follow the trail through a village for clues, pack a satchel of twelve cards for the beast you expect and take it apart in a fight: every severed part is a trophy and a blow the beast loses.
+- **Five hunters:** Executioner, Alchemist and Trapper from the start; Conjurer and Inquisitor unlock later.
+- **Three districts** (swamp, forest, manor), three places of battle in each, 28 families and 8 great beasts, each fought in a lair of its own.
+- **Board risk.** Every board offers a quiet, an ordinary and a dangerous job; chases and vigils from the second run on.
+- **70 cards, 53 charms, 40 road events.** Storm, Reaping and Second Wind combos come with their own charms.
+- **12 years of difficulty** after the first run, 4 endings, a bestiary and a trophy wall that carry over between runs.
+- **Portrait and landscape** from the same screens.
+
+<!-- tg skip -->

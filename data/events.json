@@ -1,0 +1,1147 @@
+{
+ "_doc": "Road events (40): one on the road between districts. region '' = any.\nChoice fx: gold, hp, heal (= hp, capped), max_hp, card (\"class\" | \"common\" | id), curse (hexes into the arsenal),\ncharm (\"random\" | id), remove (\"curse\" | \"basic\"), trophy (\"region\"), note (an Ignat note), learn (\"weak\"), rumor,\nchance + fail {...}, need_gold.",
+ "cart": {
+  "ru": "На обочине перевёрнута телега. Под ней – чей-то сундучок. Возница лежит рядом, не шевелится.",
+  "en": "An overturned cart by the road. Beneath it, a small chest. The driver lies beside it, not moving.",
+  "region": "",
+  "choices": [
+   {
+    "ru": "Открыть сундучок",
+    "en": "Open the chest",
+    "fx": {
+     "gold": 30,
+     "chance": 0.6,
+     "fail": {
+      "hp": -6
+     }
+    }
+   },
+   {
+    "ru": "Похоронить возницу",
+    "en": "Bury the driver",
+    "fx": {
+     "charm": "random",
+     "hp": -2
+    }
+   },
+   {
+    "ru": "Проехать мимо",
+    "en": "Ride past",
+    "fx": {}
+   }
+  ]
+ },
+ "pilgrim": {
+  "ru": "Богомолка просит подвезти до часовни. Говорит, что знает слово против нечисти.",
+  "en": "A pilgrim woman asks for a lift to the chapel. She says she knows a word against the unclean.",
+  "region": "",
+  "choices": [
+   {
+    "ru": "Подвезти",
+    "en": "Give her a lift",
+    "fx": {
+     "card": "common",
+     "hp": -2
+    }
+   },
+   {
+    "ru": "Спросить про слово",
+    "en": "Ask about the word",
+    "fx": {
+     "learn": "weak"
+    }
+   },
+   {
+    "ru": "Отказать",
+    "en": "Refuse",
+    "fx": {}
+   }
+  ]
+ },
+ "ferry": {
+  "ru": "Паромщик просит плату вперёд. Вода под паромом слишком тихая.",
+  "en": "The ferryman wants paying in advance. The water under the ferry is too quiet.",
+  "region": "swamp",
+  "choices": [
+   {
+    "ru": "Заплатить 15",
+    "en": "Pay 15",
+    "fx": {
+     "gold": -15,
+     "need_gold": 15,
+     "heal": 8
+    }
+   },
+   {
+    "ru": "Переплыть на чужой лодке",
+    "en": "Cross in a stranger's boat",
+    "fx": {
+     "hp": -7,
+     "gold": 10
+    }
+   },
+   {
+    "ru": "Ждать утра",
+    "en": "Wait for morning",
+    "fx": {
+     "heal": 4
+    }
+   }
+  ]
+ },
+ "well_voice": {
+  "ru": "Из колодца у дороги зовут по имени. Голос ваш.",
+  "en": "Someone calls your name from a roadside well. The voice is yours.",
+  "region": "swamp",
+  "choices": [
+   {
+    "ru": "Ответить",
+    "en": "Answer",
+    "fx": {
+     "charm": "random",
+     "chance": 0.5,
+     "fail": {
+      "curse": 1
+     }
+    }
+   },
+   {
+    "ru": "Бросить соль",
+    "en": "Throw in salt",
+    "fx": {
+     "remove": "curse"
+    }
+   },
+   {
+    "ru": "Заткнуть уши",
+    "en": "Stop your ears",
+    "fx": {}
+   }
+  ]
+ },
+ "fisherman": {
+  "ru": "Рыбак вытащил в сетях что-то тяжёлое и боится тянуть дальше.",
+  "en": "A fisherman has netted something heavy and is afraid to haul further.",
+  "region": "swamp",
+  "choices": [
+   {
+    "ru": "Тянуть вместе",
+    "en": "Haul together",
+    "fx": {
+     "trophy": "region",
+     "hp": -5
+    }
+   },
+   {
+    "ru": "Перерезать сеть",
+    "en": "Cut the net",
+    "fx": {
+     "gold": 8
+    }
+   },
+   {
+    "ru": "Посоветовать бросить",
+    "en": "Tell him to let it go",
+    "fx": {}
+   }
+  ]
+ },
+ "reeds": {
+  "ru": "В камышах – брошенный лагерь охотника. Котелок ещё тёплый.",
+  "en": "In the reeds, an abandoned hunter's camp. The pot is still warm.",
+  "region": "swamp",
+  "choices": [
+   {
+    "ru": "Обыскать лагерь",
+    "en": "Search the camp",
+    "fx": {
+     "card": "class"
+    }
+   },
+   {
+    "ru": "Доесть похлёбку",
+    "en": "Finish the stew",
+    "fx": {
+     "heal": 8
+    }
+   },
+   {
+    "ru": "Уйти, пока хозяин не вернулся",
+    "en": "Leave before its owner returns",
+    "fx": {}
+   }
+  ]
+ },
+ "leech_woman": {
+  "ru": "Старуха с пиявками предлагает «выпустить дурную кровь».",
+  "en": "An old woman with leeches offers to \"let out the bad blood\".",
+  "region": "swamp",
+  "choices": [
+   {
+    "ru": "Согласиться",
+    "en": "Agree",
+    "fx": {
+     "max_hp": -3,
+     "remove": "curse"
+    }
+   },
+   {
+    "ru": "Купить пиявок (12)",
+    "en": "Buy leeches (12)",
+    "fx": {
+     "gold": -12,
+     "need_gold": 12,
+     "charm": "hemlock"
+    }
+   },
+   {
+    "ru": "Отказаться",
+    "en": "Decline",
+    "fx": {}
+   }
+  ]
+ },
+ "drowned_bell": {
+  "ru": "На дне пересохшего пруда лежит колокол. На нём – ваше клеймо.",
+  "en": "On the bottom of a dried-up pond lies a bell. It bears your brand.",
+  "region": "swamp",
+  "choices": [
+   {
+    "ru": "Достать",
+    "en": "Dig it out",
+    "fx": {
+     "charm": "bell_tongue",
+     "hp": -4
+    }
+   },
+   {
+    "ru": "Записать и уехать",
+    "en": "Note it and ride on",
+    "fx": {
+     "note": 1
+    }
+   }
+  ]
+ },
+ "charcoal": {
+  "ru": "Углежоги зовут к огню. Один всё время смотрит на вашу сумку.",
+  "en": "Charcoal burners call you to their fire. One keeps looking at your satchel.",
+  "region": "forest",
+  "choices": [
+   {
+    "ru": "Погреться",
+    "en": "Warm yourself",
+    "fx": {
+     "heal": 6,
+     "chance": 0.7,
+     "fail": {
+      "gold": -15
+     }
+    }
+   },
+   {
+    "ru": "Купить уголь (8)",
+    "en": "Buy charcoal (8)",
+    "fx": {
+     "gold": -8,
+     "need_gold": 8,
+     "card": "fakel"
+    }
+   },
+   {
+    "ru": "Не останавливаться",
+    "en": "Don't stop",
+    "fx": {}
+   }
+  ]
+ },
+ "hunter_grave": {
+  "ru": "Свежий холм у тропы, на нём – чужой нож и бестиарий без обложки.",
+  "en": "A fresh mound by the path, on it a stranger's knife and a bestiary without a cover.",
+  "region": "forest",
+  "choices": [
+   {
+    "ru": "Взять нож",
+    "en": "Take the knife",
+    "fx": {
+     "card": "class",
+     "curse": 1
+    }
+   },
+   {
+    "ru": "Взять бестиарий",
+    "en": "Take the bestiary",
+    "fx": {
+     "learn": "weak",
+     "note": 1
+    }
+   },
+   {
+    "ru": "Оставить как есть",
+    "en": "Leave it be",
+    "fx": {
+     "heal": 3
+    }
+   }
+  ]
+ },
+ "woodcutter": {
+  "ru": "Дровосек просит помочь свалить сухую сосну. Говорит, в ней кто-то стучит.",
+  "en": "A woodcutter asks for help felling a dead pine. Says something knocks inside it.",
+  "region": "forest",
+  "choices": [
+   {
+    "ru": "Помочь",
+    "en": "Help",
+    "fx": {
+     "gold": 15,
+     "hp": -4
+    }
+   },
+   {
+    "ru": "Срубить и посмотреть",
+    "en": "Fell it and look",
+    "fx": {
+     "trophy": "region",
+     "chance": 0.5,
+     "fail": {
+      "hp": -9
+     }
+    }
+   },
+   {
+    "ru": "Отказать",
+    "en": "Refuse",
+    "fx": {}
+   }
+  ]
+ },
+ "antlers": {
+  "ru": "На поляне – рога, сброшенные лешим. Вокруг ни одной птицы.",
+  "en": "In a clearing lie antlers a leshy has shed. Not a single bird about.",
+  "region": "forest",
+  "choices": [
+   {
+    "ru": "Забрать",
+    "en": "Take them",
+    "fx": {
+     "charm": "random",
+     "curse": 1
+    }
+   },
+   {
+    "ru": "Сжечь",
+    "en": "Burn them",
+    "fx": {
+     "card": "fakel",
+     "hp": -2
+    }
+   },
+   {
+    "ru": "Обойти поляну",
+    "en": "Go round the clearing",
+    "fx": {}
+   }
+  ]
+ },
+ "forest_child": {
+  "ru": "На тропе сидит ребёнок и просит отвести его домой. Ноги у него во мху.",
+  "en": "A child sits on the path asking to be taken home. His feet are covered in moss.",
+  "region": "forest",
+  "choices": [
+   {
+    "ru": "Отвести",
+    "en": "Take him home",
+    "fx": {
+     "gold": 25,
+     "chance": 0.5,
+     "fail": {
+      "hp": -10,
+      "curse": 1
+     }
+    }
+   },
+   {
+    "ru": "Дать хлеба и уйти",
+    "en": "Give him bread and leave",
+    "fx": {
+     "charm": "random",
+     "chance": 0.3,
+     "fail": {}
+    }
+   },
+   {
+    "ru": "Ткнуть железом",
+    "en": "Prod him with iron",
+    "fx": {
+     "learn": "weak"
+    }
+   }
+  ]
+ },
+ "bee_tree": {
+  "ru": "Дупло, полное дикого мёда. Гул внутри ниже, чем у пчёл.",
+  "en": "A hollow full of wild honey. The hum inside is lower than bees'.",
+  "region": "forest",
+  "choices": [
+   {
+    "ru": "Взять мёд",
+    "en": "Take the honey",
+    "fx": {
+     "heal": 10,
+     "chance": 0.6,
+     "fail": {
+      "hp": -8
+     }
+    }
+   },
+   {
+    "ru": "Окурить и взять",
+    "en": "Smoke them out",
+    "fx": {
+     "heal": 5,
+     "card": "common"
+    }
+   },
+   {
+    "ru": "Не трогать",
+    "en": "Leave it",
+    "fx": {}
+   }
+  ]
+ },
+ "hermit": {
+  "ru": "Отшельник предлагает обменять вашу карту на свою. «Всё равно умрёшь – так с хорошей».",
+  "en": "A hermit offers to trade one of your cards for his. \"You'll die anyway – may as well with a good one.\"",
+  "region": "forest",
+  "choices": [
+   {
+    "ru": "Обменять",
+    "en": "Trade",
+    "fx": {
+     "remove": "basic",
+     "card": "class"
+    }
+   },
+   {
+    "ru": "Попросить благословения",
+    "en": "Ask for a blessing",
+    "fx": {
+     "max_hp": 3
+    }
+   },
+   {
+    "ru": "Пройти мимо",
+    "en": "Walk past",
+    "fx": {}
+   }
+  ]
+ },
+ "toll_bridge": {
+  "ru": "Мост перегорожен. Сторож хочет денег, а глаза у него жёлтые.",
+  "en": "The bridge is barred. The keeper wants money, and his eyes are yellow.",
+  "region": "forest",
+  "choices": [
+   {
+    "ru": "Заплатить 20",
+    "en": "Pay 20",
+    "fx": {
+     "gold": -20,
+     "need_gold": 20
+    }
+   },
+   {
+    "ru": "Пройти силой",
+    "en": "Force your way",
+    "fx": {
+     "hp": -8,
+     "gold": 12
+    }
+   },
+   {
+    "ru": "Вброд",
+    "en": "Ford the river",
+    "fx": {
+     "hp": -4
+    }
+   }
+  ]
+ },
+ "manor_ball": {
+  "ru": "В пустой усадьбе играет музыка. В окнах – танцующие тени.",
+  "en": "Music plays in an empty manor. Dancing shadows in the windows.",
+  "region": "manor",
+  "choices": [
+   {
+    "ru": "Войти",
+    "en": "Go in",
+    "fx": {
+     "charm": "random",
+     "chance": 0.5,
+     "fail": {
+      "hp": -10
+     }
+    }
+   },
+   {
+    "ru": "Заглянуть в окно",
+    "en": "Look through the window",
+    "fx": {
+     "learn": "weak"
+    }
+   },
+   {
+    "ru": "Уехать",
+    "en": "Ride on",
+    "fx": {}
+   }
+  ]
+ },
+ "crypt_door": {
+  "ru": "Дверь склепа приоткрыта. Изнутри тянет теплом.",
+  "en": "The crypt door is ajar. Warmth seeps out from inside.",
+  "region": "manor",
+  "choices": [
+   {
+    "ru": "Войти с факелом",
+    "en": "Go in with a torch",
+    "fx": {
+     "gold": 35,
+     "hp": -6
+    }
+   },
+   {
+    "ru": "Заколотить дверь",
+    "en": "Nail the door shut",
+    "fx": {
+     "max_hp": 2
+    }
+   },
+   {
+    "ru": "Уйти",
+    "en": "Leave",
+    "fx": {}
+   }
+  ]
+ },
+ "governess": {
+  "ru": "Гувернантка просит отвезти письмо в город. Конверт запечатан чёрным воском.",
+  "en": "A governess asks you to take a letter to town. The envelope is sealed in black wax.",
+  "region": "manor",
+  "choices": [
+   {
+    "ru": "Взять письмо",
+    "en": "Take the letter",
+    "fx": {
+     "gold": 20,
+     "curse": 1
+    }
+   },
+   {
+    "ru": "Вскрыть",
+    "en": "Open it",
+    "fx": {
+     "note": 1,
+     "rumor": 1
+    }
+   },
+   {
+    "ru": "Отказать",
+    "en": "Refuse",
+    "fx": {}
+   }
+  ]
+ },
+ "estate_sale": {
+  "ru": "На торгах распродают имущество умершего барина. Дёшево. Подозрительно дёшево.",
+  "en": "The late master's estate is being auctioned. Cheap. Suspiciously cheap.",
+  "region": "manor",
+  "choices": [
+   {
+    "ru": "Купить шкатулку (20)",
+    "en": "Buy the box (20)",
+    "fx": {
+     "gold": -20,
+     "need_gold": 20,
+     "charm": "random"
+    }
+   },
+   {
+    "ru": "Купить книгу (10)",
+    "en": "Buy the book (10)",
+    "fx": {
+     "gold": -10,
+     "need_gold": 10,
+     "card": "class"
+    }
+   },
+   {
+    "ru": "Посмотреть и уйти",
+    "en": "Look and leave",
+    "fx": {}
+   }
+  ]
+ },
+ "gravedigger": {
+  "ru": "Могильщик просит помочь закопать гроб. Гроб стучит.",
+  "en": "A gravedigger asks for help burying a coffin. The coffin knocks.",
+  "region": "manor",
+  "choices": [
+   {
+    "ru": "Закопать",
+    "en": "Bury it",
+    "fx": {
+     "gold": 15,
+     "curse": 1
+    }
+   },
+   {
+    "ru": "Открыть",
+    "en": "Open it",
+    "fx": {
+     "trophy": "region",
+     "hp": -6
+    }
+   },
+   {
+    "ru": "Вбить кол и закопать",
+    "en": "Drive a stake and bury it",
+    "fx": {
+     "card": "kol"
+    }
+   }
+  ]
+ },
+ "portrait_sale": {
+  "ru": "Старьёвщик продаёт портрет. Глаза на нём следят за вами.",
+  "en": "A junk dealer sells a portrait. Its eyes follow you.",
+  "region": "manor",
+  "choices": [
+   {
+    "ru": "Купить (15)",
+    "en": "Buy it (15)",
+    "fx": {
+     "gold": -15,
+     "need_gold": 15,
+     "charm": "lantern_glass"
+    }
+   },
+   {
+    "ru": "Порезать холст",
+    "en": "Slash the canvas",
+    "fx": {
+     "learn": "weak",
+     "hp": -2
+    }
+   },
+   {
+    "ru": "Отвернуться",
+    "en": "Turn away",
+    "fx": {}
+   }
+  ]
+ },
+ "blind_priest": {
+  "ru": "Слепой поп у ворот погоста. «Ты от Приказа? Отпущу тебе один грех».",
+  "en": "A blind priest at the churchyard gate. \"From the Prikaz? I'll absolve one sin.\"",
+  "region": "manor",
+  "choices": [
+   {
+    "ru": "Исповедаться",
+    "en": "Confess",
+    "fx": {
+     "remove": "curse"
+    }
+   },
+   {
+    "ru": "Пожертвовать 10",
+    "en": "Donate 10",
+    "fx": {
+     "gold": -10,
+     "need_gold": 10,
+     "max_hp": 4
+    }
+   },
+   {
+    "ru": "Промолчать",
+    "en": "Say nothing",
+    "fx": {}
+   }
+  ]
+ },
+ "buyer_road": {
+  "ru": "На перекрёстке стоит Скупщик. Будто ждал. «Подвезти? Нам по пути».",
+  "en": "The Buyer stands at the crossroads. As if he'd been waiting. \"A lift? We're going the same way.\"",
+  "region": "",
+  "choices": [
+   {
+    "ru": "Сесть в его бричку",
+    "en": "Get in his gig",
+    "fx": {
+     "gold": 30,
+     "curse": 1
+    }
+   },
+   {
+    "ru": "Продать ему тайну",
+    "en": "Sell him a secret",
+    "fx": {
+     "gold": 15,
+     "note": 1
+    }
+   },
+   {
+    "ru": "Идти пешком",
+    "en": "Walk",
+    "fx": {
+     "hp": -3
+    }
+   }
+  ]
+ },
+ "rain": {
+  "ru": "Ливень. До деревни далеко, у дороги – пустой сарай.",
+  "en": "A downpour. The village is far; there's an empty shed by the road.",
+  "region": "",
+  "choices": [
+   {
+    "ru": "Переждать в сарае",
+    "en": "Wait it out in the shed",
+    "fx": {
+     "heal": 8,
+     "chance": 0.8,
+     "fail": {
+      "hp": -5
+     }
+    }
+   },
+   {
+    "ru": "Идти дальше",
+    "en": "Keep going",
+    "fx": {
+     "hp": -3,
+     "gold": 5
+    }
+   }
+  ]
+ },
+ "smith": {
+  "ru": "Кузнец у дороги правит подковы. «Могу и твоё железо поправить».",
+  "en": "A roadside smith is mending horseshoes. \"I can fix your iron too.\"",
+  "region": "",
+  "choices": [
+   {
+    "ru": "Перековать (15)",
+    "en": "Reforge (15)",
+    "fx": {
+     "gold": -15,
+     "need_gold": 15,
+     "card": "class"
+    }
+   },
+   {
+    "ru": "Купить подкову (10)",
+    "en": "Buy a horseshoe (10)",
+    "fx": {
+     "gold": -10,
+     "need_gold": 10,
+     "charm": "horseshoe"
+    }
+   },
+   {
+    "ru": "Поблагодарить",
+    "en": "Thank him",
+    "fx": {}
+   }
+  ]
+ },
+ "dead_horse": {
+  "ru": "Ваша лошадь пала ночью. На шее – две точки.",
+  "en": "Your horse died in the night. Two marks on its neck.",
+  "region": "",
+  "choices": [
+   {
+    "ru": "Идти пешком",
+    "en": "Go on foot",
+    "fx": {
+     "hp": -6
+    }
+   },
+   {
+    "ru": "Купить новую (25)",
+    "en": "Buy another (25)",
+    "fx": {
+     "gold": -25,
+     "need_gold": 25
+    }
+   },
+   {
+    "ru": "Выследить, кто это",
+    "en": "Track whoever did it",
+    "fx": {
+     "trophy": "region",
+     "hp": -9
+    }
+   }
+  ]
+ },
+ "gamblers": {
+  "ru": "Ямщики играют в кости. Зовут. «Ставь, сколько не жалко».",
+  "en": "Coachmen playing dice. They call you over. \"Stake whatever you can spare.\"",
+  "region": "",
+  "choices": [
+   {
+    "ru": "Ставка 20",
+    "en": "Stake 20",
+    "fx": {
+     "need_gold": 20,
+     "gold": 20,
+     "chance": 0.5,
+     "fail": {
+      "gold": -20
+     }
+    }
+   },
+   {
+    "ru": "Смотреть за руками",
+    "en": "Watch their hands",
+    "fx": {
+     "learn": "weak",
+     "chance": 0.3,
+     "fail": {}
+    }
+   },
+   {
+    "ru": "Отказаться",
+    "en": "Decline",
+    "fx": {}
+   }
+  ]
+ },
+ "wounded_hunter": {
+  "ru": "Раненый охотник из другого Приказа. Клеймо на его ремне – три черты под дугой.",
+  "en": "A wounded hunter from another Prikaz. The brand on his belt – three slashes under an arc.",
+  "region": "",
+  "choices": [
+   {
+    "ru": "Перевязать",
+    "en": "Bandage him",
+    "fx": {
+     "hp": -3,
+     "charm": "random"
+    }
+   },
+   {
+    "ru": "Расспросить про клеймо",
+    "en": "Ask about the brand",
+    "fx": {
+     "note": 1
+    }
+   },
+   {
+    "ru": "Забрать его сумку",
+    "en": "Take his satchel",
+    "fx": {
+     "card": "class",
+     "curse": 1
+    }
+   }
+  ]
+ },
+ "night_market": {
+  "ru": "Ночная ярмарка в поле. Торговцы без теней.",
+  "en": "A night fair in a field. Traders with no shadows.",
+  "region": "",
+  "choices": [
+   {
+    "ru": "Купить оберег (25)",
+    "en": "Buy a charm (25)",
+    "fx": {
+     "gold": -25,
+     "need_gold": 25,
+     "charm": "random"
+    }
+   },
+   {
+    "ru": "Продать кровь",
+    "en": "Sell blood",
+    "fx": {
+     "max_hp": -4,
+     "gold": 35
+    }
+   },
+   {
+    "ru": "Уйти до рассвета",
+    "en": "Leave before dawn",
+    "fx": {}
+   }
+  ]
+ },
+ "shrine": {
+  "ru": "Придорожный крест, обвешанный лентами. Под ним – подношения.",
+  "en": "A wayside cross hung with ribbons. Offerings beneath it.",
+  "region": "",
+  "choices": [
+   {
+    "ru": "Оставить серебро (5)",
+    "en": "Leave silver (5)",
+    "fx": {
+     "gold": -5,
+     "need_gold": 5,
+     "heal": 6
+    }
+   },
+   {
+    "ru": "Взять подношения",
+    "en": "Take the offerings",
+    "fx": {
+     "gold": 12,
+     "curse": 1
+    }
+   },
+   {
+    "ru": "Помолиться",
+    "en": "Pray",
+    "fx": {
+     "heal": 3
+    }
+   }
+  ]
+ },
+ "cripple": {
+  "ru": "Калека просит милостыню. У него нет рук, а пальцы шевелятся в рукавах.",
+  "en": "A cripple begs alms. He has no arms, yet fingers move in his sleeves.",
+  "region": "",
+  "choices": [
+   {
+    "ru": "Подать 5",
+    "en": "Give 5",
+    "fx": {
+     "gold": -5,
+     "need_gold": 5,
+     "charm": "random",
+     "chance": 0.4,
+     "fail": {}
+    }
+   },
+   {
+    "ru": "Проверить серебром",
+    "en": "Test him with silver",
+    "fx": {
+     "learn": "weak"
+    }
+   },
+   {
+    "ru": "Пройти мимо",
+    "en": "Walk past",
+    "fx": {}
+   }
+  ]
+ },
+ "old_bestiary": {
+  "ru": "В трактире забыта книга – бестиарий с пометками. Почерк знакомый.",
+  "en": "A book left behind in a tavern – a bestiary with notes. The handwriting is familiar.",
+  "region": "",
+  "choices": [
+   {
+    "ru": "Прочитать",
+    "en": "Read it",
+    "fx": {
+     "note": 1,
+     "learn": "weak"
+    }
+   },
+   {
+    "ru": "Продать хозяину (10)",
+    "en": "Sell it to the landlord (10)",
+    "fx": {
+     "gold": 10
+    }
+   }
+  ]
+ },
+ "soldiers": {
+  "ru": "Солдаты ищут дезертира. Требуют бумаги.",
+  "en": "Soldiers hunting a deserter. They ask for your papers.",
+  "region": "",
+  "choices": [
+   {
+    "ru": "Показать грамоту",
+    "en": "Show the warrant",
+    "fx": {
+     "gold": -5
+    }
+   },
+   {
+    "ru": "Помочь искать",
+    "en": "Help them search",
+    "fx": {
+     "gold": 20,
+     "hp": -5
+    }
+   },
+   {
+    "ru": "Свернуть в лес",
+    "en": "Turn into the woods",
+    "fx": {
+     "hp": -2
+    }
+   }
+  ]
+ },
+ "mill_bread": {
+  "ru": "Мельничиха даёт хлеб в дорогу. «От нечисти избавил – дай тебе Бог здоровья».",
+  "en": "The miller's wife gives you bread for the road. \"You rid us of the unclean – thank you for that.\"",
+  "region": "",
+  "choices": [
+   {
+    "ru": "Взять",
+    "en": "Take it",
+    "fx": {
+     "heal": 8
+    }
+   },
+   {
+    "ru": "Отказаться и спросить про прежнего охотника",
+    "en": "Refuse and ask about your predecessor",
+    "fx": {
+     "note": 1
+    }
+   }
+  ]
+ },
+ "fog": {
+  "ru": "Туман такой густой, что лошадь встаёт. Впереди кто-то идёт – вашей походкой.",
+  "en": "Fog so thick the horse stops. Someone walks ahead – with your gait.",
+  "region": "",
+  "choices": [
+   {
+    "ru": "Догнать",
+    "en": "Catch up",
+    "fx": {
+     "charm": "random",
+     "chance": 0.4,
+     "fail": {
+      "hp": -8
+     }
+    }
+   },
+   {
+    "ru": "Ждать, пока рассеется",
+    "en": "Wait for it to lift",
+    "fx": {
+     "heal": 3
+    }
+   },
+   {
+    "ru": "Свернуть",
+    "en": "Turn off",
+    "fx": {
+     "gold": -5
+    }
+   }
+  ]
+ },
+ "ignat_cache": {
+  "ru": "Под мостом – схрон. Узел перевязан так, как вязал Игнат.",
+  "en": "A cache under the bridge. The bundle is tied the way Ignat tied his.",
+  "region": "",
+  "choices": [
+   {
+    "ru": "Развязать",
+    "en": "Untie it",
+    "fx": {
+     "charm": "ignat_flask"
+    }
+   },
+   {
+    "ru": "Оставить: он может вернуться",
+    "en": "Leave it: he may come back",
+    "fx": {
+     "note": 1
+    }
+   }
+  ]
+ },
+ "bonfire": {
+  "ru": "Костёр ряженых. Пляшут в звериных масках. Одна маска – не маска.",
+  "en": "A mummers' bonfire. They dance in beast masks. One mask is not a mask.",
+  "region": "",
+  "choices": [
+   {
+    "ru": "Плясать с ними",
+    "en": "Dance with them",
+    "fx": {
+     "heal": 5,
+     "chance": 0.6,
+     "fail": {
+      "hp": -7,
+      "curse": 1
+     }
+    }
+   },
+   {
+    "ru": "Указать на него",
+    "en": "Point it out",
+    "fx": {
+     "trophy": "region",
+     "hp": -6
+    }
+   },
+   {
+    "ru": "Уйти в темноту",
+    "en": "Go into the dark",
+    "fx": {}
+   }
+  ]
+ },
+ "teacher": {
+  "ru": "Отставной охотник учит деревенских ребят. Просит показать приём.",
+  "en": "A retired hunter teaching village boys. He asks to see a move of yours.",
+  "region": "",
+  "choices": [
+   {
+    "ru": "Показать",
+    "en": "Show him",
+    "fx": {
+     "card": "class"
+    }
+   },
+   {
+    "ru": "Поучиться у него",
+    "en": "Learn from him",
+    "fx": {
+     "remove": "basic",
+     "max_hp": 2
+    }
+   },
+   {
+    "ru": "Отказать",
+    "en": "Refuse",
+    "fx": {}
+   }
+  ]
+ },
+ "seam_dream": {
+  "ru": "Вам снится шов. Длинный, через всю грудь. Нитка ещё влажная.",
+  "en": "You dream of a seam. Long, across your whole chest. The thread is still wet.",
+  "region": "",
+  "choices": [
+   {
+    "ru": "Потянуть за нитку",
+    "en": "Pull the thread",
+    "fx": {
+     "max_hp": -3,
+     "charm": "seam_thread"
+    }
+   },
+   {
+    "ru": "Проснуться",
+    "en": "Wake up",
+    "fx": {
+     "heal": 2
+    }
+   }
+  ]
+ }
+}

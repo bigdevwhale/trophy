@@ -1,0 +1,15 @@
+.godot/
+build/
+*.keystore
+*.jks
+export_credentials.cfg
+__pycache__/
+# source and rejected art: Godot ignores them (.gdignore), tools/gen_art.py rebuilds raw art locally
+art/raw/
+art/rejected/
+art/style/*
+!art/style/gouache.png
+!art/style/.gdignore
+# local only: the design prompt and the test phone's installer
+PROMPT.md
+install-mi9.cmd

@@ -1,0 +1,1748 @@
+{
+ "_doc": "Clues. kind: trace (never lies) or word (testimony: may lie or keep silent). points: what it may mean - 'fam:<family>' or '<family>.<part>'; one clue often points to two or three things, a second clue narrows it. places: where on the trail it can turn up.",
+ "places": {
+  "barn": {
+   "ru": "Хлев",
+   "en": "Cowshed",
+   "kind": "trace",
+   "region": "swamp"
+  },
+  "well": {
+   "ru": "Колодец",
+   "en": "Well",
+   "kind": "trace",
+   "region": "swamp"
+  },
+  "graves": {
+   "ru": "Погост",
+   "en": "Graveyard",
+   "kind": "trace",
+   "region": "swamp"
+  },
+  "mill": {
+   "ru": "Мельница",
+   "en": "Mill",
+   "kind": "trace",
+   "region": "swamp"
+  },
+  "bath": {
+   "ru": "Баня",
+   "en": "Bathhouse",
+   "kind": "trace",
+   "region": "swamp"
+  },
+  "witness": {
+   "ru": "Изба свидетеля",
+   "en": "Witness's Hut",
+   "kind": "word",
+   "region": "swamp"
+  },
+  "edge": {
+   "ru": "Опушка",
+   "en": "Forest Edge",
+   "kind": "trace",
+   "region": "swamp"
+  },
+  "church": {
+   "ru": "Церковь",
+   "en": "Church",
+   "kind": "word",
+   "region": "swamp"
+  },
+  "lodge": {
+   "ru": "Сторожка",
+   "en": "Forester's Lodge",
+   "kind": "word",
+   "region": "forest"
+  },
+  "windfall": {
+   "ru": "Бурелом",
+   "en": "Windfall",
+   "kind": "trace",
+   "region": "forest"
+  },
+  "ravine": {
+   "ru": "Овраг",
+   "en": "Ravine",
+   "kind": "trace",
+   "region": "forest"
+  },
+  "charcoal": {
+   "ru": "Угольные ямы",
+   "en": "Charcoal Pits",
+   "kind": "word",
+   "region": "forest"
+  },
+  "chapel": {
+   "ru": "Часовня",
+   "en": "Wayside Chapel",
+   "kind": "word",
+   "region": "forest"
+  },
+  "watermill": {
+   "ru": "Лесная мельница",
+   "en": "Forest Mill",
+   "kind": "trace",
+   "region": "forest"
+  },
+  "brook": {
+   "ru": "Ручей",
+   "en": "Brook",
+   "kind": "trace",
+   "region": "forest"
+  },
+  "house": {
+   "ru": "Барский дом",
+   "en": "Manor House",
+   "kind": "word",
+   "region": "manor"
+  },
+  "churchyard": {
+   "ru": "Погост",
+   "en": "Churchyard",
+   "kind": "trace",
+   "region": "manor"
+  },
+  "stable": {
+   "ru": "Конюшня",
+   "en": "Stables",
+   "kind": "trace",
+   "region": "manor"
+  },
+  "orchard": {
+   "ru": "Сад",
+   "en": "Orchard",
+   "kind": "trace",
+   "region": "manor"
+  },
+  "gazebo": {
+   "ru": "Беседка у пруда",
+   "en": "Pond Gazebo",
+   "kind": "trace",
+   "region": "manor"
+  },
+  "servants": {
+   "ru": "Людская",
+   "en": "Servants' Hall",
+   "kind": "word",
+   "region": "manor"
+  },
+  "crypt": {
+   "ru": "Склеп",
+   "en": "Family Crypt",
+   "kind": "trace",
+   "region": "manor"
+  }
+ },
+ "clues": {
+  "f_rusalka_trace": {
+   "kind": "trace",
+   "points": [
+    "fam:rusalka",
+    "fam:drowned"
+   ],
+   "ru": "У берега в иле отпечатались босые ступни. Все следы идут из воды.",
+   "en": "Bare footprints in the silt all lead out of the river."
+  },
+  "f_rusalka_word": {
+   "kind": "word",
+   "points": [
+    "fam:rusalka"
+   ],
+   "ru": "«Пела моим голосом. Я открыла рот, а голоса уже нет».",
+   "en": "“She sang in my voice. When I opened my mouth, it was gone.”"
+  },
+  "hunt_rusalka_crown": {
+   "kind": "trace",
+   "points": [
+    "rusalka.crown"
+   ],
+   "ru": "Кувшинки зацвели в ведре за одну ночь.",
+   "en": "Water lilies bloomed overnight in a bucket."
+  },
+  "hunt_rusalka_comb": {
+   "kind": "trace",
+   "points": [
+    "rusalka.comb"
+   ],
+   "ru": "На белой кости застрял длинный зелёный волос.",
+   "en": "A long green hair clings to a tooth of white bone."
+  },
+  "hunt_rusalka_braid": {
+   "kind": "word",
+   "points": [
+    "rusalka.braid",
+    "witch.braid"
+   ],
+   "ru": "«Она косу через ручей перебросила, а я за перила принял».",
+   "en": "“She threw her braid across the stream. I mistook it for a railing.”"
+  },
+  "hunt_rusalka_shell": {
+   "kind": "trace",
+   "points": [
+    "rusalka.shell",
+    "drowned.shells"
+   ],
+   "ru": "Из раскрытой раковины доносится тихий напев.",
+   "en": "A faint tune drifts from an open shell."
+  },
+  "hunt_rusalka_sash": {
+   "kind": "word",
+   "points": [
+    "rusalka.sash"
+   ],
+   "ru": "«Пояс на воде узлом сам собой завязался».",
+   "en": "“The sash tied itself in a knot on the water.”"
+  },
+  "hunt_rusalka_net": {
+   "kind": "trace",
+   "points": [
+    "rusalka.net",
+    "drowned.hair"
+   ],
+   "ru": "Под водой натянута сеть. Каждая нить ещё растёт.",
+   "en": "A net stretches underwater. Every strand is still growing."
+  },
+  "f_vodyanoy_trace": {
+   "kind": "trace",
+   "points": [
+    "fam:vodyanoy",
+    "fam:rusalka"
+   ],
+   "ru": "У мельницы на перилах крупная чешуя. Перила выше человеческого роста.",
+   "en": "Large scales cling to the mill railing, well above head height."
+  },
+  "f_vodyanoy_word": {
+   "kind": "word",
+   "points": [
+    "fam:vodyanoy"
+   ],
+   "ru": "«Подо льдом кто-то пересчитывал рыбу. Сбился и выругался».",
+   "en": "“Someone was counting fish under the ice. He lost count and swore.”"
+  },
+  "hunt_vodyanoy_fin": {
+   "kind": "trace",
+   "points": [
+    "vodyanoy.fin"
+   ],
+   "ru": "На сваях зарубки от острого плавника.",
+   "en": "A sharp fin scored the wooden piles."
+  },
+  "hunt_vodyanoy_gills": {
+   "kind": "word",
+   "points": [
+    "vodyanoy.gills"
+   ],
+   "ru": "«У него под ухом красные щели дышат».",
+   "en": "“Red slits open and shut beneath his ear.”"
+  },
+  "hunt_vodyanoy_coin": {
+   "kind": "trace",
+   "points": [
+    "vodyanoy.coin"
+   ],
+   "ru": "На медяке вместо даты выцарапано имя рыбака.",
+   "en": "A fisherman's name replaces the date on a copper coin."
+  },
+  "hunt_vodyanoy_scales": {
+   "kind": "trace",
+   "points": [
+    "vodyanoy.scales",
+    "drowned.shells"
+   ],
+   "ru": "Зелёная чешуя на камне внахлёст, как черепица.",
+   "en": "Green scales overlap like tiles on the rock."
+  },
+  "hunt_vodyanoy_anchor": {
+   "kind": "word",
+   "points": [
+    "vodyanoy.anchor"
+   ],
+   "ru": "«В омуте якорь поднялся. Лодки над ним не было».",
+   "en": "“An anchor rose from the pool. There was no boat above it.”"
+  },
+  "hunt_vodyanoy_trap": {
+   "kind": "trace",
+   "points": [
+    "vodyanoy.trap"
+   ],
+   "ru": "В плетёной верше вместо улова три чужие рукавицы.",
+   "en": "A wicker fish trap holds three odd mittens instead of fish."
+  },
+  "f_bolotnik_trace": {
+   "kind": "trace",
+   "points": [
+    "fam:bolotnik",
+    "fam:leshy"
+   ],
+   "ru": "В колее лежит сухая кочка. В каждом следе по такой же.",
+   "en": "A dry mound of peat lies in the rut. There is one in every footprint."
+  },
+  "f_bolotnik_word": {
+   "kind": "word",
+   "points": [
+    "fam:bolotnik"
+   ],
+   "ru": "«Ушёл за ягодой. Кочка за мной до крыльца дошла».",
+   "en": "“I went berry picking. A tussock followed me home.”"
+  },
+  "hunt_bolotnik_reeds": {
+   "kind": "word",
+   "points": [
+    "bolotnik.reeds"
+   ],
+   "ru": "«Камыш на меня повернулся. Ветра не было».",
+   "en": "“The reeds turned towards me. There was no wind.”"
+  },
+  "hunt_bolotnik_toad": {
+   "kind": "trace",
+   "points": [
+    "bolotnik.toad"
+   ],
+   "ru": "В глине жабьи следы величиной с блюдце.",
+   "en": "Toad tracks the size of saucers mark the clay."
+  },
+  "hunt_bolotnik_jug": {
+   "kind": "word",
+   "points": [
+    "bolotnik.jug"
+   ],
+   "ru": "«Сколько ни лей, а в кувшине дна не видно».",
+   "en": "“Pour as much as you like. You will never see the bottom.”"
+  },
+  "hunt_bolotnik_peat": {
+   "kind": "trace",
+   "points": [
+    "bolotnik.peat",
+    "leshy.moss"
+   ],
+   "ru": "На вывернутом торфе грибы растут шляпками вниз.",
+   "en": "Mushrooms grow cap down on overturned peat."
+  },
+  "hunt_bolotnik_lamp": {
+   "kind": "word",
+   "points": [
+    "bolotnik.lamp",
+    "spirit.candle"
+   ],
+   "ru": "«Огонёк по болоту ходит. Светит только под ноги».",
+   "en": "“A light walks the marsh. It only lights the ground at your feet.”"
+  },
+  "hunt_bolotnik_roots": {
+   "kind": "trace",
+   "points": [
+    "bolotnik.roots",
+    "leshy.roots"
+   ],
+   "ru": "Корни тесно сплелись вокруг брошенного сапога.",
+   "en": "Roots twist tightly round an abandoned boot."
+  },
+  "f_kikimora_trace": {
+   "kind": "trace",
+   "points": [
+    "fam:kikimora",
+    "fam:witch"
+   ],
+   "ru": "Пряжа на ветках свита против солнца. Ни единого узла.",
+   "en": "Yarn on the branches twists against the sun. Not a single knot."
+  },
+  "f_kikimora_word": {
+   "kind": "word",
+   "points": [
+    "fam:kikimora"
+   ],
+   "ru": "«Прялку в лес отнесли. Теперь весь лес по ночам прядёт».",
+   "en": "“We left the spinning wheel in the woods. Now the whole forest spins at night.”"
+  },
+  "hunt_kikimora_spindle": {
+   "kind": "trace",
+   "points": [
+    "kikimora.spindle"
+   ],
+   "ru": "У старого пня в землю ввинчено веретено.",
+   "en": "A spindle is screwed into the soil by an old stump."
+  },
+  "hunt_kikimora_shuttle": {
+   "kind": "word",
+   "points": [
+    "kikimora.shuttle"
+   ],
+   "ru": "«Снуёт из стороны в сторону, да всё по пальцам».",
+   "en": "“It darts to and fro, always across my fingers.”"
+  },
+  "hunt_kikimora_wing": {
+   "kind": "trace",
+   "points": [
+    "kikimora.wing",
+    "swarm.wings"
+   ],
+   "ru": "Серые перья к стволу пришиты красной ниткой.",
+   "en": "Grey feathers are sewn to a trunk with red thread."
+  },
+  "hunt_kikimora_tow": {
+   "kind": "trace",
+   "points": [
+    "kikimora.tow",
+    "swarm.web"
+   ],
+   "ru": "Вместо паутины в углу клочья тонкого льна.",
+   "en": "Fine flax hangs in the corner instead of cobwebs."
+  },
+  "hunt_kikimora_keys": {
+   "kind": "word",
+   "points": [
+    "kikimora.keys"
+   ],
+   "ru": "«Слышно, как ключи звенят, а замки сами запираются».",
+   "en": "“Keys jingle and locks turn on their own.”"
+  },
+  "hunt_kikimora_doll": {
+   "kind": "trace",
+   "points": [
+    "kikimora.doll"
+   ],
+   "ru": "У соломенной куклы на груди вышиты ваши инициалы.",
+   "en": "A straw doll has your initials sewn across its chest."
+  },
+  "f_shishiga_trace": {
+   "kind": "trace",
+   "points": [
+    "fam:shishiga",
+    "fam:wolf"
+   ],
+   "ru": "В дупле клочья седой шерсти и тёплая скорлупа.",
+   "en": "Grey fur and warm eggshells line the hollow."
+  },
+  "f_shishiga_word": {
+   "kind": "word",
+   "points": [
+    "fam:shishiga"
+   ],
+   "ru": "«Кто ответил на свист, у того шапку с головы и сдёрнули».",
+   "en": "“The moment he whistled back, something snatched his cap.”"
+  },
+  "hunt_shishiga_skull": {
+   "kind": "word",
+   "points": [
+    "shishiga.skull"
+   ],
+   "ru": "«Лицо птичье, а в клюве ни языка, ни дыхания».",
+   "en": "“A bird's face. No tongue or breath in its beak.”"
+  },
+  "hunt_shishiga_eye": {
+   "kind": "trace",
+   "points": [
+    "shishiga.eye",
+    "witch.eye"
+   ],
+   "ru": "На коре круглый жёлтый глаз. Моргнул, когда подошли.",
+   "en": "A round yellow eye in the bark blinked as we drew near."
+  },
+  "hunt_shishiga_mane": {
+   "kind": "word",
+   "points": [
+    "shishiga.mane",
+    "leshy.beard"
+   ],
+   "ru": "«Конский волос с ветвей свисал, а лошадей у нас нет».",
+   "en": "“Horsehair hung from the trees. We keep no horses.”"
+  },
+  "hunt_shishiga_cone": {
+   "kind": "trace",
+   "points": [
+    "shishiga.cone",
+    "leshy.nest"
+   ],
+   "ru": "Сосновая шишка вся в следах мелких зубов.",
+   "en": "Tiny tooth marks cover a pine cone."
+  },
+  "hunt_shishiga_claw": {
+   "kind": "trace",
+   "points": [
+    "shishiga.claw",
+    "wolf.claws"
+   ],
+   "ru": "На воротах три глубоких борозды от когтей.",
+   "en": "Three deep claw marks scar the gate."
+  },
+  "hunt_shishiga_bur": {
+   "kind": "word",
+   "points": [
+    "shishiga.bur"
+   ],
+   "ru": "«Репей в подол вцепился. Пришлось подол оторвать».",
+   "en": "“Burrs caught my hem. I had to tear it off.”"
+  },
+  "f_moroznik_trace": {
+   "kind": "trace",
+   "points": [
+    "fam:moroznik",
+    "fam:leshy"
+   ],
+   "ru": "На пнях в разгар лета белеет иней. Кора треснула до сердцевины.",
+   "en": "Midsummer frost whitens the stumps. The wood has split to the core."
+  },
+  "f_moroznik_word": {
+   "kind": "word",
+   "points": [
+    "fam:moroznik"
+   ],
+   "ru": "«Дышит за спиной. Куда выдохнет, там и зима».",
+   "en": "“I hear breathing behind me. Winter follows every breath.”"
+  },
+  "hunt_moroznik_crown": {
+   "kind": "trace",
+   "points": [
+    "moroznik.crown"
+   ],
+   "ru": "Среди травы пять острых ледяных зубцов.",
+   "en": "Five sharp teeth of ice rise from the grass."
+  },
+  "hunt_moroznik_flake": {
+   "kind": "trace",
+   "points": [
+    "moroznik.flake"
+   ],
+   "ru": "На двери вымерз узор в шесть лучей.",
+   "en": "A six-pointed pattern has frozen into the door."
+  },
+  "hunt_moroznik_ice": {
+   "kind": "word",
+   "points": [
+    "moroznik.ice"
+   ],
+   "ru": "«Льдина свисает остриём вниз. Ходит вместе с ним».",
+   "en": "“A shard of ice hangs point down. It moves with him.”"
+  },
+  "hunt_moroznik_fur": {
+   "kind": "trace",
+   "points": [
+    "moroznik.fur",
+    "wolf.throat"
+   ],
+   "ru": "Волчий мех на снегу ещё хранит тепло.",
+   "en": "Wolf fur on the snow still holds warmth."
+  },
+  "hunt_moroznik_lock": {
+   "kind": "word",
+   "points": [
+    "moroznik.lock",
+    "kikimora.keys"
+   ],
+   "ru": "«Замёрз замок. Теперь и ключ к нему примерзает».",
+   "en": "“The lock froze solid. Now it freezes any key that touches it.”"
+  },
+  "hunt_moroznik_bell": {
+   "kind": "word",
+   "points": [
+    "moroznik.bell",
+    "dead.bell"
+   ],
+   "ru": "«Сани давно уехали, а бубенец звенит у самого уха».",
+   "en": "“The sleigh is long gone. The bell still rings in my ear.”"
+  },
+  "f_bannik_trace": {
+   "kind": "trace",
+   "points": [
+    "fam:bannik",
+    "fam:spirit"
+   ],
+   "ru": "Баня стоит без крыши, а по утрам на двери свежие капли пара.",
+   "en": "The bathhouse has no roof. Fresh steam beads on its door each morning."
+  },
+  "f_bannik_word": {
+   "kind": "word",
+   "points": [
+    "fam:bannik"
+   ],
+   "ru": "«После третьего пара чужая спина на полке показалась».",
+   "en": "“After the third steam, a stranger's back appeared on the bench.”"
+  },
+  "hunt_bannik_hat": {
+   "kind": "trace",
+   "points": [
+    "bannik.hat",
+    "domovoy.cap"
+   ],
+   "ru": "На полке сухой колпак. Под ним ни капли пота.",
+   "en": "A bone-dry felt hat sits on the bench. No sweat beneath it."
+  },
+  "hunt_bannik_whisk": {
+   "kind": "trace",
+   "points": [
+    "bannik.whisk",
+    "domovoy.broom"
+   ],
+   "ru": "К стене прилипли берёзовые листья с отпечатками пальцев.",
+   "en": "Birch leaves bearing fingerprints stick to the wall."
+  },
+  "hunt_bannik_ladle": {
+   "kind": "word",
+   "points": [
+    "bannik.ladle",
+    "bolotnik.jug"
+   ],
+   "ru": "«Воду из ковша вылил. А она назад полезла».",
+   "en": "“I emptied the dipper. The water climbed back in.”"
+  },
+  "hunt_bannik_rock": {
+   "kind": "trace",
+   "points": [
+    "bannik.rock"
+   ],
+   "ru": "На чёрном камне вода закипает без огня.",
+   "en": "Water boils on a black stone without a fire."
+  },
+  "hunt_bannik_bucket": {
+   "kind": "word",
+   "points": [
+    "bannik.bucket"
+   ],
+   "ru": "«Пустой шайкой за стеной гремят. Уже доску выбили».",
+   "en": "“An empty pail rattles behind the wall. It knocked a plank loose.”"
+  },
+  "hunt_bannik_towel": {
+   "kind": "trace",
+   "points": [
+    "bannik.towel",
+    "mora.knot"
+   ],
+   "ru": "Мокрое полотенце затянуто узлом в рост человека.",
+   "en": "A wet towel is knotted at the height of a man's neck."
+  },
+  "f_poludnitsa_trace": {
+   "kind": "trace",
+   "points": [
+    "fam:poludnitsa",
+    "fam:witch"
+   ],
+   "ru": "У самой околицы рожь легла кругом. В середине нет тени.",
+   "en": "Rye lies flat in a circle at the village edge. Nothing casts a shadow inside."
+  },
+  "f_poludnitsa_word": {
+   "kind": "word",
+   "points": [
+    "fam:poludnitsa"
+   ],
+   "ru": "«В самый полдень спросила, сколько в поле колосьев. До вечера считал».",
+   "en": "“At noon she asked how many ears of rye stood in the field. I counted till dusk.”"
+  },
+  "hunt_poludnitsa_wreath": {
+   "kind": "trace",
+   "points": [
+    "poludnitsa.wreath",
+    "rusalka.crown"
+   ],
+   "ru": "По кругу в земле торчат колосья зёрнами вниз.",
+   "en": "A ring of rye ears has been planted grain first."
+  },
+  "hunt_poludnitsa_sun": {
+   "kind": "word",
+   "points": [
+    "poludnitsa.sun"
+   ],
+   "ru": "«Второе солнце у неё на груди. Глядеть больно».",
+   "en": "“She wears a second sun on her chest. It hurts to look.”"
+  },
+  "hunt_poludnitsa_veil": {
+   "kind": "trace",
+   "points": [
+    "poludnitsa.veil",
+    "dead.shroud"
+   ],
+   "ru": "Кружево на изгороди отбрасывает тень женщины.",
+   "en": "Lace on the fence casts a woman's shadow."
+  },
+  "hunt_poludnitsa_poppy": {
+   "kind": "word",
+   "points": [
+    "poludnitsa.poppy"
+   ],
+   "ru": "«Вдохнул маковый дух. Проснулся через трое суток».",
+   "en": "“I breathed in the poppy scent. I woke three days later.”"
+  },
+  "hunt_poludnitsa_sheaf": {
+   "kind": "trace",
+   "points": [
+    "poludnitsa.sheaf",
+    "kikimora.tow"
+   ],
+   "ru": "Последний сноп перевязан человеческим волосом.",
+   "en": "The last sheaf is bound with human hair."
+  },
+  "hunt_poludnitsa_glass": {
+   "kind": "word",
+   "points": [
+    "poludnitsa.glass",
+    "spirit.clock"
+   ],
+   "ru": "«Песок течёт вверх, когда она подходит».",
+   "en": "“The sand runs upwards when she draws near.”"
+  },
+  "f_mora_trace": {
+   "kind": "trace",
+   "points": [
+    "fam:mora",
+    "fam:upyr"
+   ],
+   "ru": "На пуховой подушке два углубления. Одно прямо поверх другого.",
+   "en": "Two impressions in a down pillow. One lies directly over the other."
+  },
+  "f_mora_word": {
+   "kind": "word",
+   "points": [
+    "fam:mora"
+   ],
+   "ru": "«Спал один. А к утру на подушке рядом след от маски».",
+   "en": "“I slept alone. At dawn the imprint of a mask lay beside me.”"
+  },
+  "hunt_mora_band": {
+   "kind": "trace",
+   "points": [
+    "mora.band"
+   ],
+   "ru": "На веках спящего узкая полоса лиловой пыли.",
+   "en": "A streak of violet dust crosses the sleeper's eyelids."
+  },
+  "hunt_mora_moth": {
+   "kind": "word",
+   "points": [
+    "mora.moth",
+    "swarm.wings"
+   ],
+   "ru": "«Крыльями хлопает в груди, а к лампе не летит».",
+   "en": "“Wings flutter inside my chest, but nothing flies to the lamp.”"
+  },
+  "hunt_mora_braid": {
+   "kind": "trace",
+   "points": [
+    "mora.braid",
+    "witch.braid"
+   ],
+   "ru": "Из-под подушки тянется чужая чёрная коса.",
+   "en": "A stranger's black braid trails from under the pillow."
+  },
+  "hunt_mora_mask": {
+   "kind": "trace",
+   "points": [
+    "mora.mask",
+    "changeling.face"
+   ],
+   "ru": "В постели белые осколки. С изнанки на них ресницы.",
+   "en": "White shards litter the bed. Eyelashes cling to the inside."
+  },
+  "hunt_mora_moon": {
+   "kind": "word",
+   "points": [
+    "mora.moon"
+   ],
+   "ru": "«В окно луна смотрит. И на поясе у гостьи такая же».",
+   "en": "“The moon peers through the window. Its twin hangs from the visitor's belt.”"
+  },
+  "hunt_mora_knot": {
+   "kind": "trace",
+   "points": [
+    "mora.knot",
+    "bannik.towel"
+   ],
+   "ru": "Простыня связана узлом. Внутри холодный воздух.",
+   "en": "The sheet is tied around a pocket of cold air."
+  },
+  "f_domovoy_trace": {
+   "kind": "trace",
+   "points": [
+    "fam:domovoy",
+    "fam:spirit"
+   ],
+   "ru": "Печной пепел выметен ровно до порога. На золе отпечатки крохотных лаптей.",
+   "en": "Hearth ash swept right to the threshold bears tiny bast shoe prints."
+  },
+  "f_domovoy_word": {
+   "kind": "word",
+   "points": [
+    "fam:domovoy"
+   ],
+   "ru": "«Переехали в новый дом. Забыли позвать старого хозяина».",
+   "en": "“We moved into a new house. We forgot to invite the old keeper.”"
+  },
+  "hunt_domovoy_cap": {
+   "kind": "word",
+   "points": [
+    "domovoy.cap"
+   ],
+   "ru": "«Накрыл монету шапкой. Поднял, а монеты и нет».",
+   "en": "“He covered a coin with his cap. When he lifted it, the coin was gone.”"
+  },
+  "hunt_domovoy_ring": {
+   "kind": "trace",
+   "points": [
+    "domovoy.ring",
+    "spirit.door"
+   ],
+   "ru": "В запертой избе кольцо стучит с внутренней стороны.",
+   "en": "A knocker rattles inside a locked cottage."
+  },
+  "hunt_domovoy_broom": {
+   "kind": "word",
+   "points": [
+    "domovoy.broom",
+    "bannik.whisk"
+   ],
+   "ru": "«Мусор с полу сам в совок бежит».",
+   "en": "“The dust runs into the pan all by itself.”"
+  },
+  "hunt_domovoy_pouch": {
+   "kind": "trace",
+   "points": [
+    "domovoy.pouch"
+   ],
+   "ru": "Из амбара в печь тянется дорожка золотого пшена.",
+   "en": "A trail of golden millet leads from the barn to the stove."
+  },
+  "hunt_domovoy_shoe": {
+   "kind": "trace",
+   "points": [
+    "domovoy.shoe"
+   ],
+   "ru": "Над дверью остались гвозди. Подкова пропала.",
+   "en": "The nails remain above the door. The horseshoe is gone."
+  },
+  "hunt_domovoy_bast": {
+   "kind": "word",
+   "points": [
+    "domovoy.bast"
+   ],
+   "ru": "«Один лапоть у печи. Второй по избе сам ходит».",
+   "en": "“One shoe sits by the stove. The other walks around on its own.”"
+  },
+  "f_dr1": {
+   "kind": "trace",
+   "points": [
+    "fam:drowned"
+   ],
+   "ru": "Тина и мокрые следы – от воды до самого порога.",
+   "en": "Duckweed and wet footprints from the water right up to the doorstep."
+  },
+  "f_dr2": {
+   "kind": "trace",
+   "points": [
+    "fam:drowned",
+    "fam:witch"
+   ],
+   "ru": "Скотина цела, но вся мокрая, будто её ночью купали.",
+   "en": "The cattle are unharmed but soaked, as if someone bathed them in the night."
+  },
+  "f_dr3": {
+   "kind": "word",
+   "points": [
+    "fam:drowned"
+   ],
+   "ru": "«Ночью в пруду плескалось. Большое. И пело».",
+   "en": "\"Something splashed in the pond at night. Something big. And it sang.\""
+  },
+  "f_wo1": {
+   "kind": "trace",
+   "points": [
+    "fam:wolf"
+   ],
+   "ru": "Следы босых ног посреди поля переходят в волчьи.",
+   "en": "Bare footprints in the middle of the field turn into a wolf's."
+  },
+  "f_wo2": {
+   "kind": "trace",
+   "points": [
+    "fam:wolf",
+    "fam:drowned"
+   ],
+   "ru": "Задранная овца; у неё съедено только сердце.",
+   "en": "A savaged sheep; only its heart is eaten."
+  },
+  "f_wo3": {
+   "kind": "word",
+   "points": [
+    "fam:wolf"
+   ],
+   "ru": "«Как луна полная – воет под окнами. А днём сосед ходит хромой».",
+   "en": "\"At full moon it howls under the windows. And the neighbour limps by day.\""
+  },
+  "f_wi1": {
+   "kind": "trace",
+   "points": [
+    "fam:witch"
+   ],
+   "ru": "Над дверью хлева воткнута чужая иголка с ниткой.",
+   "en": "A stranger's needle and thread is stuck above the cowshed door."
+  },
+  "f_wi2": {
+   "kind": "trace",
+   "points": [
+    "fam:witch",
+    "fam:wolf"
+   ],
+   "ru": "Коровы доятся кровью.",
+   "en": "The cows give blood instead of milk."
+  },
+  "f_wi3": {
+   "kind": "word",
+   "points": [
+    "fam:witch"
+   ],
+   "ru": "«Старуха с хутора по ночам ходит. Задом наперёд».",
+   "en": "\"The old woman from the farmstead walks at night. Backwards.\""
+  },
+  "dr_arms": {
+   "kind": "trace",
+   "points": [
+    "drowned.arms",
+    "wolf.claws"
+   ],
+   "ru": "На ставнях мокрые отпечатки очень длинных пальцев.",
+   "en": "Wet prints of very long fingers on the shutters."
+  },
+  "dr_shells": {
+   "kind": "trace",
+   "points": [
+    "drowned.shells"
+   ],
+   "ru": "На пороге осколки речных ракушек.",
+   "en": "Shards of river shells on the doorstep."
+  },
+  "dr_lungs": {
+   "kind": "word",
+   "points": [
+    "drowned.lungs",
+    "wolf.throat"
+   ],
+   "ru": "«Под окном кто-то дышал. Тяжело, с бульканьем».",
+   "en": "\"Something breathed under the window. Heavy, gurgling.\""
+  },
+  "dr_hair": {
+   "kind": "trace",
+   "points": [
+    "drowned.hair",
+    "witch.braid"
+   ],
+   "ru": "На изгороди повисли длинные мокрые волосы.",
+   "en": "Long wet hair hangs on the fence."
+  },
+  "dr_belly": {
+   "kind": "trace",
+   "points": [
+    "drowned.belly",
+    "drowned.lungs"
+   ],
+   "ru": "Пахнет гнилой водой, будто спустили старый пруд.",
+   "en": "It smells of rotten water, as if an old pond had been cut open."
+  },
+  "dr_tail": {
+   "kind": "trace",
+   "points": [
+    "drowned.tail",
+    "witch.leg"
+   ],
+   "ru": "Борозда в иле, будто волокли бревно.",
+   "en": "A furrow in the silt, as if a log was dragged."
+  },
+  "wo_jaw": {
+   "kind": "trace",
+   "points": [
+    "wolf.jaw"
+   ],
+   "ru": "Укус на бычьей шее – в две ладони.",
+   "en": "A bite on the bull's neck two palms wide."
+  },
+  "wo_claws": {
+   "kind": "trace",
+   "points": [
+    "wolf.claws",
+    "drowned.arms"
+   ],
+   "ru": "Борозды на двери выше человеческого роста.",
+   "en": "Gouges on the door higher than a man."
+  },
+  "wo_scruff": {
+   "kind": "trace",
+   "points": [
+    "wolf.scruff",
+    "wolf.throat"
+   ],
+   "ru": "Клочья жёсткой серой шерсти на заборе.",
+   "en": "Tufts of coarse grey fur on the fence."
+  },
+  "wo_nose": {
+   "kind": "word",
+   "points": [
+    "wolf.nose"
+   ],
+   "ru": "«Сало в подполе нашло. Я его сам еле нашёл, а оно нашло».",
+   "en": "\"It found the lard in the cellar. I can barely find it myself.\""
+  },
+  "wo_throat": {
+   "kind": "word",
+   "points": [
+    "wolf.throat",
+    "witch.tongue"
+   ],
+   "ru": "«Выло так, что молоко скисло».",
+   "en": "\"It howled so the milk went sour.\""
+  },
+  "wo_legs": {
+   "kind": "trace",
+   "points": [
+    "wolf.legs",
+    "witch.leg"
+   ],
+   "ru": "Прыжок через плетень – в два роста.",
+   "en": "A leap over the wattle fence two men high."
+  },
+  "wi_tongue": {
+   "kind": "word",
+   "points": [
+    "witch.tongue",
+    "wolf.throat"
+   ],
+   "ru": "«Под окнами шептали имена детей».",
+   "en": "\"Someone whispered the children's names under the windows.\""
+  },
+  "wi_eye": {
+   "kind": "trace",
+   "points": [
+    "witch.eye"
+   ],
+   "ru": "Зеркала в избе завешены, а никто их не завешивал.",
+   "en": "The mirrors in the hut are covered from inside, and nobody covered them."
+  },
+  "wi_braid": {
+   "kind": "trace",
+   "points": [
+    "witch.braid",
+    "drowned.hair"
+   ],
+   "ru": "На шее у пастуха синий след, как от верёвки.",
+   "en": "The herdsman has a blue mark on his neck, as from a rope."
+  },
+  "wi_hump": {
+   "kind": "trace",
+   "points": [
+    "witch.hump"
+   ],
+   "ru": "На тропе рассыпаны сухие травы – полынь, пижма.",
+   "en": "Dry herbs scattered on the path – wormwood, tansy."
+  },
+  "wi_doll": {
+   "kind": "trace",
+   "points": [
+    "witch.doll"
+   ],
+   "ru": "Под порогом – тряпичная кукла, вся в булавках.",
+   "en": "Under the threshold, a rag doll full of pins."
+  },
+  "wi_leg": {
+   "kind": "trace",
+   "points": [
+    "witch.leg",
+    "wolf.legs"
+   ],
+   "ru": "Следы: одна нога босая, вместо второй – дырка в земле.",
+   "en": "Tracks: one bare foot, and for the other, a hole in the ground."
+  },
+  "mi_stone": {
+   "kind": "word",
+   "points": [
+    "miller.stone"
+   ],
+   "ru": "«Жернов у мельника пропал. С цепью вместе».",
+   "en": "\"The miller's millstone is gone. Chain and all.\""
+  },
+  "mi_water": {
+   "kind": "word",
+   "points": [
+    "fam:drowned"
+   ],
+   "ru": "«Где он ходит, там вода поднимается. Колодцы через край».",
+   "en": "\"Wherever he walks the water rises. The wells run over.\""
+  },
+  "f_up1": {
+   "kind": "trace",
+   "points": [
+    "fam:upyr"
+   ],
+   "ru": "У покойника на шее две точки, а гроб стоит не так, как ставили.",
+   "en": "Two small marks on the dead man's neck, and the coffin is not as they left it."
+  },
+  "f_up2": {
+   "kind": "trace",
+   "points": [
+    "fam:upyr",
+    "fam:dead"
+   ],
+   "ru": "Земля на свежей могиле осела внутрь, будто изнутри тянули.",
+   "en": "The earth on a fresh grave has sunk inwards, as if pulled from below."
+  },
+  "f_up3": {
+   "kind": "word",
+   "points": [
+    "fam:upyr"
+   ],
+   "ru": "«Покойный кум приходил. Сел за стол, есть не стал. Смотрел на дочь».",
+   "en": "\"My late godfather came. Sat at the table, didn't eat. Looked at my daughter.\""
+  },
+  "up_fangs": {
+   "kind": "trace",
+   "points": [
+    "upyr.fangs",
+    "wolf.jaw"
+   ],
+   "ru": "Ранки на шее у тёлки – две, ровные, кровь не текла.",
+   "en": "Wounds on a heifer's neck – two, neat, and no blood ran."
+  },
+  "up_wings": {
+   "kind": "word",
+   "points": [
+    "upyr.wings",
+    "swarm.wings",
+    "imp.wings"
+   ],
+   "ru": "«Над крышей хлопало. Как бельё на ветру, а ветра не было».",
+   "en": "\"Something flapped over the roof. Like washing in the wind, and there was no wind.\""
+  },
+  "up_gaze": {
+   "kind": "word",
+   "points": [
+    "upyr.gaze",
+    "witch.eye"
+   ],
+   "ru": "«Глянул на меня через окно – я до утра встать не мог».",
+   "en": "\"He looked at me through the window – I couldn't get up till morning.\""
+  },
+  "up_hand": {
+   "kind": "trace",
+   "points": [
+    "upyr.hand",
+    "dead.hand"
+   ],
+   "ru": "На подоконнике следы ногтей – длинных, жёлтых, обломанных.",
+   "en": "Nail marks on the windowsill – long, yellow, broken."
+  },
+  "up_membrane": {
+   "kind": "trace",
+   "points": [
+    "upyr.membrane",
+    "upyr.wings"
+   ],
+   "ru": "В трубе застрял лоскут тонкой кожи, как у летучей мыши.",
+   "en": "A scrap of thin skin caught in the chimney, like a bat's."
+  },
+  "up_heart": {
+   "kind": "word",
+   "points": [
+    "upyr.heart",
+    "fam:upyr"
+   ],
+   "ru": "«Кол ему вбивали. В прошлую зиму. А он опять ходит».",
+   "en": "\"They drove a stake in him. Last winter. And he walks again.\""
+  },
+  "f_sp1": {
+   "kind": "trace",
+   "points": [
+    "fam:spirit"
+   ],
+   "ru": "В пустой избе на столе три ложки, и все мокрые.",
+   "en": "In the empty hut three spoons lie on the table, all wet."
+  },
+  "f_sp2": {
+   "kind": "trace",
+   "points": [
+    "fam:spirit",
+    "fam:changeling"
+   ],
+   "ru": "Вещи в доме за ночь переставлены – аккуратно, по-старому.",
+   "en": "The things in the house have been moved overnight – neatly, the old way."
+  },
+  "f_sp3": {
+   "kind": "word",
+   "points": [
+    "fam:spirit"
+   ],
+   "ru": "«Барыня-покойница по дому ходит. Слуги уж не ночуют».",
+   "en": "\"The late mistress walks the house. The servants won't sleep there now.\""
+  },
+  "sp_mirror": {
+   "kind": "trace",
+   "points": [
+    "spirit.mirror",
+    "witch.eye"
+   ],
+   "ru": "Зеркало в сенях запотело изнутри, а в нём – отпечаток ладони.",
+   "en": "The mirror in the porch is misted from inside, with a palm print in it."
+  },
+  "sp_cradle": {
+   "kind": "word",
+   "points": [
+    "spirit.cradle",
+    "changeling.cry"
+   ],
+   "ru": "«Колыбель качается. Пустая. Третью ночь».",
+   "en": "\"The cradle rocks. Empty. Third night now.\""
+  },
+  "sp_clock": {
+   "kind": "word",
+   "points": [
+    "spirit.clock"
+   ],
+   "ru": "«Часы в зале встали двадцать лет назад. А нынче бьют».",
+   "en": "\"The clock in the hall stopped twenty years ago. Now it strikes.\""
+  },
+  "sp_portrait": {
+   "kind": "trace",
+   "points": [
+    "spirit.portrait",
+    "changeling.face"
+   ],
+   "ru": "У портрета в гостиной соскоблено лицо – свежая краска под ногтями у служанки.",
+   "en": "The face on the parlour portrait is scraped off – fresh paint under a maid's nails."
+  },
+  "sp_candle": {
+   "kind": "trace",
+   "points": [
+    "spirit.candle",
+    "imp.seal"
+   ],
+   "ru": "Огарок в подсвечнике горит без фитиля, и воск течёт вверх.",
+   "en": "A candle stub burns with no wick, and the wax runs upwards."
+  },
+  "sp_door": {
+   "kind": "trace",
+   "points": [
+    "spirit.door",
+    "fam:spirit"
+   ],
+   "ru": "Дверь в чулан забита снаружи. Изнутри – царапины.",
+   "en": "The pantry door is nailed shut from outside. There are scratches inside."
+  },
+  "f_le1": {
+   "kind": "trace",
+   "points": [
+    "fam:leshy"
+   ],
+   "ru": "Тропа, которой ходили сорок лет, к утру заросла.",
+   "en": "A path walked for forty years has grown over by morning."
+  },
+  "f_le2": {
+   "kind": "trace",
+   "points": [
+    "fam:leshy",
+    "fam:wolf"
+   ],
+   "ru": "Следы ведут в чащу и из чащи – и все пятками вперёд.",
+   "en": "Tracks lead into the thicket and back – heels first."
+  },
+  "f_le3": {
+   "kind": "word",
+   "points": [
+    "fam:leshy"
+   ],
+   "ru": "«Аукало в лесу. Пошёл на голос – три дня выходил».",
+   "en": "\"Something called in the woods. I went to the voice – took three days to get out.\""
+  },
+  "le_horns": {
+   "kind": "trace",
+   "points": [
+    "leshy.horns",
+    "imp.horns"
+   ],
+   "ru": "Ветви на высоте двух ростов обломаны, а на коре – свежий сок.",
+   "en": "Branches broken off two men high, fresh sap on the bark."
+  },
+  "le_roots": {
+   "kind": "trace",
+   "points": [
+    "leshy.roots",
+    "changeling.joints"
+   ],
+   "ru": "Земля под окном вспахана, будто корни ночью ворочались.",
+   "en": "The earth under the window is ploughed up, as if roots turned in the night."
+  },
+  "le_bark": {
+   "kind": "trace",
+   "points": [
+    "leshy.bark",
+    "swarm.carapace"
+   ],
+   "ru": "На углу избы ободрана кора, хотя изба из тёсаного бревна.",
+   "en": "Bark rubbed off the corner of the hut, though the hut is of hewn logs."
+  },
+  "le_moss": {
+   "kind": "trace",
+   "points": [
+    "leshy.moss",
+    "drowned.hair"
+   ],
+   "ru": "На пороге – мох. Сырой, живой, и пахнет баней.",
+   "en": "Moss on the doorstep. Damp, alive, and it smells of the bathhouse."
+  },
+  "le_nest": {
+   "kind": "word",
+   "points": [
+    "leshy.nest",
+    "swarm.larvae"
+   ],
+   "ru": "«Птицы в лесу молчат. Все. А в ветвях будто кто гнездится».",
+   "en": "\"The birds in the woods are silent. All of them. And something nests in the branches.\""
+  },
+  "le_beard": {
+   "kind": "word",
+   "points": [
+    "leshy.beard",
+    "fam:leshy"
+   ],
+   "ru": "«Видел мужика в лесу. Борода зелёная до пояса, а в ней шишки».",
+   "en": "\"Saw a man in the woods. Green beard to his belt, with cones in it.\""
+  },
+  "f_de1": {
+   "kind": "trace",
+   "points": [
+    "fam:dead"
+   ],
+   "ru": "Пахнет тленом. Собаки лают на пустую дорогу.",
+   "en": "A smell of rot. The dogs bark at the empty road."
+  },
+  "f_de2": {
+   "kind": "trace",
+   "points": [
+    "fam:dead",
+    "fam:upyr"
+   ],
+   "ru": "Крест на могиле повален, а земля сверху сухая.",
+   "en": "The cross on the grave is knocked down, and the earth on top is dry."
+  },
+  "f_de3": {
+   "kind": "word",
+   "points": [
+    "fam:dead"
+   ],
+   "ru": "«Мертвяки с погоста гуляют. Шаг тяжёлый, не прячутся».",
+   "en": "\"The dead walk from the churchyard. Heavy steps, they don't hide.\""
+  },
+  "de_jaw": {
+   "kind": "trace",
+   "points": [
+    "dead.jaw",
+    "wolf.jaw"
+   ],
+   "ru": "Обглоданная кость – не зубами зверя, а будто человек грыз.",
+   "en": "A gnawed bone – not by a beast's teeth, as if a man had chewed it."
+  },
+  "de_hand": {
+   "kind": "trace",
+   "points": [
+    "dead.hand",
+    "upyr.hand"
+   ],
+   "ru": "На шее у сторожа синяки от пальцев. Холодных, говорит.",
+   "en": "Finger bruises on the watchman's neck – cold fingers, he says."
+  },
+  "de_ribs": {
+   "kind": "trace",
+   "points": [
+    "dead.ribs",
+    "fam:dead"
+   ],
+   "ru": "У ограды – обломок ребра, лёгкий, сухой, как солома.",
+   "en": "By the fence – a piece of rib, light and dry as straw."
+  },
+  "de_shroud": {
+   "kind": "trace",
+   "points": [
+    "dead.shroud",
+    "spirit.door"
+   ],
+   "ru": "На кусте рябины висит белый лоскут – саванное полотно.",
+   "en": "A white rag hangs on the rowan bush – shroud linen."
+  },
+  "de_gut": {
+   "kind": "word",
+   "points": [
+    "dead.gut",
+    "drowned.belly"
+   ],
+   "ru": "«Воняло так, что лошади встали. Как от раздутой коровы».",
+   "en": "\"It stank so the horses stopped. Like a bloated cow.\""
+  },
+  "de_bell": {
+   "kind": "word",
+   "points": [
+    "dead.bell",
+    "spirit.clock"
+   ],
+   "ru": "«Ночью колокольчик звенел. Тот, что к покойнику в гроб кладут».",
+   "en": "\"A little bell rang at night. The kind they put in a dead man's coffin.\""
+  },
+  "f_sw1": {
+   "kind": "trace",
+   "points": [
+    "fam:swarm"
+   ],
+   "ru": "Пол в амбаре шуршит. Под половицами – шевеление.",
+   "en": "The barn floor rustles. Something stirs under the boards."
+  },
+  "f_sw2": {
+   "kind": "trace",
+   "points": [
+    "fam:swarm",
+    "fam:leshy"
+   ],
+   "ru": "Улей выпит до дна, а пчёл нет ни одной.",
+   "en": "The hive is drained to the bottom and not one bee is left."
+  },
+  "f_sw3": {
+   "kind": "word",
+   "points": [
+    "fam:swarm"
+   ],
+   "ru": "«Гудит в лесу. Не пчёлы. Ниже гудит и злее».",
+   "en": "\"Humming in the woods. Not bees. Lower, angrier.\""
+  },
+  "sw_mandibles": {
+   "kind": "trace",
+   "points": [
+    "swarm.mandibles",
+    "dead.jaw"
+   ],
+   "ru": "Жерди у плетня перекушены, края зазубренные.",
+   "en": "Fence poles bitten through, the edges jagged."
+  },
+  "sw_sting": {
+   "kind": "trace",
+   "points": [
+    "swarm.sting",
+    "imp.tail"
+   ],
+   "ru": "У пастушонка на ноге опухоль с кулак, и в ней чёрный шип.",
+   "en": "A lump the size of a fist on the shepherd boy's leg, with a black spine in it."
+  },
+  "sw_larvae": {
+   "kind": "trace",
+   "points": [
+    "swarm.larvae",
+    "leshy.nest"
+   ],
+   "ru": "В соломе белые личинки величиной с палец.",
+   "en": "White grubs as big as a finger in the straw."
+  },
+  "sw_wings": {
+   "kind": "word",
+   "points": [
+    "swarm.wings",
+    "upyr.wings"
+   ],
+   "ru": "«Стрекотало над полем, будто кто серпы точит».",
+   "en": "\"Chirring over the field, like someone sharpening sickles.\""
+  },
+  "sw_carapace": {
+   "kind": "trace",
+   "points": [
+    "swarm.carapace",
+    "leshy.bark"
+   ],
+   "ru": "Под сосной – сброшенный панцирь, пустой, с телёнка.",
+   "en": "Under a pine – a shed carapace, empty, the size of a calf."
+  },
+  "sw_web": {
+   "kind": "trace",
+   "points": [
+    "swarm.web",
+    "fam:swarm"
+   ],
+   "ru": "Между стогами натянута паутина – толстая, как бечёвка.",
+   "en": "A web strung between the haystacks – thick as twine."
+  },
+  "f_ch1": {
+   "kind": "trace",
+   "points": [
+    "fam:changeling"
+   ],
+   "ru": "Ребёнок в зыбке ест за троих и не растёт.",
+   "en": "The child in the cradle eats for three and does not grow."
+  },
+  "f_ch2": {
+   "kind": "trace",
+   "points": [
+    "fam:changeling",
+    "fam:spirit"
+   ],
+   "ru": "Мать не узнаёт дочь: «Та, да не та. Пахнет лесом».",
+   "en": "The mother does not know her daughter: \"It's her and it isn't. She smells of the woods.\""
+  },
+  "f_ch3": {
+   "kind": "word",
+   "points": [
+    "fam:changeling"
+   ],
+   "ru": "«Подменили. Я знаю. Он смеётся, когда я плачу».",
+   "en": "\"They swapped him. I know it. He laughs when I cry.\""
+  },
+  "ch_face": {
+   "kind": "word",
+   "points": [
+    "changeling.face",
+    "spirit.portrait"
+   ],
+   "ru": "«Сосед шёл – вылитый. Только лицо не двигалось».",
+   "en": "\"My neighbour went past – the image of him. Only his face didn't move.\""
+  },
+  "ch_voice": {
+   "kind": "word",
+   "points": [
+    "changeling.voice",
+    "witch.tongue"
+   ],
+   "ru": "«Звала меня мать. Мать два года как в земле».",
+   "en": "\"My mother called me. Mother's been in the ground two years.\""
+  },
+  "ch_fingers": {
+   "kind": "trace",
+   "points": [
+    "changeling.fingers",
+    "drowned.arms"
+   ],
+   "ru": "Пропали ложки, иголки, кольцо – всё мелкое, блестящее.",
+   "en": "Spoons, needles, a ring gone – all small and shiny."
+  },
+  "ch_skin": {
+   "kind": "trace",
+   "points": [
+    "changeling.skin",
+    "fam:changeling"
+   ],
+   "ru": "На лавке – сброшенная кожа, тонкая, как бумага. Детская.",
+   "en": "On the bench – a shed skin, thin as paper, shaped like a child."
+  },
+  "ch_cry": {
+   "kind": "word",
+   "points": [
+    "changeling.cry",
+    "spirit.cradle"
+   ],
+   "ru": "«Под мостом младенец плачет. Ночью. Никто не идёт».",
+   "en": "\"A baby cries under the bridge. At night. No one goes.\""
+  },
+  "ch_joints": {
+   "kind": "trace",
+   "points": [
+    "changeling.joints",
+    "leshy.roots"
+   ],
+   "ru": "Следы на снегу – колени назад, как у кузнечика.",
+   "en": "Tracks in the snow – knees bending backwards, like a grasshopper's."
+  },
+  "f_im1": {
+   "kind": "trace",
+   "points": [
+    "fam:imp"
+   ],
+   "ru": "Пахнет серой. На печи – выжженный след копыта.",
+   "en": "A smell of sulphur. A hoof print burned into the stove."
+  },
+  "f_im2": {
+   "kind": "trace",
+   "points": [
+    "fam:imp",
+    "fam:witch"
+   ],
+   "ru": "Мужики проигрались в кости все разом, и кости те пропали.",
+   "en": "The men all lost at dice at once, and the dice vanished."
+  },
+  "f_im3": {
+   "kind": "word",
+   "points": [
+    "fam:imp"
+   ],
+   "ru": "«Подписал я бумагу. Кровью. Думал – шутка».",
+   "en": "\"I signed a paper. In blood. I thought it was a joke.\""
+  },
+  "im_horns": {
+   "kind": "trace",
+   "points": [
+    "imp.horns",
+    "leshy.horns"
+   ],
+   "ru": "Дверной косяк расщеплён на высоте лба, и пахнет палёным рогом.",
+   "en": "The doorframe split at forehead height, smelling of burnt horn."
+  },
+  "im_tail": {
+   "kind": "trace",
+   "points": [
+    "imp.tail",
+    "drowned.tail"
+   ],
+   "ru": "В золе – борозда, тонкая, с кисточкой на конце.",
+   "en": "A furrow in the ash, thin, with a tuft at the end."
+  },
+  "im_hooves": {
+   "kind": "trace",
+   "points": [
+    "imp.hooves",
+    "witch.leg"
+   ],
+   "ru": "Следы раздвоенных копыт – по крыше.",
+   "en": "Cloven hoof prints – on the roof."
+  },
+  "im_tongue": {
+   "kind": "word",
+   "points": [
+    "imp.tongue",
+    "witch.tongue"
+   ],
+   "ru": "«Уговаривал меня кто-то. Сладко. Я половины не помню».",
+   "en": "\"Someone talked me into it. Sweetly. I don't remember half.\""
+  },
+  "im_seal": {
+   "kind": "trace",
+   "points": [
+    "imp.seal",
+    "spirit.candle"
+   ],
+   "ru": "На двери – сургучная печать, тёплая, хотя никто её не ставил.",
+   "en": "A wax seal on the door, still warm, though nobody set it."
+  },
+  "im_wings": {
+   "kind": "word",
+   "points": [
+    "imp.wings",
+    "upyr.wings"
+   ],
+   "ru": "«Через трубу вылетело. Чёрное, обгорелое, и смеялось».",
+   "en": "\"It flew out of the chimney. Black, scorched, and laughing.\""
+  },
+  "dr_lungs2": {
+   "kind": "trace",
+   "points": [
+    "drowned.lungs"
+   ],
+   "ru": "Бадья с водой у колодца пуста, а вокруг пузыри в грязи.",
+   "en": "The bucket by the well is empty, and bubbles stand in the mud around it."
+  },
+  "wi_hump2": {
+   "kind": "word",
+   "points": [
+    "witch.hump",
+    "leshy.moss"
+   ],
+   "ru": "«Горбатая собирала травы на покосе. В полночь».",
+   "en": "\"A hunchbacked woman gathered herbs on the hayfield. At midnight.\""
+  },
+  "vo_pelt": {
+   "kind": "word",
+   "points": [
+    "vozhak.pelt"
+   ],
+   "ru": "«Вожак у них – седой, шкура на нём как тулуп. Пули отскакивают».",
+   "en": "\"Their leader is grey, his hide like a sheepskin coat. Bullets bounce off.\""
+  },
+  "vo_pack": {
+   "kind": "word",
+   "points": [
+    "fam:wolf"
+   ],
+   "ru": "«Чем больше их бьёшь, тем злее стая. Он их за собой тянет».",
+   "en": "\"The more of them you kill, the angrier the pack. He pulls them along.\""
+  },
+  "ba_veil": {
+   "kind": "word",
+   "points": [
+    "barynya.veil"
+   ],
+   "ru": "«Барыня под вуалью. Кто ей в лицо глянул – тот слёг».",
+   "en": "\"The mistress wears a veil. Whoever looked her in the face took to his bed.\""
+  },
+  "ba_rule": {
+   "kind": "word",
+   "points": [
+    "fam:upyr"
+   ],
+   "ru": "«У барыни порядок: за столом больше трёх блюд не подают. И гостям».",
+   "en": "\"The mistress keeps order: never more than three dishes at table. For guests too.\""
+  },
+  "ho_crown": {
+   "kind": "word",
+   "points": [
+    "hozyain.crown"
+   ],
+   "ru": "«Хозяин леса в венце из рогов. Пока венец на нём – лес его прячет».",
+   "en": "\"The Master of the Wood wears a crown of antlers. While it's on him the forest hides him.\""
+  },
+  "ho_rule": {
+   "kind": "word",
+   "points": [
+    "fam:leshy"
+   ],
+   "ru": "«В его чаще не видно, кто перед тобой. Каждую минуту другое».",
+   "en": "\"In his thicket you can't see what's in front of you. Something different every minute.\""
+  },
+  "ma_comb": {
+   "kind": "word",
+   "points": [
+    "matka.comb"
+   ],
+   "ru": "«Матка сидит в сотах из воска и кости. Пока соты целы – рой не кончится».",
+   "en": "\"The queen sits in a comb of wax and bone. While the comb holds, the swarm never ends.\""
+  },
+  "ma_rule": {
+   "kind": "word",
+   "points": [
+    "fam:swarm"
+   ],
+   "ru": "«Рубишь – а их не убывает. Каждую минуту новые».",
+   "en": "\"You cut them down and there are no fewer. New ones every minute.\""
+  },
+  "zv_bell": {
+   "kind": "word",
+   "points": [
+    "zvonar.bell"
+   ],
+   "ru": "«Звонарь мёртвый на колокольне. Как ударит – у живых сердце встаёт».",
+   "en": "\"The dead bell-ringer in the tower. When he strikes, the hearts of the living stop.\""
+  },
+  "zv_rule": {
+   "kind": "word",
+   "points": [
+    "fam:dead"
+   ],
+   "ru": "«Считай удары. На пятый – падай. Пока колокол цел – на третий».",
+   "en": "\"Count the strokes. On the fifth – drop. While the bell holds – on the third.\""
+  },
+  "ny_spindle": {
+   "kind": "word",
+   "points": [
+    "nyanka.spindle"
+   ],
+   "ru": "«Нянька прядёт и поёт. Под её веретено засыпают и не просыпаются».",
+   "en": "\"The nanny spins and sings. Under her spindle folk fall asleep and don't wake.\""
+  },
+  "ny_rule": {
+   "kind": "word",
+   "points": [
+    "fam:spirit"
+   ],
+   "ru": "«Нянька баюкает самое тяжёлое, что у тебя в руках. Чтоб не уронил».",
+   "en": "\"The nanny lulls the heaviest thing in your hands. So you won't drop it.\""
+  },
+  "sh_ledger": {
+   "kind": "word",
+   "points": [
+    "shinkar.ledger"
+   ],
+   "ru": "«У шинкаря книга. Кто в неё записан – тот платит вдвое».",
+   "en": "\"The tavern-keeper has a ledger. Whoever's written in it pays double.\""
+  },
+  "sh_rule": {
+   "kind": "word",
+   "points": [
+    "fam:imp"
+   ],
+   "ru": "«Наливает в долг. Щедро. Только всё, что дороже копейки, – в книгу».",
+   "en": "\"He pours on credit. Generously. Only anything dearer than a kopek goes in the book.\""
+  }
+ }
+}

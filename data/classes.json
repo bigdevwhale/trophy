@@ -1,0 +1,181 @@
+{
+ "execut": {
+  "ru": "Палач",
+  "en": "Executioner",
+  "hp": 34,
+  "open": true,
+  "style": ["Бейте по одной части", "Focus on one part"],
+  "skills": [
+   {"icon": "axe", "name": ["Замах", "Wind-up"], "text": ["Сохраните до {carry} единиц силы на следующий ход.", "Carry up to {carry} unused power into your next turn."]},
+   {"icon": "claw", "name": ["Натиск", "Onslaught"], "text": ["Бейте по той же части каждый ход, чтобы сохранить серию ударов.", "Keep hitting the same part each turn to maintain your streak."]},
+   {"icon": "drop", "name": ["Добивание", "Overkill"], "text": ["Когда часть разрушена, лишний урон получает тело зверя.", "Excess damage from destroying a part hits the beast’s body."]}
+  ],
+  "arsenal": [
+   "udar",
+   "udar",
+   "tesak",
+   "kolun",
+   "tesak",
+   "sol",
+   "sol",
+   "bolt",
+   "bolt",
+   "kol",
+   "kol",
+   "fakel",
+   "uklon",
+   "uklon",
+   "uklon",
+   "krug",
+   "zamah",
+   "podrub",
+   "krovopusk",
+   "stoyka"
+  ],
+  "belt": []
+ },
+ "alch": {
+  "ru": "Алхимик",
+  "en": "Alchemist",
+  "hp": 30,
+  "open": true,
+  "style": ["Чередуйте материалы", "Alternate materials"],
+  "skills": [
+   {"icon": "vial", "name": ["Пояс алхимика", "Alchemist’s belt"], "text": ["Три склянки лежат вне руки. Каждую можно сыграть бесплатно раз за бой.", "Three vials sit outside your hand. Play each for free once per fight."]},
+   {"icon": "fire", "name": ["Реакция", "Reaction"], "text": ["Нанесите урон одной части двумя разными материалами.", "Damage one part with two different materials."]},
+   {"icon": "skull", "name": ["Сила реакции", "Reaction damage"], "text": ["Часть получает ещё {reaction} урона в обход брони и прикрытия.", "The part takes {reaction} extra damage through armour and cover."]}
+  ],
+  "arsenal": [
+   "udar",
+   "udar",
+   "sol",
+   "sol",
+   "bolt",
+   "bolt",
+   "kol",
+   "kol",
+   "fakel",
+   "fakel",
+   "uklon",
+   "uklon",
+   "uklon",
+   "krug",
+   "maslo_sol",
+   "maslo_ser",
+   "maslo_zhel",
+   "yad",
+   "bomba",
+   "rastvor"
+  ],
+  "belt": [
+   "vial_sol",
+   "vial_ser",
+   "vial_zhel"
+  ]
+ },
+ "trap": {
+  "ru": "Ловчий",
+  "en": "Trapper",
+  "hp": 33,
+  "open": true,
+  "style": ["Предугадывайте ход зверя", "Predict the beast’s move"],
+  "skills": [
+   {"icon": "eye", "name": ["Выбор цели", "Pick a target"], "text": ["Посмотрите, какая часть будет действовать следующей.", "Check which part will act next."]},
+   {"icon": "trap", "name": ["Капкан", "Trap"], "text": ["Поставьте капкан на эту часть. Он сработает перед её действием.", "Set a trap on that part. It springs just before the part acts."]},
+   {"icon": "feather", "name": ["Тихая охота", "Quiet hunt"], "text": ["Если капкан отсечёт часть, свирепость зверя не вырастет.", "A part severed by a trap adds no ferocity."]}
+  ],
+  "arsenal": [
+   "fakel",
+   "udar",
+   "udar",
+   "sol",
+   "sol",
+   "bolt",
+   "bolt",
+   "kol",
+   "uklon",
+   "uklon",
+   "uklon",
+   "krug",
+   "kapkan",
+   "kapkan",
+   "silok",
+   "silok",
+   "samostrel",
+   "solyanoy_kapkan",
+   "primanka",
+   "metka"
+  ],
+  "belt": []
+ },
+ "bind": {
+  "ru": "Заклинатель",
+  "en": "Conjurer",
+  "hp": 29,
+  "open": false,
+  "style": ["Обращайте трофеи против зверя", "Turn trophies against the beast"],
+  "skills": [
+   {"icon": "drop", "name": ["Плата кровью", "Blood price"], "text": ["За каждую недостающую единицу силы вы платите {blood} ед. здоровья.", "Pay {blood} HP for each point of power you lack."]},
+   {"icon": "thread", "name": ["Швы", "Stitches"], "text": ["В деревне пришейте трофей за 2 ед. максимального здоровья. Играйте его бесплатно раз за бой.", "Stitch a trophy on in the village for 2 max HP. Play it free once per fight."]},
+   {"icon": "eye", "name": ["Шёпот", "Whisper"], "text": ["Заставьте часть ударить по телу самого зверя.", "Make a part strike the beast’s own body."]}
+  ],
+  "arsenal": [
+   "udar",
+   "udar",
+   "udar",
+   "sol",
+   "bolt",
+   "kol",
+   "fakel",
+   "uklon",
+   "uklon",
+   "uklon",
+   "krug",
+   "krov_udar",
+   "krov_udar",
+   "shov",
+   "shov",
+   "zhertva",
+   "igla",
+   "igla",
+   "shepot",
+   "chernaya_krov"
+  ],
+  "belt": []
+ },
+ "inq": {
+  "ru": "Инквизитор",
+  "en": "Inquisitor",
+  "hp": 30,
+  "open": false,
+  "style": ["Копите веру для молитв", "Build faith for prayers"],
+  "skills": [
+   {"icon": "prayer", "name": ["Вера", "Faith"], "text": ["В ход зверя вера растёт до {faith}. Чем больше целых частей, тем быстрее.", "Gain faith on the beast’s turn, up to {faith}. More intact parts grant more faith."]},
+   {"icon": "candle", "name": ["Терпение", "Patience"], "text": ["Ход без ударов по частям даёт +1 к вере. Отсечение сбрасывает всю веру.", "Gain 1 faith for a turn without hitting parts. Severing a part resets faith."]},
+   {"icon": "fire", "name": ["Молитва", "Prayer"], "text": ["Потратьте всю веру, чтобы ударить по телу сквозь броню и прикрытие.", "Spend all faith to hit the body through armour and cover."]}
+  ],
+  "arsenal": [
+   "udar",
+   "udar",
+   "udar",
+   "sol",
+   "bolt",
+   "bolt",
+   "kol",
+   "uklon",
+   "uklon",
+   "uklon",
+   "krug",
+   "molitva",
+   "molitva",
+   "post",
+   "post",
+   "svecha",
+   "terpenie",
+   "kropilo",
+   "plet",
+   "obet"
+  ],
+  "belt": []
+ }
+}
