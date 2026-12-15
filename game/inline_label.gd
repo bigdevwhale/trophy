@@ -26,11 +26,11 @@ func _refresh() -> void:
 		var cursor := 0
 		for span in spans:
 			_display += copy.substr(cursor,span[0]-cursor)
-			if not _display.is_empty() and _display.ends_with(" ") and _display.left(-1).right(1).is_valid_int():
+			if span[3] and not _display.is_empty() and _display.ends_with(" ") and _display.left(-1).right(1).is_valid_int():
 				_display = _display.left(-1)+"\u00a0"
 			_slots.append([_display.length()+1,G.glyph(self,span[2])])
-			_display += G.SLOT
-			cursor = span[1]
+			_display += G.SLOT if span[3] else G.SLOT+"\u00a0"
+			cursor = span[1] if span[3] else span[0]
 		_display += copy.substr(cursor)
 		accessibility_name = copy
 		text = _display

@@ -155,7 +155,8 @@ func _effects(d: Dictionary, w: float, context: Dictionary) -> void:
 			var value := (text.left(span[0])+text.substr(span[1])).strip_edges()
 			if not value.is_empty():
 				term = span[2]
-				text = value
+				if span[3]:
+					text = value
 		var edge := roundf(w * 0.155)
 		var suffix := "…" if more > 0 else ""
 		var fs := maxi(9,roundi(w * (0.138 if count==1 else 0.124)))

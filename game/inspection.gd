@@ -109,13 +109,17 @@ func _paragraph(copy: String, font: String, fs: int, width: float, center := fal
 	var keys := []
 	for span in spans:
 		var before := copy.substr(cursor,span[0]-cursor)
-		if before.ends_with(" ") and before.left(-1).right(1).is_valid_int():
+		if span[3] and before.ends_with(" ") and before.left(-1).right(1).is_valid_int():
 			before = before.left(-1)+"\u00a0"
 		if before != "":
 			p.add_string(before,face,fs)
 		p.add_object(keys.size(),Vector2.ONE*(fs+2),INLINE_ALIGNMENT_CENTER)
 		keys.append(span[2])
-		cursor = span[1]
+		if span[3]:
+			cursor = span[1]
+		else:
+			p.add_string("\u00a0",face,fs)
+			cursor = span[0]
 	if cursor < copy.length():
 		p.add_string(copy.substr(cursor),face,fs)
 	p.set_meta("terms",keys)

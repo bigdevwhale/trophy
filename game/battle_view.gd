@@ -418,7 +418,8 @@ func _layout_hand() -> void:
 			ang = 0.0
 			c.z_index = 10
 			c.scale = Vector2.ONE * (1.2 if portrait else 1.10)
-			y = maxf(y + ch * 0.06, ch * 0.10 + 7)
+			# it grows about its foot, so its top must still clear the hint line above the hand
+			y = maxf(y + ch * 0.06, maxf(ch * 0.10 + 7, ch * (c.scale.y - 1.0) + 3))
 		else:
 			c.z_index = 0
 			c.scale = Vector2.ONE

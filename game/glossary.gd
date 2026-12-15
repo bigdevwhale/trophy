@@ -40,7 +40,13 @@ const FORMS := {
 	"hex":r"порч(?:а|у|и|е|ей)|hex(?:es)?",
 	"poison":r"яд(?:а|ом|у|е)?|poison"
 }
+# A glyph stands in for the word only for the everyday quantities and only next to
+# a number ("6 damage", "health 4"). Everywhere else the word stays and the glyph
+# goes in front of it, so a sentence never has a picture where a word should be.
+const ICONIC := ["hp","coins","guard","power","damage","armor"]
 static var _terms: RegEx
+static var _num_before := RegEx.create_from_string(r"[+\-−–]?\d+%?\s*$")
+static var _num_after := RegEx.create_from_string(r"^\s*[+\-−–]?\d")
 
 static func matches(copy: String) -> Array:
 	if copy.is_empty():
@@ -54,7 +60,10 @@ static func matches(copy: String) -> Array:
 	for hit in _terms.search_all(copy.to_lower()):
 		for key in hit.names:
 			if hit.get_start(key) >= 0:
-				result.append([hit.get_start(),hit.get_end(),key])
+				var s := hit.get_start()
+				var e := hit.get_end()
+				var iconic: bool = key in ICONIC and (_num_before.search(copy.substr(maxi(0,s-8),s-maxi(0,s-8)))!=null or _num_after.search(copy.substr(e,8))!=null)
+				result.append([s,e,key,iconic])
 				break
 	return result
 
@@ -113,5 +122,5 @@ static func rich(copy: String, edge: int) -> String:
 	spans.reverse()
 	for hit in spans:
 		var image := "[url=term_%s][img=%dx%d]%s[/img][/url]" % [hit[2],edge,edge,path(hit[2])]
-		copy = copy.left(hit[0])+image+copy.substr(hit[1])
+		copy = copy.left(hit[0])+image+(copy.substr(hit[1]) if hit[3] else "\u00a0"+copy.substr(hit[0]))
 	return copy

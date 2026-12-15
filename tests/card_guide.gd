@@ -39,7 +39,7 @@ func catalogue() -> void:
 				check(plus.rows.any(func(r): return "5 → 4" in r.body and "15" in r.body),"poison bonus")
 				check(plus.rows.back().icon=="iron","active coating")
 				var boosted := Card.new().setup(id,80.0,-1,"",{"poison_plus":1,"coat":"iron"})
-				check(boosted.get_children().any(func(node): return node is Label and node.text=="5" and node.accessibility_name in ["Яд 5","Poison 5"]),"boosted poison on face")
+				check(boosted.get_children().any(func(node): return node is Label and node.text in ["5","Яд 5","Poison 5"]),"boosted poison on face")
 				check(boosted.get_children().any(func(node): return node.get_meta("inline_term","")=="poison"),"poison icon on face")
 				check(boosted.get_children().any(func(node): return node is Label and node.text in ["Железо","Iron"]),"active coating on face")
 				boosted.free()

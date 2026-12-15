@@ -6,6 +6,15 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. A quiet release ends with "<!-- tg skip -->" instead.
 -->
 
+## [0.1.1] - 2026-12-15
+
+- **Icons no longer stand in for words.** An icon replaces a word only for the everyday quantities (damage, guard, health, power, armour, coins) right next to a number, such as "+3 damage". Everywhere else the word stays and the icon sits in front of it. Rare terms (poison, ferocity, onslaught and the like) are always spelled out.
+- **Title screen:** the glow of the left eye now sits on the eye, not on the bridge of the nose.
+- **Portrait fight:** the raised card no longer covers the hint line above the hand.
+- The site images in `docs/` are no longer imported into the game.
+
+<!-- tg skip -->
+
 ## [0.1.0] - 2026-12-14
 
 First public release. The game is in Russian and English.

@@ -62,8 +62,8 @@ func _draw() -> void:
 				draw_circle(c+drift*s,(9+age*28)*s,Color(0.87,0.8,0.69,0.065*sin(age*PI)))
 		"flame":
 			if src_aspect < 1:
-				for x in [0.62,0.652]:
-					var eye := _map(Vector2(x,0.347))
+				for spot in [Vector2(0.6033,0.3457),Vector2(0.6538,0.3474)]:
+					var eye := _map(spot)
 					draw_circle(eye, 6*s, Color(1,0.38,0.05,0.13+0.1*sin(t*2)))
 					draw_circle(eye, 1.7*s, Color(1,0.78,0.27,0.62+0.35*sin(t*2)))
 			var f := 0.75 + 0.25 * sin(t * 9.0) * sin(t * 3.7 + 1.0)
