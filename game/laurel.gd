@@ -9,7 +9,7 @@ var tint := Color.WHITE
 var edge := 0.0
 
 static func great_beast(path: String) -> Control:
-	if path.begins_with("res://art/bodies/"):
+	if path.begins_with("res://art/combat/"):
 		for boss in D.bosses.values():
 			if path == U.family_portrait(boss.body):
 				return MV.new().setup_portrait(boss)
@@ -24,12 +24,6 @@ func setup(art: Texture2D, diameter: float, won := true, color := Color.WHITE) -
 	victorious = won
 	tint = color
 	custom_minimum_size = Vector2(edge * (1.34 if edge >= 100 else 1.0), edge)
-	var beast := great_beast(art.resource_path) if art else null
-	if beast:
-		portrait = null
-		add_child(beast)
-		beast.size = Vector2.ONE * edge * 0.83
-		beast.position = (custom_minimum_size-beast.size)/2
 	size_flags_horizontal = SIZE_SHRINK_CENTER
 	size_flags_vertical = SIZE_SHRINK_CENTER
 	mouse_filter = MOUSE_FILTER_IGNORE
@@ -48,7 +42,11 @@ func _draw() -> void:
 	var center := size/2
 	var dst := Rect2(center-Vector2.ONE*edge*0.5,Vector2.ONE*edge)
 	draw_texture_rect_region(atlas,dst,source)
-	if portrait:
+	if portrait and (portrait.resource_path.begins_with("res://art/combat/") or portrait.resource_path.begins_with("res://art/hunters/")):
+		var mount := center - Vector2(0,edge*0.05)
+		U.draw_medallion(self,portrait,mount,edge*0.34,tint)
+		draw_arc(mount,edge*0.34,0,TAU,80,Color("c49a58") if victorious else Color("4d4239"),1.4,true)
+	elif portrait:
 		var art := portrait.get_size()
 		var extent := art*((0.72 if edge<100 else 0.78)*edge/maxf(art.x,art.y))
 		var pos := center-extent/2-Vector2(0,edge*0.045)

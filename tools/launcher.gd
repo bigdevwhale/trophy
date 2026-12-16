@@ -5,17 +5,17 @@ const OUT := "res://art/launcher/"
 const SIDE := 432
 
 func _initialize() -> void:
-	var source := Image.load_from_file("res://art/raw/trophy_skull.png")
+	var source := Image.load_from_file("res://tools/launcher-raven.png")
 	if source == null or source.detect_alpha() == Image.ALPHA_NONE:
-		push_error("Expected a transparent skull")
+		push_error("Expected a transparent raven")
 		quit(1)
 		return
 	source.convert(Image.FORMAT_RGBA8)
 	source = source.get_region(source.get_used_rect())
 	source.fix_alpha_edges()
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
-	# Keep the horns inside Android's 66 dp safe circle on the 108 dp canvas.
-	var fg := layer(source,SIDE,238)
+	# Keep the beak and feather tips inside Android's 66 dp safe circle.
+	var fg := layer(source,SIDE,250)
 	var bg := backing(SIDE,144.0,false)
 	var mono := fg.duplicate() as Image
 	var radius := 0.0
@@ -24,7 +24,9 @@ func _initialize() -> void:
 			var p := fg.get_pixel(x,y)
 			if p.a > 0.1:
 				radius = maxf(radius,Vector2(x+0.5,y+0.5).distance_to(Vector2.ONE*216))
-			mono.set_pixel(x,y,Color(1,1,1,p.a*smoothstep(0.25,0.44,p.get_luminance())))
+			# Themed icons use alpha only. Cut out the eye and the ribbon.
+			var accent := maxf(p.get_luminance(), p.r - p.g)
+			mono.set_pixel(x,y,Color(1,1,1,p.a*(1.0-smoothstep(0.29,0.48,accent))))
 	print("Adaptive artwork radius ",radius," px, maximum 132 px")
 	if radius > 132.0:
 		quit(1)
@@ -53,8 +55,7 @@ func backing(size: int, radius: float, rounded: bool) -> Image:
 		for x in size:
 			var pos := Vector2(x+0.5,y+0.5)-Vector2.ONE*size*0.5
 			var d := (pos/radius+Vector2(0,0.18)).length()
-			var color := Color("bd2b14").lerp(Color("370718"),smoothstep(0.12,1.10,d))
-			color = color.lerp(Color("190912"),smoothstep(0.86,1.42,d))
+			var color := Color("f7dfb3").lerp(Color("dfa761"),smoothstep(0.20,1.25,d))
 			if rounded:
 				var corner := (pos.abs()-Vector2.ONE*size*0.30).max(Vector2.ZERO)
 				color.a = clampf(size*0.20-corner.length()+0.5,0,1)

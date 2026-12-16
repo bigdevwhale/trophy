@@ -61,7 +61,7 @@ func setup(page: Dictionary) -> void:
 	var images: Array = page.get("art", [])
 	var path: String = images[0].resource_path if not images.is_empty() and images[0] else ""
 	material = U.part_material() if U.uses_sheet(path) else null
-	texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS if page.get("card",false) or path.begins_with("res://art/bestiary/") else TEXTURE_FILTER_PARENT_NODE
+	texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS if page.get("card",false) or path.begins_with("res://art/combat/") else TEXTURE_FILTER_PARENT_NODE
 	_bar = Rect2()
 	_reveal = 0.0
 	if _opening:
@@ -200,6 +200,17 @@ func _draw() -> void:
 	var rad := _radius
 	var brass := Color("c49450")
 	draw_circle(c,rad,Color("152523d9"))
+	var art: Array = data.art
+	var scale_in := 0.84+0.16*_reveal
+	if art.size()==2:
+		for i in 2:
+			var side := i*2-1
+			_picture(art[i],c+Vector2(side*rad*0.34,0),rad*1.73*scale_in,Color(1.38,1.32,1.25),side*0.35)
+	elif not art.is_empty() and art[0]:
+		if data.get("card",false) or art[0].resource_path.begins_with("res://art/combat/"):
+			U.draw_medallion(self,art[0],c,rad*scale_in)
+		else:
+			_picture(art[0],c,rad*1.66*scale_in,Color(1.3,1.26,1.18))
 	draw_arc(c,rad,0,TAU,80,brass,1.4,true)
 	draw_arc(c,rad+4,0,TAU,80,Color("d4ad6b99"),0.8,true)
 	for j in 24:
@@ -207,14 +218,6 @@ func _draw() -> void:
 		draw_line(c+dir*(rad+1),c+dir*(rad+(8 if j%6==0 else 4)),brass,1.3,true)
 		if j%6 == 0:
 			draw_circle(c+dir*(rad+7),2,GOLD)
-	var art: Array = data.art
-	var scale_in := 0.84+0.16*_reveal
-	if art.size()==2:
-		for i in 2:
-			var side := i*2-1
-			_picture(art[i],c+Vector2(side*rad*0.34,0),rad*1.73*scale_in,Color(1.38,1.32,1.25),side*0.35)
-	elif not art.is_empty():
-		_picture(art[0],c,rad*1.66*scale_in,Color(1.3,1.26,1.18))
 	if _bar.size.x > 0:
 		draw_rect(_bar.grow(1),Color("a98b56"))
 		draw_rect(_bar,Color("210f0e"))

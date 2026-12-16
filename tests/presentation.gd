@@ -129,5 +129,8 @@ func verify() -> void:
 	main._last_turn = view._pages[-1]
 	main._final_log()
 	await capture("last-turn")
+	for player in root.find_children("*","AudioStreamPlayer",true,false):
+		player.stop()
+	await create_timer(0.25).timeout
 	print("FAILED" if failed else "OK")
 	quit(1 if failed else 0)

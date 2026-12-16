@@ -108,10 +108,7 @@ func setup(id: String, area: Vector2) -> void:
 	sheet.position = Vector2((area.x - w) / 2, area.y - h) if tall else Vector2(area.x - w - 116, (area.y - h) / 2)
 	var scene := Vector2(area.x, area.y - h - 4) if tall else Vector2(area.x - w - 116, area.y)
 	var stage := maxf(54, scene.y - (169 if tall else 220))
-	# Show the beast as the hunter meets it in battle, falling back to the old standing figure.
-	var art := "res://art/combat/%s.png" % ex[0]
-	if not ResourceLoader.exists(art):
-		art = "res://art/bodies/%s.png" % ex[0]
+	var art := U.family_portrait(ex[0])
 	var beast := U.image(art, Vector2(scene.x * 0.51, stage))
 	beast.position = Vector2(scene.x * (0.4 if tall else 0.48), 26)
 	if id == "silhouette":

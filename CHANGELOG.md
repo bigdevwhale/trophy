@@ -6,6 +6,16 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. A quiet release ends with "<!-- tg skip -->" instead.
 -->
 
+## [0.1.2] - 2026-12-16
+
+- **New painted look.** Title, village, district maps, cards and the deck screens are repainted; every story scene and lair has its own composition for tall phone screens.
+- **Cover on launch.** The game opens on a painted cover while the title screen loads; the Android splash now uses the same colour instead of a white flash.
+- **Cards move.** Cards are dealt from the draw pile, fly to the discard pile and fan out around the selected card in large hands.
+- **Rewritten tutorial.** The first fight is a guided seven-step lesson (Salt, Arms, Sidestep, Strike) with the exact numbers on screen.
+- Hit points on the beasts are realigned with the new paintings.
+
+<!-- tg skip -->
+
 ## [0.1.1] - 2026-12-15
 
 - **Icons no longer stand in for words.** An icon replaces a word only for the everyday quantities (damage, guard, health, power, armour, coins) right next to a number, such as "+3 damage". Everywhere else the word stays and the icon sits in front of it. Rare terms (poison, ferocity, onslaught and the like) are always spelled out.

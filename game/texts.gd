@@ -245,10 +245,10 @@ static func card_name(id: String) -> String:
 const Effects = preload("res://game/card_effects.gd")
 
 ## The log, trophy previews and inspection sheet share the same effect names.
-static func card_text(id: String) -> String:
+static func card_text(id: String, context := {}) -> String:
 	var d := D.card(id)
 	var lines := PackedStringArray()
-	for effect in Effects.describe(d):
+	for effect in Effects.describe(d,context):
 		lines.append(effect.label)
 	if d.get("target") == "part" or d.has("unplayable"):
 		lines.append(Effects.scope(d))

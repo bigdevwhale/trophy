@@ -15,6 +15,10 @@ static func damage(d: Dictionary) -> int:
 	# The hunter's Tail bonus is applied to every hit in Battle._resolve.
 	return int(d.get("dmg",0)) + int(d.get("bonus_open",0))
 
+static func guard(d: Dictionary, context: Dictionary) -> int:
+	var adjust: Callable = context.get("guard_value",Callable())
+	return adjust.call(int(d.block)) if adjust.is_valid() else int(d.block)
+
 static func material_for(d: Dictionary, context: Dictionary) -> String:
 	if d.has("coat"):
 		return d.coat
@@ -100,9 +104,11 @@ static func describe(d: Dictionary, context := {}) -> Array:
 		rows.append(_effect("@trap",("Всем %d" if ru else "All %d") % n,("Капкан на каждую часть · %d" if ru else "Trap on each part · %d") % n,
 			"Каждый капкан наносит урон перед действием своей части." if ru else "Each trap deals damage just before its part acts."))
 	if d.has("block"):
-		var n := int(d.block)
-		rows.append(_effect("@shield",("Защита %d" if ru else "Guard %d") % n,("%d защиты" if ru else "%d guard") % n,
-			"Поглощает урон. Остаток сгорает в начале вашего следующего хода." if ru else "Absorbs damage. Unused guard expires at the start of your next turn."))
+		var n := guard(d,context)
+		var detail := "Поглощает урон. Остаток сгорает в начале вашего следующего хода." if ru else "Absorbs damage. Unused guard expires at the start of your next turn."
+		if n != int(d.block):
+			detail = (("Базовая защита %d. Сейчас %d. " if ru else "Base guard %d. Now %d. ") % [d.block,n]) + detail
+		rows.append(_effect("@shield",("Защита %d" if ru else "Guard %d") % n,("%d защиты" if ru else "%d guard") % n,detail))
 	if d.has("natisk_block"):
 		var n := int(d.natisk_block)
 		rows.append(_effect("@shield","Защита" if ru else "Guard",("Защита за натиск · %d + %d за шаг" if ru else "Guard · %d + %d per streak step") % [n,B.NATISK],

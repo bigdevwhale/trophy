@@ -14,6 +14,7 @@ var b                         # the battle
 var _bg: TextureRect
 var _fig: Control
 var _fog: TextureRect
+var _caption: Control
 var _lines: Control
 var _points := {}
 var _spots := {}              # part index -> a tappable point on the painted body itself
@@ -29,6 +30,7 @@ var _anchor_px := {}          # attachment points from the creature rig
 var _mounts: Control
 var fig_rect := Rect2()
 var compact := false
+var reveal_weakness := false
 var bottom_pad := 0.0       # the status strip lies over the bottom of the place: plaques keep clear of it
 var _nums := {}             # "target/kind" -> the damage number now rising there
 
@@ -41,17 +43,17 @@ func setup(battle, place_art: String) -> void:
 	_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if b.body.get("age","") == "boss":
-		# the lair of a great beast is darker and colder than an ordinary hunting ground
-		_bg.modulate = Color(0.72, 0.68, 0.70)
+	_bg.modulate = Color(0.88, 0.80, 0.74)
 	add_child(_bg)
 	_fig = Control.new()
 	_fig.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_fig)
 	_fog = TextureRect.new()
 	_fog.texture = _fog_texture()
-	if b.body.get("age","") == "boss":
-		_fog.modulate = Color(0.75, 0.55, 0.5, 1.0)
+	_caption = Control.new()
+	_caption.mouse_filter = MOUSE_FILTER_IGNORE
+	_caption.draw.connect(_draw_heading)
+	add_child(_caption)
 	_fog.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_fog.stretch_mode = TextureRect.STRETCH_SCALE
 	_fog.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -74,7 +76,7 @@ func setup(battle, place_art: String) -> void:
 func _fog_texture() -> Texture2D:
 	var g := Gradient.new()
 	g.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
-	g.colors = PackedColorArray([Color(0.45, 0.52, 0.50, 0.0), Color(0.45, 0.52, 0.50, 0.0), Color(0.45, 0.52, 0.50, 0.55)])
+	g.colors = PackedColorArray([Color("260e0900"),Color("260e0900"),Color("260e0988")])
 	var gt := GradientTexture2D.new()
 	gt.gradient = g
 	gt.fill_from = Vector2(0, 0)
@@ -84,8 +86,7 @@ func _fog_texture() -> Texture2D:
 	return gt
 
 func _body_layer(fam: String) -> TextureRect:
-	var body := U.image("res://art/combat/%s.png" % fam,Vector2.ZERO)
-	body.material = U.part_material()
+	var body := U.image(U.family_portrait(fam),Vector2.ZERO)
 	body.texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_fig.add_child(body)
 	return body
@@ -95,6 +96,10 @@ func _body_layer(fam: String) -> TextureRect:
 func _build_figure() -> void:
 	var fam: String = b.body.fam
 	_body_sprite = _body_layer(fam)
+	_body_sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	var edges := ShaderMaterial.new()
+	edges.shader = preload("res://game/painting.gdshader")
+	_body_sprite.material = edges
 	_body_sprite.add_to_group("coach_avoid")
 	if b.body.has("rival"):
 		_body_sprite.self_modulate = Color(D.rivals[b.body.rival].tint)
@@ -107,8 +112,7 @@ func _build_figure() -> void:
 			var point: Control = _points[i]
 			if point.visible:
 				var pos := point.position+point.size/2
-				mounts.draw_circle(pos,19,Color("1a110c"),true,-1,true)
-				mounts.draw_circle(pos,16,Color("aa8d64") if not b.parts[i].silhouette else Color("443933"),true,-1,true))
+				U.Trim.seal(mounts,pos,Color("c49c69") if not b.parts[i].silhouette else Color("443933"),b.cyc == i or i in _valid))
 	for i in b.parts.size():
 		var p: Dictionary = b.parts[i]
 		var key: String = p.fam + "_" + p.id
@@ -150,22 +154,21 @@ func _layout() -> void:
 	_bg.size = size
 	_fog.size = size
 	_lines.size = size
-	var boss: bool = b.body.get("age","")=="boss"
-	var playable := size.y-bottom_pad-60
-	var width := minf(size.x*(0.78 if compact else 0.62),playable*(1.0 if boss else 0.94))
-	var y := (playable-width)*0.58
-	if compact:
-		# On an upright phone the plaques sit in a row above the beast and beside the body label,
-		# so the beast stands between them and nothing covers it.
-		var top := ROW_H + 22.0
-		var room := playable - top - 22.0
-		width = minf(size.x*0.9, room)
-		y = top + (room-width)*0.5
-	fig_rect = Rect2((size.x-width)/2,y,width,width)
+	var height := size.y - bottom_pad
+	var top := 54.0 if compact and height > 300 else 0.0
+	_caption.visible = top > 0
+	_caption.size = Vector2(size.x, top)
+	_caption.queue_redraw()
+	var field_h := height - top
+	var width := minf(size.x,field_h*1.12)
+	var shade: ShaderMaterial = _body_sprite.material
+	shade.set_shader_parameter("feather", width < size.x-1)
+	fig_rect = Rect2((size.x-width)/2,top,width,field_h)
 	_body_sprite.position = fig_rect.position
 	_body_sprite.size = fig_rect.size
 	_anchor_px[-1] = fig_rect.get_center()
 	# Order targets by the original rig, even on mixed-family encounters.
+	var source_rect := U.cover_rect(_body_sprite.texture.get_size(),fig_rect)
 	var rig: Dictionary = D.rig.bodies[b.body.fam]
 	# Points placed by hand on the square combat painting win over the measured body rig.
 	var painted: Dictionary = D.rig.get("combat",{}).get(b.body.fam,{})
@@ -174,18 +177,28 @@ func _layout() -> void:
 		var part: Dictionary = b.parts[i]
 		var spec: Dictionary = D.rig.parts[part.fam+"_"+part.id]
 		var at: Array = painted.get(spec.slot,painted.get("chest",[0.5,0.5])) if not painted.is_empty() else rig.get(spec.slot,rig.chest)
-		var px := fig_rect.position+Vector2(at[0],at[1])*width
+		var px := source_rect.position+Vector2(at[0],at[1])*source_rect.size
 		# two parts on one slot (a wolf's nape and throat) stand side by side
 		var key := "%d/%d" % [int(px.x/12),int(px.y/12)]
 		var n: int = used.get(key,0)
 		used[key] = n+1
 		px.x += (n+1)/2*(1 if n%2==1 else -1)*width*0.07
-		_anchor_px[i] = px
+		_anchor_px[i] = px.clamp(fig_rect.position+Vector2(12,12),fig_rect.end-Vector2(12,12))
 	_layout_plaques(_plaque_w())
 	# on an upright phone the lower corners belong to plaques: the haul counter sits just above them
-	_trophy_row.position = Vector2(8,size.y-bottom_pad-60-(44 if compact else -8))
+	_trophy_row.position = Vector2(8,size.y-bottom_pad-(36 if _caption.visible else (104 if compact else 52)))
 	_refresh_trophies()
 	_lines.queue_redraw()
+
+func _draw_heading() -> void:
+	var w := size.x
+	var title: String = T.nm(D.families[b.body.fam])
+	if b.body.fam == "leshy":
+		title = "Леший" if M.lang() == "ru" else "Leshy"
+	_caption.draw_rect(Rect2(0,0,w,54), Color("301917"))
+	U.Trim.rule(_caption,51,9,Color("bd8653"))
+	_ink(_caption,title,Vector2(w*0.16,26),w*0.298,22,U.BONE)
+	_ink(_caption,("Ход %d" if M.lang()=="ru" else "Turn %d") % b.turn,Vector2(w*0.84,26),w*0.28,19,U.GOLD)
 
 func _position_parts(i: int, center: Vector2) -> void:
 	var pair: bool = _sprites[i].size()==2
@@ -207,9 +220,7 @@ func _plaque_w() -> float:
 		return clampf(size.x * 0.25, 119.0, 140.0)
 	return clampf(size.x * 0.34, 128.0, 172.0)
 
-# In a six-part encounter the middle pair would cover the eyes. Keep the
-# second row opposite the face in the square painting.
-const LOW_FACE := ["wolf","vozhak","upyr","mora","shishiga","swarm","bolotnik","matka","zvonar","kikimora"]
+
 
 const ROW_H := 54.0
 
@@ -259,13 +270,13 @@ func _layout_rows() -> void:
 	_mounts.queue_redraw()
 
 func _layout_plaques(pw: float) -> void:
-	if compact:
+	if compact and not _caption.visible:
 		_layout_rows()
 		return
-	var bottom := size.y - bottom_pad - 60
+	var bottom := size.y - bottom_pad - (40 if compact else 60)
 	var bp: Control = _plaques[-1]
-	bp.size = Vector2(minf(size.x * 0.51, 246), 54)
-	bp.position = Vector2((size.x - bp.size.x) / 2, bottom)
+	bp.size = Vector2(minf(size.x * (0.34 if compact else 0.51), 246), 54)
+	bp.position = Vector2((size.x - bp.size.x) / 2, 0 if compact else bottom)
 	var order: Array = b.alive_parts()
 	order.sort_custom(func(i,j): return _anchor_px[i].y < _anchor_px[j].y)
 	var sides := [[], []]
@@ -276,24 +287,22 @@ func _layout_plaques(pw: float) -> void:
 		sides[side].append(i)
 	for side in 2:
 		var slots: Array = sides[side]
-		var step := minf(82, (bottom - 6) / maxf(1,slots.size()))
-		var y := 3.0
-		var edge := maxf(6, (size.x - pw * 2 - maxf(108, fig_rect.size.x * 1.22)) * 0.5)
+		var top := 61.0 if compact else 4.0
+		var step := minf(62 if compact else 72, (bottom-top)/maxf(1,slots.size()))
+		var edge := maxf(7, (size.x - pw * 2 - fig_rect.size.x) * 0.5)
 		for j in slots.size():
 			var i: int = slots[j]
 			var pl: Control = _plaques[i]
 			var point: Control = _points[i]
-			var middle := j==1 and slots.size()==3
-			var span := minf(119,pw) if middle and compact else pw
-			pl.size = Vector2(span, minf(step-3,72))
-			y = 4+(bottom-pl.size.y-9)*j/maxi(1,slots.size()-1)
-			if middle and compact:
-				var inset := minf((bottom-pl.size.y)/2,pl.size.y+11)
-				y = inset if b.body.fam in LOW_FACE else bottom-inset-pl.size.y
+			var span := pw
+			pl.size = Vector2(span, minf(step-3,56 if compact else 66))
+			var y := lerpf(top,bottom-pl.size.y-4,float(j)/maxi(1,slots.size()-1))
+			if compact and slots.size()==1:
+				y = clampf(_anchor_px[i].y-pl.size.y/2,top,bottom-pl.size.y-4)
 			pl.position = Vector2(edge if side == 0 else size.x - span - edge, y)
 			pl.set_meta("side", side)
 			var near_x := pl.position.x + (span if side == 0 else 0.0)
-			var pin_x := near_x+(17 if side==0 else -17)
+			var pin_x := near_x+(15 if side==0 else -15)
 			point.position = Vector2(pin_x, y + pl.size.y/2) - point.size/2
 			_position_parts(i,point.position+point.size/2)
 			pl.queue_redraw()
@@ -348,6 +357,26 @@ func _ink(pl: Control, copy: String, center: Vector2, width: float, fs: int, col
 	pl.draw_string_outline(font, at, copy, HORIZONTAL_ALIGNMENT_CENTER, width, fs, 4, Color("120e0bef"))
 	pl.draw_string(font, at, copy, HORIZONTAL_ALIGNMENT_CENTER, width, fs, color)
 
+# Short forms appear only when the full part name would be clipped on a seal.
+const SHORT_MARKS := {
+	"Нарост из ракушек":"Ракушки", "Лёгкие, полные воды":"Лёгкие", "Waterlogged Lungs":"Lungs",
+	"Когтистая кисть":"Кисть", "Nest in the Boughs":"Nest", "Борода из лишайника":"Борода",
+	"Могильный колокольчик":"Колокольчик", "Длинные пальцы":"Пальцы", "Вывернутые суставы":"Суставы",
+	"Обгорелые крылья":"Крылья", "Венок кувшинок":"Венок", "Костяной гребень":"Гребень",
+	"Спинной плавник":"Плавник", "Мельничный пятак":"Пятак", "Кувшин с омутом":"Кувшин",
+	"Торфяной панцирь":"Панцирь", "Блуждающий огонь":"Огонёк", "Соломенная кукла":"Кукла",
+	"Шишка с хвоей":"Шишка", "Снежная звезда":"Звезда", "Мёрзлый замок":"Замок",
+	"Войлочный колпак":"Колпак", "Камень из печи":"Камень", "Узел полотенца":"Полотенце",
+	"Солнечный лик":"Лик", "Полотняная фата":"Фата", "Последний сноп":"Сноп",
+	"Ночной мотылёк":"Мотылёк", "Фарфоровая маска":"Маска", "Ущербный месяц":"Месяц",
+	"Дверное кольцо":"Кольцо", "Долговая книга":"Книга"
+}
+
+static func mark_name(full_name: String, width: float) -> String:
+	if SHORT_MARKS.has(full_name) and U.font("title").get_string_size(full_name,HORIZONTAL_ALIGNMENT_LEFT,-1,14).x > width:
+		return SHORT_MARKS[full_name]
+	return full_name
+
 func _paint_mark(pl: Control, t: int) -> void:
 	var body := t == -1
 	var part: Dictionary = b.body if body else b.parts[t]
@@ -370,7 +399,7 @@ func _paint_mark(pl: Control, t: int) -> void:
 	if _preview.has(t):
 		var damage: String = _preview[t]
 		health += " → " + ("?" if damage == "?" else str(maxi(0,part.hp - int(damage))))
-	var bg := Color("9a3726ea") if acting else (Color("215875ee") if rising else Color("24211dcc"))
+	var bg := Color("962c1bf8") if acting else (Color("215875ee") if rising else Color("321b16f5"))
 	var mutated: bool = not hidden and part.has("mutation") and not part.regrown
 	if mutated and not acting:
 		bg = Color("175849ee")
@@ -381,7 +410,7 @@ func _paint_mark(pl: Control, t: int) -> void:
 	var cursed: bool = b.omen_live() and t == b.omen_target()
 	if cursed:
 		bg = Color("a22243fa") if b.turn == b.DEADLINE else Color("632448fa")
-	pl.draw_texture_rect(U.tex("res://art/ui/smear.png"),Rect2(Vector2(-4,-2),pl.size+Vector2(8,4)),false,bg)
+	U.Trim.shield(pl,bg,acting or valid,body)
 	if cursed:
 		var seal := Vector2(10 if pl.get_meta("side",0) == 0 else pl.size.x-10,mid.y-16)
 		pl.draw_circle(seal,14,Color("300d1c"))
@@ -395,8 +424,8 @@ func _paint_mark(pl: Control, t: int) -> void:
 			glyph = "guard" if part.mutation == "bark" else "herbs"
 		pl.draw_texture_rect(U.icon(glyph), Rect2(badge-Vector2(9,9),Vector2(18,18)),false,Color("ffdb88"))
 	var width := pl.size.x - 20
-	_ink(pl,title,mid + Vector2(0,-12),width,18,tint)
-	var icon := "eye" if hidden or (body and not M.knows_weak(b.body.fam)) else str(part.weak)
+	_ink(pl,mark_name(title,width-4),mid + Vector2(0,-10),width-4,18,tint)
+	var icon := "eye" if hidden or (body and not reveal_weakness and not M.knows_weak(b.body.fam)) else str(part.weak)
 	if b.cover_of(t) >= 0:
 		icon = "guard"
 	var font := U.font("title")
@@ -404,25 +433,27 @@ func _paint_mark(pl: Control, t: int) -> void:
 	var reaction: String = _reactions.get(t,"")
 	var show_icon := not _preview.has(t) or (body and reaction.is_empty())
 	if show_icon:
-		pl.draw_texture_rect(U.icon(icon), Rect2(mid + Vector2(-offset-16,0),Vector2(19,19)),false)
+		pl.draw_texture_rect(U.icon(icon), Rect2(mid + Vector2(-offset-16,-2),Vector2(19,19)),false)
 	var shift := 12 if show_icon else (0 if reaction.is_empty() else -13)
-	_ink(pl,health,mid + Vector2(shift,9),width-18,17,U.GOLD if valid else U.BONE)
+	_ink(pl,health,mid + Vector2(shift,7),width-18,17,U.GOLD if valid else U.BONE)
 	if not reaction.is_empty():
 		var good := reaction == "weak"
-		var pos := mid + Vector2(offset + 7,9)
-		pl.draw_circle(pos,13,Color("30543a") if good else Color("8c291d"))
-		_ink(pl,"+%d" % (b.WEAK + b.chv("weak_plus")) if good else "!",pos,26,15,U.BONE)
-	var start := Vector2(15,mid.y+21)
-	pl.draw_line(start, start+Vector2(width-10,0), Color("171111"),5)
-	pl.draw_line(start, start+Vector2((width-10)*clampf(float(part.hp)/maxf(1,part.max),0,1),0),Color("ffb754") if valid else Color("cc4830"),3)
+		var pos := mid + Vector2(minf(offset+9,mid.x-17),6)
+		pl.draw_circle(pos,10.5,Color("30543a") if good else Color("8c291d"))
+		_ink(pl,"+%d" % (b.WEAK + b.chv("weak_plus")) if good else "!",pos,22,14,U.BONE)
+	var after := -1.0
+	if _preview.has(t) and _preview[t] != "?":
+		after = maxf(0,part.hp-int(_preview[t]))/maxf(1,part.max)
+	U.Trim.life(pl,Vector2(17,pl.size.y-6),pl.size.x-34,float(part.hp)/maxf(1,part.max),after,valid)
 	if acting:
-		var at := Vector2(10 if pl.get_meta("side",0) == 0 else pl.size.x - 10, mid.y+8)
-		pl.draw_circle(at,12,Color("761d11"))
+		var at := Vector2(10 if pl.get_meta("side",0) == 0 else pl.size.x - 10, mid.y+6)
+		pl.draw_circle(at,10,Color("761d11"))
 		pl.draw_texture_rect(U.icon("blow"),Rect2(at-Vector2(10,10),Vector2(20,20)),false,Color(2,2,2))
 
 func refresh() -> void:
 	if b == null:
 		return
+	_caption.queue_redraw()
 	for t in _plaques:
 		_refresh_plaque(t)
 	for i in _sprites:
@@ -477,6 +508,7 @@ func set_valid(targets: Array, preview := {}, reactions := {}) -> void:
 	_reactions = reactions
 	_preview = preview
 	_valid = targets
+	_mounts.queue_redraw()
 	for t in _plaques:
 		_refresh_plaque(t)
 

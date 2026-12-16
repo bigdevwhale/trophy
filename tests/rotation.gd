@@ -125,6 +125,9 @@ func verify() -> void:
 	await settle()
 	await press("Обучение")
 	await rotate(false)
+	await press("Колодец")
+	await press("Утопленники")
+	await press("Собирать сумку")
 	for c in main.screen.find_children("*","Control",true,false):
 		if c is Card and c.id == "sol":
 			c.picked.emit(c)

@@ -41,6 +41,10 @@ func catalogue() -> void:
 				var boosted := Card.new().setup(id,80.0,-1,"",{"poison_plus":1,"coat":"iron"})
 				check(boosted.get_children().any(func(node): return node is Label and node.text in ["5","Яд 5","Poison 5"]),"boosted poison on face")
 				check(boosted.get_children().any(func(node): return node.get_meta("inline_term","")=="poison"),"poison icon on face")
+				root.add_child(boosted)
+				var poison_label := "Яд 5" if lang=="ru" else "Poison 5"
+				check(boosted.get_children().any(func(node): return node is Label and node.text==poison_label),"poison value visible after layout")
+				check(boosted.find_children("*","TextureRect",true,false).filter(func(node): return node.get_meta("inline_term","")=="poison").size()==1,"only one poison icon")
 				check(boosted.get_children().any(func(node): return node is Label and node.text in ["Железо","Iron"]),"active coating on face")
 				boosted.free()
 			if id == "tr_dead_gut":
@@ -79,7 +83,7 @@ func verify() -> void:
 	if not OS.has_environment("TROPHY_GUIDE_SHOTS"):
 		catalogue()
 	M.d.lang = "ru"
-	var ids := ["yad","silok","stoyka","molitva","bomba","metka","zaplata","igla","dogovor","br_swarm_sting","tr_mora_knot","porcha"]
+	var ids := ["yad","silok","stoyka","molitva","bomba","metka","zaplata","kol","dogovor","br_swarm_sting","tr_mora_knot","porcha"]
 	var column = main._column("res://art/bg/desk.png",0.4,920)
 	column.add_child(U.heading("Карты охотника",32))
 	var grid := GridContainer.new()
@@ -92,7 +96,7 @@ func verify() -> void:
 		var card := Card.new().setup(id,117 if main.portrait else 138)
 		grid.add_child(card)
 	await shot("cards")
-	for id in ["silok","br_swarm_sting","molitva","porcha"]:
+	for id in ["kol","silok","br_swarm_sting","molitva","porcha","tr_mora_knot"]:
 		main._read_card(grid.get_child(ids.find(id)))
 		await shot(id)
 		main._dismiss_modal()

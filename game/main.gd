@@ -19,7 +19,6 @@ const B = preload("res://game/battle.gd")
 const Bot = preload("res://game/bot.gd")
 const CardW = preload("res://game/card.gd")
 const BV = preload("res://game/battle_view.gd")
-const Live = preload("res://game/live.gd")
 const Atmos = preload("res://game/atmos.gd")
 
 var run: R
@@ -120,10 +119,9 @@ func _back() -> void:
 	elif current == _pack and run and not run.order.has("boss"):
 		_show(_trail)
 	elif current == _pro_pack:
-		if _tut.get("practice", false):
-			title()
-		else:
-			_pro_trail()
+		_pro_trail()
+	elif current == _pro_trail:
+		title()
 	elif current == _hub or current == _settings:
 		title()
 	elif current in [_board, _trail, _village, _pack, _road, _fork, _guest, _tale] and run:
@@ -211,12 +209,16 @@ func _show(fn: Callable) -> void:
 	current = fn
 	fn.call()
 
+## Wide story paintings with a separate composition for narrow screens.
+func _scene_art(path: String) -> String:
+	return U.scene_art(path,portrait)
+
 ## A centred column over a background, scrolling if it is long (only the battle must fit without it).
 ## The candle light and the fog lie over it.
 func _column(bg: String, dim := 0.55, maxw := 900.0, light := Vector2(0.1, 0.95)) -> VBoxContainer:
 	_clear()
 	if bg != "":
-		screen.add_child(U.backdrop(bg, dim))
+		screen.add_child(U.backdrop(_scene_art(bg), dim))
 	var reader := Reader.new()
 	screen.add_child(reader)
 	U.full(reader)
@@ -232,7 +234,7 @@ func _column(bg: String, dim := 0.55, maxw := 900.0, light := Vector2(0.1, 0.95)
 	var v := U.vbox(14)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	mc.add_child(v)
-	_atmos(light)
+	_atmos(light,0.25,0.16)
 	return v
 
 func _atmos(light := Vector2(0.1, 0.95), warm := 1.0, fog := 0.8) -> void:
@@ -260,114 +262,33 @@ func _ru() -> bool:
 
 # ---------------------------------------------------------------- painted scenes with places to tap
 
-## Where things stand in the painted backgrounds, in fractions of the picture.
-const SPOTS := {
-	"prikaz": {"hunt": Vector2(0.63, 0.42), "bestiary": Vector2(0.27, 0.58), "rules": Vector2(0.07, 0.36), "ask": Vector2(0.38, 0.22), "settings": Vector2(0.9, 0.27)},
-	"village": {"buyer": Vector2(0.57, 0.40), "healer": Vector2(0.07, 0.44), "shop": Vector2(0.93, 0.46), "tavern": Vector2(0.76, 0.42), "leave": Vector2(0.58, 0.84)},
-	"village_forest": {"buyer": Vector2(0.33, 0.50), "healer": Vector2(0.12, 0.58), "shop": Vector2(0.56, 0.56), "tavern": Vector2(0.82, 0.52), "leave": Vector2(0.52, 0.86)},
-	"village_manor": {"buyer": Vector2(0.54, 0.30), "healer": Vector2(0.30, 0.60), "shop": Vector2(0.46, 0.50), "tavern": Vector2(0.68, 0.60), "leave": Vector2(0.50, 0.88)},
-}
-
-## A picture covering the area, positioned so that `focus` stays in view as well as it can.
-func _cover(tex_size: Vector2, area: Vector2, focus: Vector2) -> Rect2:
-	var sc := maxf(area.x / tex_size.x, area.y / tex_size.y)
-	var sz := tex_size * sc
-	var pos := area / 2 - focus * sz
-	pos.x = clampf(pos.x, area.x - sz.x, 0)
-	pos.y = clampf(pos.y, area.y - sz.y, 0)
-	return Rect2(pos, sz)
-
-## A painted scene; spots: [[fraction, label, callable, main?], ...]. Returns the picture's rect.
-func _scene(bg: String, focus: Vector2, spots: Array, dim := 0.0) -> Rect2:
-	_clear()
-	U.ambience("wind")
-	var t := U.tex(bg)
-	var r := _cover(t.get_size() if t else Vector2(1536, 1024), size, focus)
-	var pic := TextureRect.new()
-	pic.texture = t
-	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	pic.stretch_mode = TextureRect.STRETCH_SCALE
-	pic.position = r.position
-	pic.size = r.size
-	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	screen.add_child(pic)
-	if dim > 0:
-		var c := ColorRect.new()
-		c.color = Color(0.02, 0.03, 0.03, dim)
-		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		U.full(c)
-		screen.add_child(c)
-	var smoke := Live.new()
-	U.full(smoke)
-	smoke.setup("village")
-	screen.add_child(smoke)
-	_atmos(Vector2(0.5, 1.15), 0.6, 0.9)
-	var placed: Array = []
-	for sp in spots:
-		var at: Vector2 = r.position + (sp[0] as Vector2) * r.size
-		at.x = clampf(at.x, 60, size.x - 60)
-		for q in placed:
-			if absf(at.x-q.x) < 110 and absf(at.y-q.y) < 125:
-				at.y = q.y + 128
-		placed.append(at)
-		_spot(at, sp[1], sp[2], sp.size() > 3 and sp[3])
-	return r
-
-## A village landmark with a brass-rimmed pictogram and a caption.
-func _spot(at: Vector2, label: String, cb: Callable, main := false) -> void:
-	var d := 58.0 if main else 42.0
-	var root := Control.new()
-	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	screen.add_child(root)
-	var glow := Panel.new()
-	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	glow.size = Vector2.ONE * (d+9)
-	var ring := StyleBoxFlat.new()
-	ring.bg_color = Color("101b1af5")
-	ring.border_color = U.GOLD if main else Color("ad9263")
-	ring.set_border_width_all(2)
-	ring.set_corner_radius_all(40)
-	ring.shadow_color = Color("00000096")
-	ring.shadow_size = 8
-	glow.add_theme_stylebox_override("panel", ring)
-	root.add_child(glow)
-	var seal := TextureButton.new()
-	var images := {T.t("buyer"): "silver", T.t("healer"): "herbs", T.t("shop"): "bag", T.t("tavern"): "candle"}
-	seal.texture_normal = U.icon(images.get(label, "seal"))
-	seal.ignore_texture_size = true
-	seal.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
-	seal.size = Vector2(d, d)
-	seal.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	seal.pressed.connect(cb)
-	root.add_child(seal)
-	var b := Button.new()
-	b.text = label
-	if M.d.explain and not main:
-		var actions := {T.t("shop"):["Купить","Buy"],T.t("buyer"):["Продать","Sell"],T.t("healer"):["Лечиться","Heal"],T.t("tavern"):["Слухи","Rumours"]}
-		if actions.has(label):
-			b.text += "\n" + actions[label][0 if _ru() else 1]
-	b.add_theme_font_override("font", U.font("title"))
-	b.add_theme_font_size_override("font_size", 22 if main else 18)
-	b.add_theme_color_override("font_color", U.BONE)
-	b.add_theme_color_override("font_hover_color", Color(1, 0.85, 0.6))
-	for st in ["normal", "hover", "pressed"]:
-		b.add_theme_stylebox_override(st, U.tag_style(st == "hover"))
-	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	b.focus_mode = Control.FOCUS_NONE
-	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	b.pressed.connect(cb)
-	root.add_child(b)
-	b.reset_size()
-	var bw := b.size.x
-	var cx := clampf(at.x, maxf(d / 2, bw / 2) + 6, size.x - maxf(d / 2, bw / 2) - 6)
-	var cy := clampf(at.y, d / 2 + 50, size.y - d / 2 - b.size.y - 10)
-	seal.position = Vector2(cx - d / 2, cy - d / 2)
-	glow.position = Vector2(cx, cy) - glow.size / 2
-	b.position = Vector2(cx - bw / 2, cy + d / 2 + 1)
-	glow.pivot_offset = glow.size / 2
-	var tw := glow.create_tween().set_loops()
-	tw.tween_property(glow, "scale", Vector2(1.04, 1.04), 1.1).set_trans(Tween.TRANS_SINE)
-	tw.tween_property(glow, "scale", Vector2.ONE, 1.1).set_trans(Tween.TRANS_SINE)
+func _village_spot(at: Vector2, key: String, action: String, glyph: String, cb: Callable) -> void:
+	var copy := T.t(key)
+	if M.d.explain:
+		copy += "\n" + action
+	var button := U.button(copy, cb, 17 if M.d.explain else 19)
+	button.icon = U.ornament(glyph)
+	button.add_theme_constant_override("icon_max_width", 23)
+	button.add_theme_constant_override("h_separation", 6)
+	screen.add_child(button)
+	button.reset_size()
+	var center := at * size
+	var half := button.size / 2
+	button.position = center.clamp(half + Vector2(9,110), size - half - Vector2(9,126)) - half
+	var pin := ColorRect.new()
+	pin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pin.color = Color("efbd80")
+	pin.size = Vector2(11,11)
+	pin.pivot_offset = pin.size / 2
+	pin.position = Vector2(half.x,1) - pin.pivot_offset
+	pin.rotation = PI/4
+	button.add_child(pin)
+	var inner := ColorRect.new()
+	inner.size = Vector2(7,7)
+	inner.position = Vector2(2,2)
+	inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inner.color = U.RUST
+	pin.add_child(inner)
 
 var _modal_root: Control
 var _modal_redraw := Callable()
@@ -490,16 +411,15 @@ func _title() -> void:
 	_settings_from_hub = false
 	_clear()
 	U.ambience("wind")
-	screen.add_child(U.backdrop("res://art/bg/cover.png" if portrait else "res://art/bg/sc_road.jpg", 0.0))
+	var art := "title-art" if portrait else "title-wide"
+	screen.add_child(U.backdrop("res://art/amber/%s.png" % art))
+	var saved_run: bool = not M.d.get("run", {}).is_empty()
+	var shade_start := 0.48 if saved_run else 0.67
+	U.wash(screen, PackedColorArray([Color("ffe5b300"),Color("31161500"),Color("1c0c0af9")]), PackedFloat32Array([0,shade_start,1]))
 	if not portrait:
-		U.fade(screen, true)
-	var light := Live.new()
-	U.full(light)
-	light.setup("cover" if portrait else "sc_road")
-	screen.add_child(light)
-	_atmos(Vector2(0.61, 0.64 if portrait else 0.18), 0.75, 0.8)
-	var mw := minf(size.x - 64, 352)
-	var cx := maxf(mw/2+12,size.x * (0.5 if portrait else 0.28))
+		U.wash(screen,PackedColorArray([Color("201110ce"),Color("26111000")]),PackedFloat32Array([0,0.68]),true)
+	var mw := minf(size.x - 42, 356)
+	var cx := maxf(mw/2+12,size.x * (0.5 if portrait else 0.265))
 	var menu := U.vbox(9)
 	screen.add_child(menu)
 	menu.custom_minimum_size.x = mw
@@ -513,7 +433,10 @@ func _title() -> void:
 			menu.add_child(U.hand("%s  ·  %s%s" % [T.nm(D.classes[cls]), where, str(int(saved.get("hp",0)))+" / "+str(int(saved.get("max_hp", D.classes[cls].hp)))],18,U.GOLD,HORIZONTAL_ALIGNMENT_CENTER,false))
 		menu.add_child(U.button("Новый забег" if _ru() else "New run", _begin, 22))
 	else:
-		menu.add_child(U.seal_button(T.t("begin"), _begin, 24))
+		var start := U.seal_button(T.t("begin"), _begin, 26)
+		if _ru():
+			start.add_theme_font_override("font", U.font("cover"))
+		menu.add_child(start)
 	if not M.d.prologue:
 		menu.add_child(U.link(T.t("skip"), func():
 			M.d.prologue = true
@@ -522,28 +445,46 @@ func _title() -> void:
 	var links := U.hbox(4)
 	menu.add_child(links)
 	links.add_child(U.link("Обучение" if _ru() else "Tutorial", func():
-		_tut = {"practice": true}
-		_pro_pack(), 18))
+		_tut = {"practice": M.d.prologue}
+		_pro_trail(), 18))
 	links.add_child(U.link(T.t("rules"), func():
 		_rule_menu = false
 		_from_contents = false
 		_rule_from_title = true
 		_show(_rules), 20))
 	links.add_child(U.link(T.t("settings"), func(): _show(_settings), 20))
+	for i in links.get_child_count():
+		var link: Button = links.get_child(i)
+		link.icon = U.ornament(["learn","book","gear"][i])
+		link.add_theme_font_size_override("font_size", 17)
+		link.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		link.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+		link.add_theme_constant_override("icon_max_width", 23)
+		link.add_theme_color_override("font_color", U.BONE)
 	menu.reset_size()
 	menu.position = Vector2(cx - mw/2, size.y - menu.size.y - size.y * 0.032)
-	var head := U.vbox(0)
+	var head := U.vbox(-3)
 	head.custom_minimum_size.x = mw
 	screen.add_child(head)
-	var logo := U.title(T.t("title").to_upper(), 67 if portrait else 76)
-	logo.add_theme_font_override("font", U.font("display"))
+	var ink := Color("421e18") if portrait else U.BONE
+	var crest := U.image("res://art/amber/antlers.svg",Vector2(0,clampf(size.y*0.055,26,54)))
+	if not portrait:
+		crest.modulate = Color(3.2,5.0,5.2)
+	head.add_child(crest)
+	var fs := mini(85,roundi(size.y*0.103))
+	var face := U.font("cover" if _ru() else "display")
+	var word: String = T.t("title").to_upper()
+	while face.get_string_size(word, HORIZONTAL_ALIGNMENT_CENTER,-1,fs).x > mw:
+		fs -= 1
+	var logo := U.title(word, fs, ink)
+	logo.add_theme_font_override("font", face)
 	head.add_child(logo)
-	head.add_child(U.divider(260))
-	var region := U.title("БОЛОТНАЯ ВОЛОСТЬ" if _ru() else "THE MARSH DISTRICT", 13, U.GOLD)
+	head.add_child(U.divider(218,not portrait))
+	var region := U.title("БОЛОТНАЯ ВОЛОСТЬ" if _ru() else "THE MARSH DISTRICT", 14, ink)
 	region.add_theme_font_override("font", U.font("display"))
 	head.add_child(region)
 	head.reset_size()
-	head.position = Vector2(cx-head.size.x/2, maxf(6, size.y * 0.11 - head.size.y / 2) if portrait else (menu.position.y-head.size.y)*0.48)
+	head.position = Vector2(cx - head.size.x/2, maxf(4, size.y * (0.132 if portrait else 0.214) - head.size.y/2))
 
 func _begin() -> void:
 	if M.d.prologue:
@@ -572,11 +513,16 @@ func _settings() -> void:
 		M.d.explain = true
 		M.save()
 		prologue(), 22))
-	v.add_child(U.title("Громкость" if _ru() else "Volume",21,U.GOLD))
+	var sound_panel := U.shade()
+	sound_panel.add_theme_stylebox_override("panel", U.Binding.new("tag","normal",Vector4(23,21,23,21)))
+	var sound := U.vbox(6)
+	sound_panel.add_child(sound)
+	v.add_child(sound_panel)
+	sound.add_child(U.title("Громкость" if _ru() else "Volume",21,U.GOLD))
 	for it in [["vol_sfx", "Звуки" if _ru() else "Sounds"], ["vol_amb", "Ветер и тишина" if _ru() else "Wind and silence"]]:
 		var row := U.hbox(12)
 		var l := U.title(it[1], 20, U.BONE, HORIZONTAL_ALIGNMENT_LEFT)
-		l.custom_minimum_size.x = 170
+		l.custom_minimum_size.x = 150
 		row.add_child(l)
 		var sl := HSlider.new()
 		sl.min_value = 0
@@ -585,7 +531,7 @@ func _settings() -> void:
 		sl.value = float(M.d.get(it[0], 0.8))
 		sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		sl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		sl.custom_minimum_size.y = 42
+		sl.custom_minimum_size.y = 48
 		for style in ["slider","grabber_area","grabber_area_highlight"]:
 			var rail := StyleBoxFlat.new()
 			rail.bg_color = Color("574535") if style == "slider" else U.GOLD
@@ -602,17 +548,17 @@ func _settings() -> void:
 				snd.apply_volumes()
 				snd.play("drip" if key == "vol_amb" else "pick"))
 		row.add_child(sl)
-		var amount := U.title("%d" % roundi(sl.value*100),18,U.GOLD)
-		amount.custom_minimum_size.x = 38
+		var amount := U.title("%d%%" % roundi(sl.value*100),18,U.GOLD)
+		amount.custom_minimum_size.x = 48
 		amount.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		sl.value_changed.connect(func(x): amount.text = str(roundi(x*100)))
+		sl.value_changed.connect(func(x): amount.text = "%d%%" % roundi(x*100))
 		row.add_child(amount)
-		v.add_child(row)
+		sound.add_child(row)
 	v.add_child(U.seal_button(T.t("back"), hub if _settings_from_hub else title, 22))
 
 # ---------------------------------------------------------------- story sheets
 
-## Gouache sheets with one to three lines, one living element, skipped by a tap.
+## Illustrated story with a slow camera move, skipped by a tap.
 func story(sheets: Array, then: Callable) -> void:
 	var queue := sheets.duplicate()
 	var step := func(self_ref):
@@ -630,18 +576,16 @@ func story(sheets: Array, then: Callable) -> void:
 		var art := "res://art/bg/%s.png" % s[0]
 		if not ResourceLoader.exists(art):
 			art = "res://art/bg/%s.jpg" % s[0]
-		var bd := U.backdrop(art, 0.0)
+		if portrait:
+			screen.add_child(U.backdrop(_scene_art("res://art/amber/table.png"),0.32))
+		var bd := U.backdrop(_scene_art(art), 0.0)
 		screen.add_child(bd)
 		# the picture breathes: a very slow push in
 		var pic: Control = bd.get_child(0)
 		pic.pivot_offset = size / 2
 		pic.scale = Vector2(1.0, 1.0)
 		pic.create_tween().tween_property(pic, "scale", Vector2(1.06, 1.06), 14.0).set_trans(Tween.TRANS_SINE)
-		var live = Live.new()
-		U.full(live)
-		live.setup(s[0])
-		screen.add_child(live)
-		_atmos(Vector2(0.5, 1.2), 0.35, 0.6)
+		_atmos(Vector2(0.5, 1.2), 0.08, 0.16)
 		var tap := Button.new()
 		tap.flat = true
 		U.full(tap)
@@ -664,6 +608,10 @@ func story(sheets: Array, then: Callable) -> void:
 		pan.custom_minimum_size = Vector2(w, 0)
 		pan.reset_size()
 		pan.position = Vector2((size.x - w) / 2, size.y - pan.size.y - 14)
+		if portrait:
+			# Frame the illustration in the space above the text.
+			bd.offset_bottom = -maxf(0,pan.size.y-32)
+			pic.pivot_offset = bd.size/2
 		pan.modulate.a = 0
 		pan.create_tween().tween_property(pan, "modulate:a", 1.0, 0.2)
 	step.call(step)
@@ -674,9 +622,9 @@ func _sheet(key: String) -> Array:
 # ---------------------------------------------------------------- prologue: the warrant
 
 func prologue() -> void:
-	_tut = {}
+	_tut = {"practice": M.d.prologue}
 	var road: Array = D.story.prologue.road
-	var opening := ["sc_uezd","Охотник Игнат пропал в Мокром. Приказ послал вас по его следу. На околице возница протягивает вам сумку.","The hunter Ignat vanished in Mokroe. The Prikaz sent you after him. At the village edge, the driver hands you a satchel."]
+	var opening := ["sc_uezd","Охотник Игнат пропал в Мокром. Приказ послал вас по его следу. До деревни осталась одна верста.","The hunter Ignat vanished in Mokroe. The Prikaz sent you after him. The village is a mile away."]
 	story([opening,road[5]],_pro_trail)
 
 func _pro_trail() -> void:
@@ -697,7 +645,7 @@ func _pro_trail() -> void:
 			v.add_child(U.label(T.nm(c),19,U.INK))
 			v.add_child(U.divider(182,false))
 			if not _tut.has("guess"):
-				v.add_child(U.hand("Кто вышел из воды? Угадайте и получите +1 силу на первый ход." if _ru() else "What crawled out of the water? Guess right for +1 power on turn one.",19,U.RUST))
+				v.add_child(U.hand("Кто оставил следы? За верный ответ получите +1 силы на первый ход." if _ru() else "Whose tracks are these? Guess right for +1 power on turn one.",19,U.RUST))
 				var row := U.hbox(6)
 				for fam in ["witch","drowned"]:
 					var guess := U.button(T.nm(D.families[fam]),func():
@@ -717,23 +665,20 @@ func _pro_trail() -> void:
 	_map_screen(places, func(pid):
 		if pid == "well" and not found:
 			_tut.found = true
-			M.rule("trail", T.nm(place))
-			_pro_trail(), info, U.seal_button(T.t("to_pack"), _pro_pack, 22) if found else null, false)
+			if not _tut.get("practice",false):
+				M.rule("trail", T.nm(place))
+			_pro_trail(), info, U.seal_button(T.t("to_pack"), _pro_pack, 22) if _tut.has("guess") else null, false)
 
 func _pro_pack() -> void:
 	current = _pro_pack
-	var v := _column("res://art/bg/desk.png", 0.35, 960)
-	v.add_child(U.title(("Урок 1 · Сборы" if _ru() else "Lesson 1 · Packing") if _tut.get("practice",false) else T.t("pack"), 30))
+	var v := _column("res://art/amber/table.png", 0.50, 960)
+	v.add_child(U.title("2/7 · Сборы" if _ru() else "2/7 · Packing", 30))
 	v.add_theme_constant_override("separation", 9)
 	var bag := ["udar", "udar", "udar", "tesak", "tesak", "uklon", "uklon", "uklon", "krug"]
 	var has_salt: bool = _tut.get("salt", false)
-	var ready := T.haul_tip()
-	if not _tut.get("practice",false) and not M.d.prologue:
-		ready += (" Победа с обоими трофеями принесёт ещё %d монет." if _ru() else " Win with both trophies for %d extra silver.") % R.FULL_PAY
-	var task := "В сумке Игната осталось три места. Возьмите соль против утопленника." if _ru() else "Three spaces left in Ignat’s bag. Pack salt against the drowned."
-	if _tut.get("practice", false):
-		task = "Утопленник боится соли. Добавьте её в сумку, чтобы усилить удар." if _ru() else "A drowned one fears salt. Pack salt for extra damage."
-	_sheet_note(v, ready if has_salt else task, 20)
+	var ready := "В начале хода берёте 5 карт. Удерживайте карту, чтобы прочесть описание. У пруда вода ослабляет защиту." if _ru() else "Draw 5 cards each turn. Hold a card to read it. At the pond, water weakens guard."
+	var task := "В сумке 12 мест. Чем больше копий карты, тем чаще она попадает в руку. Возьмите соль против утопленника." if _ru() else "Your bag holds 12 cards. More copies make a card easier to draw. Pack salt against the drowned."
+	_sheet_note(v, ready if has_salt else task, 19, true)
 	v.add_child(_zone_head("satchel", "%s %d/12" % [T.t("bag"), bag.size() + (3 if has_salt else 0)]))
 	var row := GridContainer.new()
 	row.columns = (3 if has_salt else 2) if portrait else 5
@@ -742,7 +687,7 @@ func _pro_pack() -> void:
 	var available := minf(size.x, 960) - 60.0 - 8.0 * (row.columns - 1)
 	var width := minf(clampf((size.y - 410)/2.8, 84, 108), floorf(available / row.columns))
 	if not portrait:
-		width = minf(width, 80.0)
+		width = minf(floorf(available / row.columns), 120.0)
 	row.add_theme_constant_override("h_separation", 8)
 	row.add_theme_constant_override("v_separation", 8)
 	var packed_ids := bag + (["sol", "sol", "sol"] if has_salt else [])
@@ -750,6 +695,7 @@ func _pro_pack() -> void:
 		var packed := CardW.new().setup(id, width)
 		packed.show_stack(packed_ids.count(id), id == "sol")
 		packed.draggable = false
+		packed.picked.connect(_read_card)
 		packed.inspected.connect(_read_card)
 		row.add_child(packed)
 	v.add_child(row)
@@ -761,10 +707,12 @@ func _pro_pack() -> void:
 		c.inspected.connect(_read_card)
 		c.picked.connect(func(_c):
 			_tut.salt = true
-			M.rule("pack", T.card_name("sol"))
+			if not _tut.get("practice",false):
+				M.rule("pack", T.card_name("sol"))
 			_pro_pack())
 		salt_row.add_child(c)
-		var hint := U.hand("← Нажмите на соль, чтобы добавить три карты." if _ru() else "← Tap the salt to add three cards.", 22, U.GOLD)
+		c.set_state(true,true)
+		var hint := U.hand("← Нажмите «Соль». В сумку попадут три копии." if _ru() else "← Tap Salt to pack three copies.", 21, U.GOLD)
 		hint.custom_minimum_size.x = 225
 		hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -777,51 +725,52 @@ func _pro_fight(bag: Array) -> void:
 	var arms := D.make_part("drowned", "arms", {"hp": 12, "max": 12})
 	var lungs := D.make_part("drowned", "lungs", {"hp": 10, "max": 10})
 	var m := {"body": D.make_body("drowned", "young", {"hp": 34, "max": 34}), "parts": [arms, lungs]}
-	M.know_weak("drowned")
+	if not _tut.get("practice",false):
+		M.know_weak("drowned")
 	var b := B.new()
 	var bonus := int(_tut.get("guess","") == "drowned")
 	b.setup({"cls": "", "hp": 30, "monster": m, "bag": bag, "place": "pond", "seed": 11, "draw": ["sol", "udar", "uklon", "sol", "krug"], "time": 0,
 		"contract": true, "hunt_fx": {"power_first":bonus}})
 	_battle_screen(b, {"place": "pond", "tutorial": true, "practice": _tut.get("practice",false)}, func(res):
-		if res == "lose":
+		if res == "lose" or b.trophies.is_empty():
 			_pro_fight(bag)
-			return
-		if _tut.get("practice", false):
-			title()
-			return
-		if b.trophies.is_empty():
-			story([["sc_buyer","Скупщик заглянул в пустую сумку. «В следующий раз забери хоть одну часть, пока зверь жив».","The Buyer peers into the empty bag. “Next time take a part while the beast still lives.”"]], _pro_report)
 			return
 		_tut.trophy = b.trophies[0]
 		_tut.full = b.full_haul() and res == "win"
+		_tut.turns = b.turn
+		if _tut.get("practice",false):
+			_pro_buyer()
+			return
 		story([D.story.prologue.buyer], _pro_buyer))
 
 func _pro_buyer() -> void:
 	current = _pro_buyer
-	if not M.d.prologue:
-		M.d.first_bonus = R.FULL_PAY if _tut.get("full",false) else 0
-	_buyer_scene(_tut.trophy, func():
-		if M.d.prologue:
-			_pro_report()
-			return
+	_buyer_scene(_tut.trophy, _pro_choice.bind(true), _pro_choice.bind(false))
+
+func _pro_choice(sell: bool) -> void:
+	_tut.sold = sell
+	if _tut.get("practice",false) or M.d.prologue:
+		_pro_recap()
+		return
+	# Commit the offer and completion together so a restart cannot award it twice.
+	M.d.first_bonus = R.FULL_PAY if _tut.full else 0
+	M.d.first_offer = "sold" if sell else "kept"
+	if sell:
 		M.d.sold.append(_tut.trophy)
-		M.d.sold_total = 1
+		M.d.sold_total += 1
 		M.d.ever_sold = true
-		M.d.first_offer = "sold"
-		M.save()
-		story([[ "sc_buyer", T.L(D.story.prologue.buyer_sold), T.L(D.story.prologue.buyer_sold)]], _pro_report), func():
-		if M.d.prologue:
-			_pro_report()
-			return
-		M.d.first_offer = "kept"
+	else:
 		M.d.kept_trophy = _tut.trophy
-		M.save()
-		story([[ "sc_buyer", T.L(D.story.prologue.buyer_kept), T.L(D.story.prologue.buyer_kept)]], _pro_report))
+	M.d.prologue = true
+	M.save()
+	var reply := T.L(D.story.prologue.buyer_sold if sell else D.story.prologue.buyer_kept)
+	story([["sc_buyer",reply,reply]], _pro_report)
+
 
 ## The Buyer on his porch, the trophy on its tag, two answers.
 func _buyer_scene(t: Array, sell: Callable, keep: Callable) -> void:
 	_clear()
-	screen.add_child(U.backdrop("res://art/bg/sc_buyer.jpg", 0.1))
+	screen.add_child(U.backdrop(_scene_art("res://art/bg/sc_buyer.jpg"), 0.1))
 	_atmos(Vector2(0.5, 1.2), 0.5, 0.5)
 	var pname := T.nm(D.part_def(t[0], t[1]))
 	var w := minf(size.x - 24, 640)
@@ -833,13 +782,15 @@ func _buyer_scene(t: Array, sell: Callable, keep: Callable) -> void:
 	var col := U.vbox(7)
 	col.custom_minimum_size.x = w-68
 	reader.scroll.add_child(col)
-	col.add_child(U.title(T.t("buyer"), 29, U.INK))
+	col.add_child(U.title("7/7 · " + T.t("buyer"), 27, U.INK))
 	col.add_child(U.divider(160,false))
 	_fact(col,"",pname,T.nm(D.families[t[0]]),U.TEAL,Leaf.part_art(t[0],t[1])[0])
 	if _tut.get("full",false) and not M.d.prologue:
 		col.add_child(U.hand(("Оба трофея! Приказ добавит %d монет к первой вылазке." if _ru() else "Both trophies! Start your first run with %d extra silver.") % R.FULL_PAY,18,U.TEAL,HORIZONTAL_ALIGNMENT_CENTER))
-	var say := U.hand("«Прекрасная работа. Дам двадцать, вдвое дороже обычного»." if _ru() else "“Fine work. Twenty, twice the usual price.”", 23, U.INK, HORIZONTAL_ALIGNMENT_CENTER)
+	var say := U.hand("Продайте за 20 монет или оставьте, чтобы в деревне превратить трофей в карту." if _ru() else "Sell for 20 coins or keep the trophy to turn it into a card in the village.", 21, U.INK, HORIZONTAL_ALIGNMENT_CENTER)
 	col.add_child(say)
+	if _tut.get("practice",false):
+		col.add_child(U.hand("Тренировка · Выбор не сохранится" if _ru() else "Practice · Choice will not be saved",18,U.RUST,HORIZONTAL_ALIGNMENT_CENTER))
 	_fact(col,"brand_own","Ваше клеймо" if _ru() else "Your brand",_sale_warning(),U.RUST)
 	var h := U.hbox(12)
 	h.add_child(U.seal_button(T.t("sell") + ("  +20 монет" if _ru() else "  +20 coins"), sell, 18, true))
@@ -855,10 +806,35 @@ func _buyer_scene(t: Array, sell: Callable, keep: Callable) -> void:
 	fit.call()
 
 func _pro_report() -> void:
-	story([D.story.prologue.report], func():
-		M.d.prologue = true
-		M.save()
-		hub())
+	story([D.story.prologue.report], _pro_recap)
+
+func _pro_recap() -> void:
+	current = _pro_recap
+	var v := _column("res://art/bg/prikaz.jpg", 0.62, 630)
+	var practice: bool = _tut.get("practice",false)
+	v.add_child(Panorama.new().setup("pond",148 if portrait else 110,"Обучение пройдено" if _ru() else "Tutorial complete",("Ходов %d" if _ru() else "Turns %d") % _tut.turns))
+	var paper := U.sheet()
+	v.add_child(paper)
+	var col := U.vbox(10)
+	paper.add_child(col)
+	_fact(col,"salt","Слабость" if _ru() else "Weakness","Следы выдали утопленника. Соль нанесла 8 урона вместо 5." if _ru() else "The tracks revealed a drowned one. Salt dealt 8 damage instead of 5.",U.TEAL)
+	var haul := ("Оба трофея" if _ru() else "Both trophies") if _tut.full else ("Первый трофей" if _ru() else "First trophy")
+	_fact(col,"satchel",haul,"Сбейте прочность части до нуля, пока тело живо. Так вы заберёте трофей." if _ru() else "Break a part before the body dies to claim it as a trophy.",U.TEAL)
+	var choice := ("Продано за 20 монет" if _ru() else "Sold for 20 coins") if _tut.sold else ("Трофей оставлен" if _ru() else "Trophy kept")
+	var result := "Тренировка окончена. Награды и выбор не переносятся в забег." if _ru() else "Practice complete. Rewards and choices do not carry over."
+	if not practice:
+		if _tut.sold:
+			result = ("К первой вылазке получите %d монет." if _ru() else "Start your first run with %d extra coins.") % (20 + M.d.first_bonus)
+		else:
+			result = "Трофей будет у вас с начала первой вылазки." if _ru() else "You will start your first run with the trophy."
+			if _tut.full:
+				result += (" За оба трофея ещё %d монет." if _ru() else " Both trophies earn %d extra coins.") % M.d.first_bonus
+	_fact(col,"stat_coins" if _tut.sold else "satchel",choice,result,U.RUST)
+	if practice:
+		v.add_child(U.seal_button("В главное меню" if _ru() else "Title screen",title,21))
+	else:
+		v.add_child(U.seal_button(T.t("to_hub"),hub,21))
+
 
 ## The mentor's first-visit notes for a screen.
 func _tips(key: String) -> void:
@@ -883,16 +859,16 @@ func _hub() -> void:
 		extras.append([("Мастерская" if not M.d.get("endings", []).is_empty() else "Стена трофеев") if _ru() else ("The Workshop" if not M.d.get("endings", []).is_empty() else "Trophy Wall"), func(): _show(_wall)])
 	_clear()
 	U.ambience("wind")
-	var bg := U.backdrop("res://art/bg/prikaz.jpg", 0.06)
+	var bg := U.backdrop(_scene_art("res://art/bg/prikaz.jpg"), 0.03)
 	screen.add_child(bg)
 	var painting: TextureRect = bg.get_child(0)
-	var crop := _cover(painting.texture.get_size(), size, Vector2(0.59,0.46))
+	var crop := U.cover_rect(painting.texture.get_size(),Rect2(Vector2.ZERO,size),Vector2(0.50 if portrait else 0.30,0.46))
 	painting.set_anchors_preset(Control.PRESET_TOP_LEFT)
-	painting.stretch_mode = TextureRect.STRETCH_SCALE
+	painting.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	painting.position = crop.position
 	painting.size = crop.size
 	U.fade(screen, not portrait)
-	_atmos(Vector2(0.30,0.62),0.74,0.38)
+	_atmos(Vector2(0.79,0.66),0.18,0.09)
 	# a new chapter is told once, the first time the hut is entered after it opens
 	var ch := M.chapter()
 	if ch > int(M.d.get("chapter_seen", 1)) and D.story.chapters.has(str(ch)):
@@ -1023,15 +999,25 @@ func _choose_hunter(index: int) -> void:
 	_classes()
 
 func _classes() -> void:
-	var v := _column("res://art/bg/prikaz.jpg", 0.55, 750)
+	var wide := not portrait and size.x >= 870
+	var short_phone := portrait and size.y < 850
+	var v := _column("res://art/bg/prikaz.jpg", 0.55, 840 if wide else 750)
 	v.add_theme_constant_override("separation",6)
-	_h1(v, T.t("choose_class"))
+	var header := U.hbox(18) if wide else U.vbox(6)
+	header.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_child(header)
+	if wide or short_phone:
+		v.get_parent().add_theme_constant_override("margin_top",10)
+		v.get_parent().add_theme_constant_override("margin_bottom",12)
+		header.add_child(U.title(T.t("choose_class"),32))
+	else:
+		_h1(header, T.t("choose_class"))
 	# "Глухие годы": the difficulty, as a row of wax seals
 	var ymax := int(M.d.get("years", 0))
 	if ymax > 0:
 		_years = mini(_years, ymax)
 		var difficulty := ("Глухие годы · %d   ›" if _ru() else "Silent years · %d   ›") % _years
-		v.add_child(U.button(difficulty,func(): _difficulty(ymax),18))
+		header.add_child(U.button(difficulty,func(): _difficulty(ymax),18))
 	var open: Array = M.classes_open()
 	var all := D.classes.keys()
 	_class_index = clampi(_class_index, 0, all.size() - 1)
@@ -1057,16 +1043,18 @@ func _classes() -> void:
 		frame.add_child(thumb)
 		_info_tap(frame,_choose_hunter.bind(i))
 	v.add_child(_hunter_sheet(all[_class_index],open))
+	var footer := U.hbox(10) if wide or short_phone else U.vbox(6)
+	v.add_child(footer)
 	if int(M.d.runs) > 0:
 		var today := Time.get_date_string_from_system()
 		var best := int(M.d.get("daily", {}).get(today, 0))
-		v.add_child(U.button(("Охота дня  ·  Рекорд %d" if _ru() else "Daily hunt  ·  Best %d") % best,func():
+		footer.add_child(U.button(("Охота дня  ·  Рекорд %d" if _ru() else "Daily hunt  ·  Best %d") % best,func():
 			_modal("Охота дня" if _ru() else "Daily hunt",func(col):
 				col.add_child(Panorama.new().setup("sc_uezd",112,("Рекорд дня · %d" if _ru() else "Daily best · %d") % best,today))
 				_fact(col,"stat_sight","Общие условия" if _ru() else "Shared challenge","Сегодня у всех охотников один класс, одни земли и один зверь." if _ru() else "All hunters share the same class, lands and beast today.")
 				_fact(col,"stat_ink","Без уроков" if _ru() else "No lessons","Уроки из тетради Игната здесь не действуют." if _ru() else "Ignat’s lessons do not apply here.",U.RUST)
-				col.add_child(U.seal_button(T.t("hunt"),_start_daily,19))),18))
-	v.add_child(U.button(T.t("back"), hub, 18))
+				col.add_child(U.seal_button(T.t("hunt"),_start_daily,19))),18,true))
+	footer.add_child(U.button(T.t("back"), hub, 18,true))
 
 func _hunter_sheet(id: String, unlocked: Array) -> PanelContainer:
 	var hunter: Dictionary = D.classes[id]
@@ -1079,7 +1067,9 @@ func _hunter_sheet(id: String, unlocked: Array) -> PanelContainer:
 	profile.alignment = BoxContainer.ALIGNMENT_CENTER
 	layout.add_child(profile)
 	var path := "res://art/hunters/%s.png" % id
-	var edge := clampf(size.y * 0.19,130,166) if portrait else 201.0
+	var edge := clampf(size.y * 0.19,130,166) if portrait else clampf(size.y*0.24,144,201)
+	if portrait and size.y < 850:
+		edge = 118
 	var pic := U.image(path,Vector2.ONE * edge)
 	profile.add_child(pic)
 	_info_tap(pic,_enlarge_portrait.bind(T.nm(hunter),path))
@@ -1297,7 +1287,12 @@ func _counter(key: String, value: String, color: Color, fs := 20, custom := Call
 	g.set_meta("term",key)
 	g.accessibility_name = TERMS[key][0 if _ru() else 1]+" "+value
 	var glyph: String = TERM_ICONS.get(key,"stat_"+key)
-	g.add_child(U.icon_rect(glyph,clampi(fs+9,24,34)))
+	var symbol := U.icon_rect(glyph,clampi(fs+9,24,34))
+	if custom.is_valid():
+		var glyphs := {"hp":"heart","coins":"coin","loot":"trophy","deck":"deck","charm":"charm"}
+		if glyphs.has(key):
+			symbol.texture = U.ornament(glyphs[key])
+	g.add_child(symbol)
 	var number := U.title(value,fs,color)
 	number.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	g.add_child(number)
@@ -1326,7 +1321,7 @@ func _top_bar(v: Control) -> void:
 			["loot", str(run.trophies.size()), U.BONE], ["deck", str(run.arsenal.size()), U.BONE], ["charm", str(run.charms.size()), Color("bde6c8")]]:
 		var g := _counter(it[0],it[1],it[2],18,_resource_info.bind(it[0],it[1]))
 		g.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		g.custom_minimum_size.y = 38
+		g.custom_minimum_size.y = 44
 		h.add_child(g)
 	v.add_child(pan)
 
@@ -1555,13 +1550,16 @@ func _risk_word(r: int) -> String:
 	return RISK_WORDS[clampi(r,0,2)][0 if _ru() else 1]
 
 ## One to three small blood marks: how dangerous a job is, readable at a glance on a tab.
-func _risk_marks(r: int, _color: Color) -> Control:
+func _risk_marks(r: int, color: Color) -> Control:
 	var row := U.hbox(1)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.tooltip_text = _risk_word(r)
 	for k in 3:
 		var drop := U.icon_rect("blood",15)
-		drop.modulate = Color(1,1,1,1.0 if k <= clampi(r,0,2) else 0.25)
+		if color == U.BONE:
+			drop.modulate = Color(1.8,2.4,2.3)
+		if k > clampi(r,0,2):
+			drop.modulate.a = 0.25
 		drop.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(drop)
 	return row
@@ -1571,7 +1569,11 @@ func _order_tabs(v: Control) -> void:
 		_order_index = posmod(_order_index + step,run.orders.size())
 		U.sfx("page")
 		_board()
-	var tabs := U.hbox(5)
+	# Four full price/risk groups exceed a phone row, even at minimum width.
+	var tabs := GridContainer.new()
+	tabs.columns = 2 if portrait and run.orders.size() >= 4 else run.orders.size()
+	tabs.add_theme_constant_override("h_separation",5)
+	tabs.add_theme_constant_override("v_separation",4)
 	tabs.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	v.add_child(tabs)
 	for i in run.orders.size():
@@ -1579,14 +1581,14 @@ func _order_tabs(v: Control) -> void:
 		var selected := i == _order_index
 		var tab := U.shade()
 		tab.add_theme_stylebox_override("panel", U.Binding.new("primary" if selected else "button","normal",Vector4(9,7,9,7)))
-		tab.custom_minimum_size.x = minf(160,(size.x-44)/run.orders.size())
+		tab.custom_minimum_size.x = minf(184,floorf((size.x-46)/tabs.columns))
 		var labels := U.vbox(0)
 		tab.add_child(labels)
 		var kind := _order_kind(o)
 		var same := run.orders.filter(func(other): return _order_kind(other)==kind)
 		if same.size()>1 and same.filter(func(other): return int(other.get("risk",1))==int(o.get("risk",1))).size()>1:
 			kind += " "+str(i+1)
-		var title := U.title(kind,16 if run.orders.size()==4 else 17,U.BONE)
+		var title := U.title(kind,18,U.BONE)
 		while title.get_minimum_size().x > tab.custom_minimum_size.x-18 and title.get_theme_font_size("font_size")>13:
 			title.add_theme_font_size_override("font_size",title.get_theme_font_size("font_size")-1)
 		labels.add_child(title)
@@ -1678,7 +1680,7 @@ func _board() -> void:
 		var tip: String = RISK_TIPS[clampi(risk,0,2)][0 if _ru() else 1]
 		# On the wide sheet the left column hugs the torn edge: the tip goes under the place rule instead.
 		if tip != "" and not split:
-			left.add_child(U.hand(tip,16,U.INK_SOFT,HORIZONTAL_ALIGNMENT_CENTER))
+			left.add_child(U.hand(tip,18,U.INK,HORIZONTAL_ALIGNMENT_CENTER))
 		if o.has("rival"):
 			var rival: Dictionary = D.rivals[o.rival]
 			var notice := U.hbox(9)
@@ -1706,7 +1708,7 @@ func _board() -> void:
 		col.add_child(U.divider(160,false))
 		col.add_child(U.label(place.get("rule_"+M.lang(),""),17,U.INK,HORIZONTAL_ALIGNMENT_CENTER))
 		if tip != "" and split:
-			col.add_child(U.hand(tip,16,U.INK_SOFT,HORIZONTAL_ALIGNMENT_CENTER))
+			col.add_child(U.hand(tip,18,U.INK,HORIZONTAL_ALIGNMENT_CENTER))
 		var payout := ("Полный сбор  +%d монет  ›" if _ru() else "Full haul  +%d coins  ›") % R.FULL_PAY
 		if o.has("omen"):
 			payout = ("Проклятие · " if _ru() else "Curse · ")+T.omen_name(o.omen)+"  ›"
@@ -1714,8 +1716,9 @@ func _board() -> void:
 			payout = ("Редкий трофей · " if _ru() else "Rare trophy · ")+T.nm(D.relics[o.relic])+"  ›"
 		elif o.has("prize"):
 			payout = ("Полный сбор  +%d монет и оберег  ›" if _ru() else "Full haul  +%d coins and a charm  ›") % R.FULL_PAY
-		var prize := U.hand(payout,18,U.RED if o.has("omen") else U.TEAL,HORIZONTAL_ALIGNMENT_CENTER)
-		prize.custom_minimum_size.y = 36
+		var prize := U.label(payout,18,U.RUST if o.has("omen") else Color("153b36"),HORIZONTAL_ALIGNMENT_CENTER)
+		prize.add_theme_font_override("font",U.font("title"))
+		prize.custom_minimum_size.y = 44
 		prize.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		col.add_child(prize)
 		_info_tap(prize,_order_bonuses.bind(o))
@@ -1768,49 +1771,52 @@ func _clue_meaning(cid: String) -> String:
 # ---------------------------------------------------------------- the map of the district
 
 ## Where each place of the trail is drawn on the district map, in fractions of the picture.
-const MAP_AT := {"barn": Vector2(0.38, 0.56), "well": Vector2(0.45, 0.31), "graves": Vector2(0.63, 0.48), "mill": Vector2(0.57, 0.72),
-	"bath": Vector2(0.37, 0.84), "witness": Vector2(0.43, 0.19), "edge": Vector2(0.79, 0.30), "church": Vector2(0.54, 0.40),
-	"lodge": Vector2(0.43, 0.12), "windfall": Vector2(0.55, 0.22), "ravine": Vector2(0.41, 0.33), "charcoal": Vector2(0.55, 0.50),
-	"chapel": Vector2(0.43, 0.65), "watermill": Vector2(0.53, 0.82), "brook": Vector2(0.65, 0.74),
-	"house": Vector2(0.50, 0.08), "churchyard": Vector2(0.53, 0.27), "crypt": Vector2(0.63, 0.36), "stable": Vector2(0.42, 0.43),
-	"orchard": Vector2(0.57, 0.52), "gazebo": Vector2(0.52, 0.66), "servants": Vector2(0.47, 0.86)}
+const MAP_AT := {"barn": Vector2(0.14, 0.47), "well": Vector2(0.57, 0.26), "graves": Vector2(0.81, 0.48), "mill": Vector2(0.75, 0.75),
+	"bath": Vector2(0.17, 0.74), "witness": Vector2(0.23, 0.16), "edge": Vector2(0.79, 0.23), "church": Vector2(0.44, 0.50),
+	"lodge": Vector2(0.54, 0.17), "windfall": Vector2(0.19, 0.32), "ravine": Vector2(0.82, 0.35), "charcoal": Vector2(0.46, 0.52),
+	"chapel": Vector2(0.19, 0.66), "watermill": Vector2(0.78, 0.70), "brook": Vector2(0.48, 0.88),
+	"house": Vector2(0.52, 0.15), "churchyard": Vector2(0.72, 0.35), "crypt": Vector2(0.87, 0.32), "stable": Vector2(0.19, 0.38),
+	"orchard": Vector2(0.44, 0.51), "gazebo": Vector2(0.53, 0.67), "servants": Vector2(0.61, 0.86)}
 
 ## The district map the run is in (the prologue uses the marshes).
 func _map_art() -> String:
 	if run and D.story.has("regions"):
 		return "res://art/bg/%s.jpg" % D.story.regions[run.region()].map
 	return "res://art/bg/map.jpg"
-const MAP_SIZE := Vector2(1536, 1024)
 
 ## The district map with the trail's places pinned on it, and a sheet beside it (or under it) with what is known.
 ## places: place id -> visited. info(v) fills the sheet. go: the button that leaves, or null.
 func _map_screen(places: Dictionary, pick: Callable, info: Callable, go: Control, with_bar := true, locked := false) -> void:
 	_clear()
 	U.ambience("wind")
-	screen.add_child(U.backdrop("res://art/bg/desk.png", 0.55))
+	screen.add_child(U.backdrop(_scene_art("res://art/amber/table.png"), 0.55))
 	var w := size.x
 	var h := size.y
 	var area: Rect2
 	var side: Rect2
+	var map := TextureRect.new()
+	map.texture = U.tex(_map_art())
+	map.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	map.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	map.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	var original := map.texture.get_size()
 	if portrait:
-		var mh := minf(h * (0.53 if with_bar else 0.58), w / (0.64 * MAP_SIZE.x) * MAP_SIZE.y)
+		var mh := minf(h * (0.56 if with_bar else 0.58), w / original.aspect())
 		if with_bar:
-			mh = minf(mh,maxf(h * 0.43,h - 428))
+			mh = minf(mh,maxf(h * 0.46,h - 358))
+		else:
+			# Keep both guesses and the feedback visible above the fixed action.
+			mh = minf(mh, maxf(h * 0.30, h - 402))
 		area = Rect2(0, 0, w, mh)
 		side = Rect2(0, mh - 10, w, h - mh + 10)
 	else:
 		var pw := clampf(w * 0.36, 338, 455)
-		area = Rect2(0, 0, w - pw, h)
-		side = Rect2(w - pw, 0, pw, h)
-	var sc := minf(area.size.x / (0.64 * MAP_SIZE.x), area.size.y / MAP_SIZE.y)
-	if not portrait:
-		sc = maxf(sc, area.size.y / MAP_SIZE.y)
-	var msz := MAP_SIZE * sc
-	var mpos := area.get_center() - Vector2(0.54, 0.5) * msz
-	var map := TextureRect.new()
-	map.texture = U.tex(_map_art())
-	map.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	map.stretch_mode = TextureRect.STRETCH_SCALE
+		var mw := minf(w - pw, h * original.aspect())
+		area = Rect2((w - pw - mw) * 0.5, 0, mw, h)
+		side = Rect2(area.end.x, 0, pw, h)
+	var sc := minf(area.size.x / original.x, area.size.y / original.y)
+	var msz := original * sc
+	var mpos := area.get_center() - msz * 0.5
 	map.position = mpos
 	map.size = msz
 	map.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1826,11 +1832,11 @@ func _map_screen(places: Dictionary, pick: Callable, info: Callable, go: Control
 			for i in range(1,path.size()):
 				map.draw_dashed_line(path[i-1],path[i],Color("271a14"),4,8)
 				map.draw_dashed_line(path[i-1],path[i],Color("f6c373"),2,8))
-	# Keep every caption clear of neighbouring seals, even in a narrow crop.
+	# Reserve the full touch area of each seal before placing any labels.
 	var occupied: Array[Rect2] = []
 	for pid in places:
 		var point: Vector2 = mpos + MAP_AT.get(pid, Vector2(0.5, 0.5)) * msz
-		occupied.append(Rect2(point - Vector2(21,21), Vector2(42,42)))
+		occupied.append(Rect2(point - Vector2(22,22), Vector2(44,44)))
 	for pid in places:
 		var at: Vector2 = mpos + MAP_AT.get(pid, Vector2(0.5, 0.5)) * msz
 		var visited: bool = places[pid]
@@ -1855,12 +1861,12 @@ func _map_screen(places: Dictionary, pick: Callable, info: Callable, go: Control
 		b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 		b.add_theme_color_override("font_color", U.BONE)
 		b.add_theme_color_override("font_hover_color", Color(1, 0.85, 0.6))
-		b.add_theme_color_override("font_disabled_color", Color(0.62, 0.58, 0.52))
+		b.add_theme_color_override("font_disabled_color", Color("e1c49c"))
 		b.focus_mode = Control.FOCUS_NONE
 		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		b.disabled = visited or locked
 		if visited:
-			b.modulate = Color(0.72, 0.68, 0.62)
+			b.modulate = Color(0.94, 0.91, 0.86)
 		var visit := func():
 			U.sfx("page", -4)
 			pick.call(pid)
@@ -1871,7 +1877,7 @@ func _map_screen(places: Dictionary, pick: Callable, info: Callable, go: Control
 			pin.flat = true
 			pin.focus_mode = Control.FOCUS_NONE
 			pin.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-			pin.position = at - Vector2(22, 20)
+			pin.position = at - Vector2(22, 22)
 			pin.size = Vector2(44, 44)
 			pin.pressed.connect(visit)
 			screen.add_child(pin)
@@ -1879,9 +1885,10 @@ func _map_screen(places: Dictionary, pick: Callable, info: Callable, go: Control
 		b.reset_size()
 		var best := INF
 		var preferred := -1 if at.x < area.get_center().x else 1
-		for side_x in [preferred, -preferred]:
-			for dy in [0,-19,19,-39,39,-60,60]:
-				var bp := at - b.size/2 + Vector2(side_x * (b.size.x/2 + 23), dy)
+		# Above and below are useful for long names near the edges.
+		for side_x in [preferred, -preferred, 0, -0.5, 0.5]:
+			for dy in [0,-20,20,-44,44,-56,56,-68,68,-84,84]:
+				var bp := at - b.size/2 + Vector2(side_x * (b.size.x/2 + 25), dy)
 				bp = bp.clamp(area.position + Vector2(4,4),area.end - b.size - Vector2(4,14))
 				var bounds := Rect2(bp,b.size).grow(2)
 				var penalty := absf(dy) + (0 if side_x == preferred else 12)
@@ -1908,15 +1915,14 @@ func _map_screen(places: Dictionary, pick: Callable, info: Callable, go: Control
 	if with_bar and run and not portrait:
 		_top_bar(v)
 	if not with_bar or not portrait:
-		v.add_child(U.title(T.t("trail"), 32))
+		v.add_child(U.title(T.t("trail") if with_bar else ("1/7 · След" if _ru() else "1/7 · Tracks"), 32))
 	var pan := U.sheet()
-	if with_bar:
-		var paper := U.sheet_style()
-		paper.content_margin_left = 25
-		paper.content_margin_right = 25
-		paper.content_margin_top = 15
-		paper.content_margin_bottom = 15
-		pan.add_theme_stylebox_override("panel", paper)
+	var paper := U.sheet_style()
+	paper.content_margin_left = 25
+	paper.content_margin_right = 25
+	paper.content_margin_top = 15
+	paper.content_margin_bottom = 15
+	pan.add_theme_stylebox_override("panel", paper)
 	var col := U.vbox(4)
 	pan.add_child(col)
 	info.call(col)
@@ -1944,7 +1950,7 @@ func _effect_icons(col: Control, fx: Dictionary, paper := false) -> void:
 
 func _meet() -> void:
 	var ev: Dictionary = D.encounters[run.order.encounter]
-	var v := _column(_map_art(), 0.62, 680)
+	var v := _column("res://art/amber/table.png" if portrait else _map_art(), 0.62, 680)
 	v.add_theme_constant_override("separation",10)
 	_top_bar(v)
 	var site: String = {"bell":"chapel","twins":"sc_night","hound":"forest","thread":"sc_seam","ink":"sc_ledger","mirror":"pond"}[run.order.encounter]
@@ -2421,7 +2427,7 @@ func _focus_choice(v: VBoxContainer, materials: Array) -> void:
 	row.alignment = FlowContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("h_separation",12)
 	v.add_child(row)
-	var cw := 112 if size.y >= 700 else 88
+	var cw := 112 if portrait else 120
 	for o in options:
 		var mat: String = o[0]
 		var cell := U.vbox(2)
@@ -2499,7 +2505,7 @@ func _pack(scroll_y := 0, expanded := false) -> void:
 		_save_run()
 	if run.bag.is_empty() or run.bag.any(func(id): return not id in run.arsenal):
 		_autopack()
-	var v := _column("res://art/bg/desk.png", 0.41, 990)
+	var v := _column("res://art/amber/table.png", 0.56, 990)
 	v.add_theme_constant_override("separation", 4)
 	v.get_parent().add_theme_constant_override("margin_bottom",8)
 	v.get_parent().add_theme_constant_override("margin_top",8)
@@ -2536,7 +2542,7 @@ func _pack(scroll_y := 0, expanded := false) -> void:
 			if run.first_run:
 				v.add_child(U.hand("Игнат отметил соль и жернов. Ракушки прикрывают жернов." if _ru() else "Ignat marked salt and the millstone. The shell crust shields the stone.",18,U.GOLD,HORIZONTAL_ALIGNMENT_CENTER))
 		var rule_btn := U.link(summary.left(43)+"  ›",func():
-			_leaf_modal({"title":when,"kicker":T.nm(place),"art":[U.tex("res://art/bodies/%s.png" % run.boss)],"rows":[Leaf.row("eye","Повадки" if _ru() else "Habits",rule_text)]}),16)
+			_leaf_modal({"title":when,"kicker":T.nm(place),"art":[U.tex(U.family_portrait(D.bosses[run.boss].body))],"rows":[Leaf.row("eye","Повадки" if _ru() else "Habits",rule_text)]}),16)
 		v.add_child(rule_btn)
 	var clues: Array = []
 	for c in run.order.found + run.rumors:
@@ -2583,7 +2589,8 @@ func _pack(scroll_y := 0, expanded := false) -> void:
 		var advice := U.hbox(6)
 		advice.alignment = BoxContainer.ALIGNMENT_CENTER
 		var matches := run.bag.filter(func(id): return D.card(id).get("mat","") in materials).size()
-		advice.add_child(U.row_label(("Подходит · %d" if _ru() else "Match · %d") % matches, 17, U.BONE))
+		var match_count := ("По уликам · %d/%d" if _ru() else "Matches · %d/%d") % [matches,run.bag.size()]
+		advice.add_child(U.row_label(match_count, 17, U.BONE))
 		for mat in materials:
 			var material := U.hbox(3)
 			material.custom_minimum_size = Vector2(40,40)
@@ -2618,8 +2625,6 @@ func _pack(scroll_y := 0, expanded := false) -> void:
 		if key == _pack_zone:
 			tab.add_theme_color_override("font_color", U.GOLD)
 			tab.add_theme_stylebox_override("normal",U.Binding.new("primary","normal",Vector4(14,6,14,6)))
-		else:
-			tab.modulate = Color(0.71, 0.69, 0.62)
 		tabs.add_child(tab)
 	v.add_child(tabs)
 	var dest := "arsenal" if _pack_zone == "reserve" or (_pack_zone == "bag" and run.reserve.size() >= R.RESERVE) else "reserve"
@@ -2627,9 +2632,9 @@ func _pack(scroll_y := 0, expanded := false) -> void:
 	if _pack_zone == "arsenal":
 		dest = "bag" if run.bag.size() < R.BAG else "reserve"
 		full = run.bag.size() >= R.BAG and run.reserve.size() >= R.RESERVE
-	var hint := ("Нажать → %s   ·   Удержать для чтения" if _ru() else "Tap → %s   ·   Hold to read") % T.t(dest)
+	var hint := ("Нажмите → %s   ·   Удержите для справки" if _ru() else "Tap → %s   ·   Hold to read") % T.t(dest)
 	if full:
-		hint = "Нажать → заменить  ·  Удержать для чтения" if _ru() else "Tap to swap  ·  Hold to read"
+		hint = "Нажмите для замены · Удержите для справки" if _ru() else "Tap to swap · Hold to read"
 	if _pack_zone == "reserve":
 		hint = "На случай плохой руки  ·  Нажать → арсенал" if _ru() else "For a bad draw  ·  Tap → arsenal"
 		if place.get("no_reserve",0):
@@ -2700,6 +2705,9 @@ func _pack(scroll_y := 0, expanded := false) -> void:
 		auto.custom_minimum_size.x = 220
 	go.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	go.disabled = run.bag.size() != R.BAG
+	if go.disabled:
+		go.text = ("Сумка %d/%d" if _ru() else "Bag %d/%d") % [run.bag.size(), R.BAG]
+		go.add_theme_font_size_override("font_size",16)
 	bar.add_child(go)
 
 func _restore_pack_scroll(scroll: ScrollContainer, y: int) -> void:
@@ -2795,9 +2803,22 @@ func _reward(reward: Dictionary) -> void:
 			story(sheets, _route)
 	var draw := func(self_ref):
 		current = func(): self_ref.call(self_ref)
-		var v := _column("res://art/bg/desk.png", 0.4, 900)
+		# Keep the reward choices and skip action together on short, wide displays.
+		var spread := not portrait and size.x >= 970 and not reward.has("choice")
+		var v := _column("res://art/amber/table.png", 0.48, 1050 if spread else 900)
 		v.get_parent().add_theme_constant_override("margin_top", int(clampf((size.y - 730) * 0.22,18,70)))
 		v.add_theme_constant_override("separation", 9)
+		var options := v
+		if spread:
+			var panels := U.hbox(30)
+			panels.custom_minimum_size.y = size.y - 64
+			v.add_child(panels)
+			v = U.vbox(9)
+			options = U.vbox(12)
+			for panel in [v, options]:
+				panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+				panels.add_child(panel)
 		var receipt := U.hbox(16)
 		receipt.alignment = BoxContainer.ALIGNMENT_CENTER
 		v.add_child(receipt)
@@ -2852,12 +2873,12 @@ func _reward(reward: Dictionary) -> void:
 				tb.create_tween().tween_property(tb,"modulate:a",1.0,0.17).set_delay(0.04 * tf.get_child_count())
 			v.add_child(tf)
 		if not reward.has("choice"):
-			v.add_child(U.title(T.t("pick_card"), 24))
+			options.add_child(U.title(T.t("pick_card"), 24))
 			var row := HFlowContainer.new()
 			row.alignment = FlowContainer.ALIGNMENT_CENTER
 			row.add_theme_constant_override("h_separation", 16)
 			for id in choices:
-				var c = CardW.new().setup(id, minf(145, floorf((size.x - 78) / 3)))
+				var c = CardW.new().setup(id, minf(145, floorf((size.x - 134) / 6) if spread else floorf((size.x - 78) / 3)))
 				c.draggable = false
 				c.inspected.connect(_read_card)
 				c.picked.connect(func(_c):
@@ -2869,11 +2890,12 @@ func _reward(reward: Dictionary) -> void:
 					self_ref.call(self_ref))
 				var option := U.vbox(5)
 				option.add_child(c)
+				c.reveal(0.06*row.get_child_count())
 				var copies: int = run.arsenal.count(id)
 				option.add_child(U.hand(("Есть · %d" if _ru() else "Owned · %d") % copies,17,U.GOLD,HORIZONTAL_ALIGNMENT_CENTER,false))
 				row.add_child(option)
-			v.add_child(row)
-			v.add_child(U.button("Пропустить карту" if _ru() else "Skip card", func():
+			options.add_child(row)
+			options.add_child(U.button("Пропустить карту" if _ru() else "Skip card", func():
 				reward.choice = ""
 				_save_run()
 				self_ref.call(self_ref), 18))
@@ -2887,6 +2909,7 @@ func _reward(reward: Dictionary) -> void:
 				card.picked.connect(_read_card)
 				card.inspected.connect(_read_card)
 				v.add_child(card)
+				card.reveal(0)
 			if not margin_note.is_empty():
 				var np := U.note()
 				np.add_child(U.hand(("На полях бестиария" if _ru() else "Bestiary note") + "\n«" + margin_note + "»", 20, U.INK, HORIZONTAL_ALIGNMENT_CENTER))
@@ -2897,10 +2920,11 @@ func _reward(reward: Dictionary) -> void:
 func _reward_charm(v: Control, id: String, reason: String) -> void:
 	var item: Dictionary = D.charms[id]
 	var row := U.hbox(7)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.custom_minimum_size.y = 44
 	row.add_child(U.icon_rect("stat_charm",30))
-	var label := U.hand(reason+" · "+T.nm(item)+"  ›",19,U.GOLD,HORIZONTAL_ALIGNMENT_CENTER)
-	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var label := U.hand(reason+" · "+T.nm(item)+"  ›",20,U.GOLD,HORIZONTAL_ALIGNMENT_CENTER)
+	label.custom_minimum_size.x = minf(330,size.x-96)
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	row.add_child(label)
 	v.add_child(row)
@@ -2949,8 +2973,13 @@ func _tale() -> void:
 
 func _village() -> void:
 	M.rule("village", T.t("village"))
-	var vart: String = D.story.regions[run.region()].village if D.story.has("regions") else "village"
-	var sp: Dictionary = SPOTS.get(vart, SPOTS.village)
+	_clear()
+	U.ambience("wind")
+	var district := run.region()
+	var art := {"forest":"village-art","swamp":"marsh-town","manor":"manor-town"} if portrait else {"forest":"forest-wide","swamp":"marsh-wide","manor":"manor-wide"}
+	# Each town is painted in its own palette at the target aspect ratio.
+	screen.add_child(U.backdrop("res://art/amber/%s.png" % art[district]))
+	U.wash(screen, PackedColorArray([Color("241015ed"),Color("241015ac"),Color("24101500"),Color("24101500"),Color("1b0e0df2")]),PackedFloat32Array([0,0.11,0.24,0.71,1]))
 	var open_in := func(key: String, title: String, fill: Callable):
 		return func():
 			_open = key
@@ -2959,19 +2988,40 @@ func _village() -> void:
 			_shop_page = 0
 			_shop_charms = false
 			_modal(title, fill)
-	var spots := [[sp.buyer, T.t("buyer"), open_in.call("buyer", T.t("buyer"), _v_buyer)],
-		[sp.healer, T.t("healer"), open_in.call("healer", T.t("healer"), _v_healer)],
-		[sp.shop, T.t("shop"), open_in.call("shop", T.t("shop"), _v_shop)],
-		[sp.tavern, T.t("tavern"), open_in.call("tavern", T.t("tavern"), _v_tavern)],
-		[sp.leave, T.t("leave"), func():
-			_open = ""
-			run.advance()
-			_route(), true]]
-	_scene("res://art/bg/%s.jpg" % vart, Vector2(0.5, 0.5), spots)
+	# Positions correspond to the inn, stalls and villagers in each painting.
+	var points := [Vector2(0.79,0.77),Vector2(0.21,0.77),Vector2(0.80,0.33),Vector2(0.20,0.30)]
+	if not portrait:
+		points = [Vector2(0.82,0.75),Vector2(0.16,0.76),Vector2(0.73,0.33),Vector2(0.24,0.31)]
+		if district == "swamp":
+			points[1] = Vector2(0.18,0.57)
+	elif district == "swamp":
+		points[0] = Vector2(0.79,0.67)
+		points[1] = Vector2(0.20,0.64)
+		points[2] = Vector2(0.80,0.43)
+		points[3] = Vector2(0.20,0.35)
+	elif district == "manor":
+		points[1] = Vector2(0.20,0.60)
+		points[0] = Vector2(0.79,0.71)
+	else:
+		points[2] = Vector2(0.80,0.43)
+		points[3] = Vector2(0.20,0.35)
+	_village_spot(points[0],"buyer",T.t("sell"),"bag",open_in.call("buyer",T.t("buyer"),_v_buyer))
+	_village_spot(points[1],"healer","Лечиться" if _ru() else "Heal","herb",open_in.call("healer",T.t("healer"),_v_healer))
+	_village_spot(points[2],"shop","Купить" if _ru() else "Buy","shop",open_in.call("shop",T.t("shop"),_v_shop))
+	_village_spot(points[3],"tavern","Слухи" if _ru() else "Rumours","tavern",open_in.call("tavern",T.t("tavern"),_v_tavern))
+	var leave := U.seal_button(T.t("leave"), func():
+		_open = ""
+		run.advance()
+		_route(), 23)
+	screen.add_child(leave)
+	leave.size = Vector2(minf(size.x*0.66,306),56)
+	leave.position = Vector2((size.x-leave.size.x)/2,size.y-72)
 	_scene_bar()
-	var head := U.title(T.t("village"), 30)
-	head.position = Vector2(0, 56)
-	head.size = Vector2(size.x, 40)
+	var head := U.title(T.t("village"), 36)
+	if _ru():
+		head.add_theme_font_override("font",U.font("cover"))
+	head.position = Vector2(0, 60)
+	head.size = Vector2(size.x, 44)
 	screen.add_child(head)
 	if not run.trophies.is_empty():
 		# The haul in the satchel, on its own dark plaque so it reads over the painting, with the way to the Buyer.
@@ -2992,7 +3042,7 @@ func _village() -> void:
 		tokens.add_child(U.link(("Скупщику  ›" if _ru() else "To the Buyer  ›"),open_in.call("buyer",T.t("buyer"),_v_buyer),17))
 		screen.add_child(plaque)
 		plaque.reset_size()
-		plaque.position = Vector2((size.x-plaque.size.x)/2,98)
+		plaque.position = Vector2((size.x-plaque.size.x)/2,size.y-75-plaque.size.y)
 	match _open:
 		"buyer": _modal(T.t("buyer"), _v_buyer)
 		"healer": _modal(T.t("healer"), _v_healer)
@@ -3091,7 +3141,9 @@ func _v_buyer(col: VBoxContainer) -> void:
 	modes["raw"] = "Арсенал" if ru else "Arsenal"
 	if not modes.has(_buyer_mode):
 		_buyer_mode = modes.keys()[0]
-	var tabs := U.hbox(3)
+	var tabs := GridContainer.new()
+	tabs.columns = 2 if portrait and modes.size() == 4 else modes.size()
+	tabs.add_theme_constant_override("h_separation",5)
 	for key in modes:
 		var selected: bool = key==_buyer_mode
 		var tab := U.button(modes[key],func():
@@ -3367,8 +3419,17 @@ func _final_log() -> void:
 func _book_families() -> Array:
 	return D.families.keys().filter(func(f): return not D.families[f].get("boss", false))
 
+func _book_picture(fam: String, known: bool, extent: Vector2) -> TextureRect:
+	var art := U.image(U.family_portrait(fam),extent)
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	if not known:
+		var charcoal := ShaderMaterial.new()
+		charcoal.shader = preload("res://game/charcoal.gdshader")
+		art.material = charcoal
+	return art
+
 func _family_gallery() -> void:
-	var v := _column("res://art/bg/book.jpg",0.67,1040)
+	var v := _column("res://art/bg/book.jpg",0.45,1040)
 	var top := U.hbox(12)
 	v.add_child(top)
 	top.add_child(U.button(T.t("back"),_show.bind(_bestiary),17))
@@ -3381,8 +3442,8 @@ func _family_gallery() -> void:
 	grid.add_theme_constant_override("h_separation", 6)
 	grid.add_theme_constant_override("v_separation", 6)
 	v.add_child(grid)
-	var height := clampf((size.y - 135) / ceilf(float(families.size()) / grid.columns) - 55,55,126)
 	var width := (minf(size.x - 28,1040) - 6*(grid.columns-1)) / grid.columns - 6
+	var height := roundf(width + 4)
 	for i in families.size():
 		var id: String = families[i]
 		var known: bool = M.d.bestiary.has(id)
@@ -3399,10 +3460,8 @@ func _family_gallery() -> void:
 		grid.add_child(tile)
 		var cell := U.vbox(1)
 		tile.add_child(cell)
-		var art := U.image(U.family_portrait(id),Vector2(0,height))
+		var art := _book_picture(id,known,Vector2(0,height))
 		cell.add_child(art)
-		if not known:
-			art.modulate = Color(0.06,0.05,0.04,0.9)
 		var caption := T.nm(D.families[id]) if known else "· %02d ·" % (i+1)
 		var fs := 15 if portrait else 17
 		while fs > 11 and U.font("title").get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,fs).x > width:
@@ -3439,7 +3498,8 @@ func _enlarge_portrait(label: String, path: String) -> void:
 	stack.add_child(close)
 
 func _bestiary() -> void:
-	var v := _column("res://art/bg/book.jpg", 0.55, 1000)
+	var v := _column("res://art/bg/book.jpg", 0.48, 1000)
+	v.add_theme_constant_override("separation",8)
 	var heading := U.hbox(10)
 	heading.add_child(U.button(T.t("back"), hub, 17))
 	var name := U.title(T.t("bestiary"), 30, U.BONE, HORIZONTAL_ALIGNMENT_LEFT)
@@ -3449,20 +3509,27 @@ func _bestiary() -> void:
 	var families := _book_families()
 	var nfam := families.size()
 	var seen := families.filter(func(f): return M.d.bestiary.has(f)).size()
-	var count := U.hand(("Изучено семейств: %d из %d" if _ru() else "Families known: %d of %d") % [seen, nfam], 18, U.GOLD, HORIZONTAL_ALIGNMENT_RIGHT, false)
+	var progress := ("%d / %d" if portrait else ("Изучено семейств: %d из %d" if _ru() else "Families known: %d of %d")) % [seen,nfam]
+	var count := U.title(progress,18,U.GOLD,HORIZONTAL_ALIGNMENT_RIGHT)
 	count.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	heading.add_child(count)
-	var links := U.hbox(12)
+	var strip := U.shade()
+	strip.add_theme_stylebox_override("panel",U.Binding.new("tag","normal",Vector4(13,7,13,12)))
+	v.add_child(strip)
+	var nav := U.vbox(0) if portrait else U.hbox(12)
+	strip.add_child(nav)
+	var links := U.hbox(8)
+	links.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	links.alignment = BoxContainer.ALIGNMENT_CENTER
-	v.add_child(links)
-	links.add_child(U.link("Все семейства  ›" if _ru() else "All families  ›",_show.bind(_family_gallery),18))
+	nav.add_child(links)
+	links.add_child(U.link("Все семейства  ›" if _ru() else "All families  ›",_show.bind(_family_gallery),19))
 	if not M.d.notes.is_empty():
 		families.append("notes")
-		links.add_child(U.link(("Пометки на полях · %d  ›" if _ru() else "Margin notes · %d  ›") % M.d.notes.size(),func():
+		links.add_child(U.link(("Пометки · %d  ›" if _ru() else "Notes · %d  ›") % M.d.notes.size(),func():
 			_family_index = families.size() - 1
-			_bestiary(),18))
+			_bestiary(),19))
 	_family_index = mini(_family_index, families.size() - 1)
-	v.add_child(_pager(_family_index, families.size(), func(n):
+	nav.add_child(_pager(_family_index, families.size(), func(n):
 		_family_index = n
 		_bestiary()))
 	for fam in [families[_family_index]]:
@@ -3475,9 +3542,7 @@ func _bestiary() -> void:
 		var row := U.vbox(6) if portrait else U.hbox(16)
 		page.add_child(row)
 		var known: bool = M.d.bestiary.has(fam)
-		var pic := U.image(U.family_portrait(fam), Vector2(0,200) if portrait else Vector2(235,220))
-		if not known:
-			pic.modulate = Color(0.1, 0.08, 0.07, 0.55)
+		var pic := _book_picture(fam,known,Vector2(0,size.x-78) if portrait else Vector2(235,235))
 		row.add_child(pic)
 		var col := U.vbox(4)
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -3499,7 +3564,7 @@ func _bestiary() -> void:
 		col.add_child(wk)
 		if M.knows_weak(fam):
 			_info_tap(wk,_material_info.bind(f.weak))
-		col.add_child(U.hand(f.get("habit_" + M.lang(), ""), 20, U.INK_SOFT, align))
+		col.add_child(U.hand(f.get("habit_" + M.lang(), ""), 20, U.INK, align))
 		page.add_child(U.divider(220, false))
 		var parts := U.vbox(4)
 		var clues := U.vbox(6)
@@ -3542,10 +3607,13 @@ func _bestiary() -> void:
 		tabs.add_child(part_tab)
 		tabs.add_child(clue_tab)
 		clue_tab.disabled = clues.get_child_count() == 0
-		parts.visibility_changed.connect(func():
-			part_tab.modulate = Color.WHITE if parts.visible else Color("aba899")
-			clue_tab.modulate = Color("aba899") if parts.visible else Color.WHITE)
-		clue_tab.modulate = Color("aba899")
+		var mark_active := func():
+			for tab in [part_tab,clue_tab]:
+				var selected: bool = (tab == part_tab) == parts.visible
+				for state in ["normal","hover","pressed"]:
+					tab.add_theme_stylebox_override(state,U.Binding.new("primary" if selected else "button",state,Vector4(14,6,14,6)))
+		parts.visibility_changed.connect(mark_active)
+		mark_active.call()
 		clues.hide()
 		page.add_child(tabs)
 		page.add_child(parts)
@@ -3570,17 +3638,21 @@ func _pager(index: int, total: int, change: Callable, compact := false) -> HBoxC
 		U.sfx("page")
 		change.call(posmod(index + direction, total))
 	_turn_page = turn
-	bar.add_child(U.link("←", turn.bind(-1), 28))
+	var previous := U.button("←", turn.bind(-1), 23)
+	previous.accessibility_name = "Назад" if _ru() else "Previous"
+	bar.add_child(previous)
 	var number := U.hand("%d / %d" % [index + 1, total], 19 if compact else 23, U.INK if compact else U.GOLD, HORIZONTAL_ALIGNMENT_CENTER, false)
 	number.custom_minimum_size.x = 42 if compact else 78
 	number.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	bar.add_child(number)
-	bar.add_child(U.link("→", turn.bind(1), 28))
+	var following := U.button("→", turn.bind(1), 23)
+	following.accessibility_name = "Вперёд" if _ru() else "Next"
+	bar.add_child(following)
 	if compact:
 		bar.add_theme_constant_override("separation", 3)
 	for child in bar.get_children():
 		if child is Button:
-			child.custom_minimum_size.y = 42 if compact else 54
+			child.custom_minimum_size = Vector2(52,44) if compact else Vector2(78,52)
 	return bar
 
 func _rules() -> void:
@@ -3591,7 +3663,7 @@ func _rules() -> void:
 			ids.append(id)
 	_rule_index = clampi(_rule_index, 0, ids.size() - 1)
 	var id: String = ids[_rule_index]
-	screen.add_child(U.backdrop("res://art/bg/desk.png", 0.32))
+	screen.add_child(U.backdrop(_scene_art("res://art/amber/table.png"), 0.32))
 	var head := U.hbox(6)
 	head.position = Vector2(10, 8)
 	head.size = Vector2(size.x - 20, 54)
@@ -3724,7 +3796,10 @@ func _curse_details(id: String) -> void:
 func _fork() -> void:
 	var wide := size.x>=940
 	var tight := size.y<810 and not wide
-	var v := _column("res://art/bg/sc_road.jpg",0.7,1180 if wide else 580)
+	var v := _column("res://art/bg/sc_road.jpg",0.48,1180 if wide else 580)
+	# All three routes already have their own vivid illustrations.
+	# Give the route costs and consequences a quiet reading surface.
+	U.wash(screen.get_child(0),PackedColorArray([Color("21100d70"),Color("21100da8")]),PackedFloat32Array([0,1]))
 	v.add_theme_constant_override("separation",7 if tight else 12)
 	v.get_parent().add_theme_constant_override("margin_top",9)
 	v.get_parent().add_theme_constant_override("margin_bottom",12)
@@ -3765,7 +3840,8 @@ func _fork() -> void:
 				art.setup("pond",height,"Переправа" if _ru() else "Ferry","Короткий путь" if _ru() else "Shortcut",choose.bind(path),"ferry",Vector2(0.5,0.64))
 				art.action.disabled = run.gold < run.ferry_price()
 				if art.action.disabled:
-					art.modulate = Color(0.68,0.68,0.68)
+					art.get_child(0).modulate = Color(0.64,0.64,0.64)
+					art.action.add_theme_color_override("font_disabled_color",U.DIM)
 				caption = "Пропустите первый заказ и его плату" if _ru() else "Skip the first job and its pay"
 			"detour":
 				art.setup(OMEN_ART[id],height,"На проклятую тропу" if _ru() else "Take the cursed trail","Ещё одна охота" if _ru() else "Extra hunt",choose.bind(path),id)
@@ -3773,7 +3849,7 @@ func _fork() -> void:
 		panel.add_child(art)
 		var foot := U.hbox(7)
 		panel.add_child(foot)
-		var detail := U.hand(caption,17 if tight else 18,U.BONE)
+		var detail := U.hand(caption,18 if tight else 19,U.BONE)
 		detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		detail.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		if path=="detour":

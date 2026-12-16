@@ -4,49 +4,61 @@
     "tap to go on"
   ],
   "fight": {
-    "body": [
-      "Чтобы победить, опустите здоровье тела до нуля.",
-      "Bring the body to zero health to win."
+    "salt": [
+      "3/7 · Нажмите «Соль».\nЦена в ромбе — 1 сила. У вас %d.",
+      "3/7 · Tap Salt.\nThe diamond shows its cost, 1 power. You have %d."
     ],
-    "parts": [
-      "Красная метка — следующая атака. Руки ударят на 4. Ослабьте их, затем добейте тело.",
-      "Red marks the attacker. The Arms will hit for 4. Bring the body to zero to win. Try weakening the Arms first."
-    ],
-    "trophy": [
-      "Сбейте прочность части до нуля – её отрубят, и она станет трофеем: это деньги и новые карты. Но если тело умрёт раньше, целые части пропадут. Сначала части – потом тело.",
-      "Bring a part's strength to zero and it is severed – a trophy: money and new cards. But if the body dies first, the parts still on it are lost. Parts first – then the body."
-    ],
-    "status": [
-      "Число у свечи — ваша сила. Цена карты указана на печати. Нажмите на любой показатель или на прогноз удара, чтобы узнать подробности.",
-      "The number by the candle is your power. The seal shows a card’s cost. Tap any stat or the attack forecast for details."
-    ],
-    "play": [
-      "Нажмите «Соль», затем «Руки».",
-      "Tap Salt, then Arms."
+    "arms": [
+      "3/7 · Нажмите «Руки». Они ударят на 4.\nСоль нанесёт 5 + 3 за слабость = 8.",
+      "3/7 · Tap Arms. They will hit for 4.\nSalt deals 5 + 3 for weakness = 8."
     ],
     "guard": [
-      "«Уклон» даёт защиту на один ход. Посмотрите, как изменится прогноз потери здоровья.",
-      "Sidestep gives guard for one turn. Watch how it changes your predicted health loss."
+      "4/7 · Нажмите «Уклон» для защиты.\nВода снижает защиту с %d до %d.",
+      "4/7 · Tap Sidestep to defend.\nWater reduces guard from %d to %d."
+    ],
+    "strike": [
+      "5/7 · Теперь потеряете 1 вместо 4.\nВыберите «Удар», чтобы взять трофей.",
+      "5/7 · You’ll lose 1 HP instead of 4.\nChoose Strike to take a trophy."
+    ],
+    "trophy": [
+      "5/7 · Нажмите «Руки». Осталось 4.\nПри нуле часть станет трофеем.",
+      "5/7 · Tap Arms. They have 4 HP left.\nAt zero the part becomes a trophy."
+    ],
+    "first_end": [
+      "6/7 · Трофей ваш! Нажмите «Конец хода».\nСила восстановится. Придут новые карты.",
+      "6/7 · Trophy secured! Tap End turn.\nRefill power and draw a fresh hand."
     ],
     "end": [
-      "Сыграйте карту или завершите ход.",
-      "Play a card or end your turn."
+      "6/7 · Нажмите «Конец хода».\nСила восстановится. Придут новые карты.",
+      "6/7 · Tap End turn.\nRefill power and draw a fresh hand."
     ],
-    "journal": [
-      "Нажмите «Журнал», чтобы посмотреть прошлые ходы и объяснения правил.",
-      "This is the journal: what happened in the fight. A new rule is written into it once. Tap Log to read it."
+    "extra": [
+      "6/7 · Трофей ваш! Осталась 1 сила.\nСыграйте карту или завершите ход.",
+      "6/7 · Trophy secured! 1 power left.\nPlay a card or end your turn."
     ],
-    "journal_wide": [
-      "Справа журнал: что случилось в бою. Новое правило записывается в нём один раз.",
-      "On the right is the journal: what happened in the fight. A new rule is written into it once."
+    "free": [
+      "6/7 · Для победы бейте тело до нуля.\nЛёгкие дадут второй трофей.",
+      "6/7 · Reduce the body to zero HP to win.\nThe lungs give a second trophy."
     ],
-    "weak": [
-      "Соль нанесла на 3 урона больше. Бейте одну цель подряд, чтобы усилить натиск.",
-      "Salt dealt 3 extra damage. Hit the same target repeatedly to build onslaught."
+    "aim": [
+      "6/7 · Бейте тело для победы.\nИли выберите лёгкие за второй трофей.",
+      "6/7 · Hit the body to win.\nOr hit the lungs for a second trophy."
     ],
-    "cut": [
-      "Первый трофей ваш. Рискнёте взять второй? Получите 4 защиты, но в агонии зверь ударит на 10. Можно добить тело сейчас.",
-      "One trophy secured. Risk taking both? Gain 4 guard, but the beast strikes for 10 in agony. You can finish the body instead."
+    "cleaver": [
+      "6/7 · Тесак бьёт только по частям.\nБез лёгких враг станет сильнее.",
+      "6/7 · Cleaver only hits parts.\nTaking the lungs makes the beast stronger."
+    ],
+    "finish": [
+      "6/7 · Оба трофея! Враг бьёт сильнее.\nДобейте тело. Следите за прогнозом.",
+      "6/7 · Both trophies! The beast hits harder.\nFinish the body. Watch the forecast."
+    ],
+    "risk": [
+      "6/7 · Ещё трофей даст %d защиты.\nБез частей тело ударит на %d.",
+      "6/7 · Another trophy gives %d guard.\nWith no parts left, the body hits for %d."
+    ],
+    "redirect": [
+      "Нажмите «%s».\nСначала заберите первый трофей.",
+      "Tap %s.\nTake your first trophy before moving on."
     ]
   },
   "screens": {

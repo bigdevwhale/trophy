@@ -96,7 +96,7 @@ On the trail, both the wax seal and the place name open a location. The note exp
 play.cmd
 godot --headless --path . --resolution 540x1170 -s tests/usability.gd
 godot --headless --path . --resolution 540x1170 -s tests/navigation.gd
-godot --headless --path . --export-debug Android build/trophy-folk.apk
+godot --headless --path . --install-android-build-template --export-debug Android build/trophy-folk.apk
 godot --headless --path . -s tests/rules.gd          # TROPHY_N = fights per line (default 80)
 godot --headless --path . -s tests/run_sim.gd        # TROPHY_RUNS = runs per class, TROPHY_YEARS = difficulty
 godot --headless --path . -s tests/hunt.gd           # encounters, saves, special orders, Buyer and first Miller

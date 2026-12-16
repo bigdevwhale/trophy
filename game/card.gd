@@ -1,29 +1,46 @@
 extends Control
-## A card on the table: a sheet of old card with a wax seal for its cost, its name in the old face,
-## a large mark in the middle (the material, or what it does) and the rule in ink.
+## An illustrated card with a cost diamond and two lines of live effects.
 ## Emits picked when tapped; can be dragged onto a target (drag data: {"card": index, "zone": zone}).
 
 const D = preload("res://game/data.gd")
 const T = preload("res://game/texts.gd")
 const U = preload("res://game/ui.gd")
 
-# Row-major positions on the equipment engraving sheet.
-const EQUIPMENT := {
-	"zamah": 0, "podrub": 0, "kolun": 0, "bolt": 1, "fakel": 2, "tesak": 3,
-	"gvozd": 4, "plashch": 5, "fonar": 6, "serp": 7,
-	"bomba": 8, "plet": 9, "svecha": 10, "samostrel": 11,
-	"koster": 12, "igla": 13, "shov": 13, "nit": 13, "dogovor": 14, "kazn": 15,
-}
-# the second sheet (art/ui/equipment2.png, tools/gen_tools.py): cards that used to share a generic woodcut
-const EQUIPMENT2 := {
-	"rogatina": 0, "kremen": 1, "chesnok": 2, "strela_ogon": 3,
-	"set_serebr": 4, "voda_svyat": 5, "klin": 6, "oborona": 7,
-	"volchiy_kapkan": 8, "dorozhka": 9, "kapkan": 10, "silok": 11,
-	"kropilo": 12, "krug": 13, "primanka": 14, "yad": 15,
-}
-
 signal picked(card)
 signal inspected(card)
+
+# Equal cells in the painted sheets. All derived cards keep their family
+# or workshop illustration, while stats and tooltip text stay data driven.
+const SHEETS := {
+	"vows": ["shepot","chernaya_krov","terpenie","stoyka"],
+	"cards-art": ["sol","uklon","fakel","metka","krug"],
+	"deck-art": ["udar","bolt","kol","blood","zamah","gvozd","kapkan","silok","oil","yad","igla","eye","svecha","molitva","shield","koster"],
+	"deck0": ["tesak","plashch","fonar","podrub","kazn","krovopusk","kolun",null,"serp","shchit","maslo_sol","maslo_ser","maslo_zhel","maslo_os","bomba","rastvor"],
+	"deck1": ["kislota","vial_sol","vial_ser","vial_zhel","vial_os","vial_ogon","samostrel","solyanoy_kapkan","osinoviy_kol","primanka","zasada","porcha","dogovor","krov_udar","shov","zhertva"],
+	"deck2": [null,null,"zaplata","prigovor","post","kropilo","anafema",null,"obet","plet","set_serebr","voda_svyat","strela_ogon","klin","rogatina","kremen"],
+	"deck3": ["volchiy_kapkan","chesnok","oborona","dorozhka","tr","fg","br","curse"]
+}
+
+static func _painting(key: String) -> AtlasTexture:
+	var tile := AtlasTexture.new()
+	for sheet in SHEETS:
+		var i: int = SHEETS[sheet].find(key)
+		if i < 0:
+			continue
+		var cols := 5 if sheet == "cards-art" else (2 if sheet == "vows" else 4)
+		var rows := 1 if cols == 5 else (2 if sheet == "deck3" else cols)
+		tile.atlas = U.tex("res://art/amber/%s.png" % sheet)
+		var cell := tile.atlas.get_size() / Vector2(cols,rows)
+		tile.region = Rect2(Vector2(i % cols, floori(float(i)/cols))*cell, cell).grow(-3)
+		tile.filter_clip = true
+		return tile
+	# A raw trophy shows its owner. Crafted and brewed versions use their station.
+	var prefix := key.get_slice("_",0)
+	if prefix == "tr":
+		tile.atlas = U.tex("res://art/combat/%s.png" % key.get_slice("_",1))
+		tile.region = Rect2(Vector2.ZERO,tile.atlas.get_size())
+		return tile
+	return _painting(prefix if prefix in ["fg","br"] else "curse")
 
 var engraving: AtlasTexture
 var id := ""
@@ -35,12 +52,16 @@ var suggested := false
 var selected := false
 var playable := true
 var draggable := true
+var model: Dictionary
+var motion: Tween
+var _context := {}
 var _press := Vector2.ZERO
 var _held := false
 var _hold_id := 0
 
 func setup(card_id: String, w := 150.0, c := -1, caption := "", context := {}) -> Control:
 	id = card_id
+	_context = context
 	var d := D.card(id)
 	cost = int(d.get("cost", 0)) if c < 0 else c
 	custom_minimum_size = Vector2(w, w * 1.4)
@@ -48,74 +69,53 @@ func setup(card_id: String, w := 150.0, c := -1, caption := "", context := {}) -
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	pivot_offset = size / 2
-	var paper := Panel.new()
-	paper.add_theme_stylebox_override("panel", U.Binding.new("card", "normal", Vector4.ZERO))
-	paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	U.full(paper)
-	add_child(paper)
-	var pool: String = d.get("pool", "")
-	# class and trophy cards carry a coloured thread along the top
-	var band := {"execut": Color(0.45, 0.14, 0.10), "alch": Color(0.20, 0.34, 0.30), "trap": Color(0.36, 0.30, 0.16),
-		"trophy": Color(0.30, 0.22, 0.30), "forged": Color(0.30, 0.30, 0.34), "brewed": Color(0.22, 0.30, 0.40), "curse": Color(0.25, 0.10, 0.28)}
-	if band.has(pool):
-		var br := ColorRect.new()
-		br.color = band[pool]
-		br.position = Vector2(w * 0.16, w * 0.066)
-		br.size = Vector2(w * 0.68, maxf(2.0, w * 0.018))
-		br.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		add_child(br)
-	# Keep the engraving clear of the value and cost, even in a fanned hand.
-	if EQUIPMENT2.has(id) and ResourceLoader.exists("res://art/ui/equipment2.png"):
-		engraving = U.engraving(EQUIPMENT2[id],true,2)
-	else:
-		engraving = U.engraving(EQUIPMENT[id],true) if EQUIPMENT.has(id) else U.engraving(_woodcut(d))
-	var print_mark := TextureRect.new()
-	print_mark.texture = engraving
-	print_mark.texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	print_mark.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	print_mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	print_mark.size = Vector2.ONE * w * 0.52
-	print_mark.position = Vector2(w * 0.24, w * 0.39)
-	add_child(print_mark)
-	# A coloured underline supplements the printed material name.
-	var inks := {"salt": "f9eed1", "iron": "433e3d", "silver": "b7d9ee", "fire": "b23a13", "aspen": "39592f"}
-	var material := T.Effects.material_for(d,context)
-	if inks.has(material):
-		var stroke := ColorRect.new()
-		stroke.color = Color(inks[material])
-		stroke.position = Vector2(w * 0.37, w * 0.90)
-		stroke.size = Vector2(w * 0.26, maxf(1, w * 0.016))
-		stroke.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		add_child(stroke)
+	engraving = _painting(id)
+	var picture := TextureRect.new()
+	picture.name = "Painting"
+	picture.texture = engraving
+	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	picture.texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	picture.mouse_filter = MOUSE_FILTER_IGNORE
+	picture.position = Vector2(2,2)
+	picture.size = Vector2(w-4,w*0.8)
+	if id == "anafema":
+		# Keep the raised hand clear of the cost and the top crop.
+		picture.size.y = w * 0.94
+	add_child(picture)
+	U.wash(picture,PackedColorArray([Color("21121300"),Color("211213ff")]),PackedFloat32Array([0.45,0.96]))
 	var big := _big(d,context)
 	if big[0] != "":
-		var bl := U.label(big[0], int(w / (4.6 if big[0].length() > 2 else 3.5)), big[1], HORIZONTAL_ALIGNMENT_CENTER, false)
-		bl.add_theme_color_override("font_outline_color", Color("f6e5bb"))
+		var bl := U.title(big[0],roundi(w/(4.7 if big[0].length()>2 else 3.8)),Color("ffdaa2") if big[1].r > big[1].b else Color("bde4ee"))
+		bl.add_theme_color_override("font_outline_color", Color("241416"))
 		bl.add_theme_constant_override("outline_size", maxi(4, int(w / 23)))
 		bl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		bl.position = Vector2(w * 0.03, w * 0.61)
-		bl.size = Vector2(w * 0.46, w * 0.32)
+		bl.position = Vector2(w * 0.02, w * 0.32)
+		bl.size = Vector2(w * 0.42, w * 0.29)
 		add_child(bl)
-	_caption(T.card_name(id), w, Rect2(0.21, 0.09, 0.71, 0.32), 0.16)
+	_caption(T.card_name(id), w, Rect2(0.04,0.55,0.92,0.40), 0.195)
 	if caption != "":
-		_caption(caption,w,Rect2(0.09,0.91,0.82,0.43),0.14)
+		_caption(caption,w,Rect2(0.07,0.965,0.86,0.385),0.14)
 	else:
 		_effects(d,w,context)
-	# the wax seal with the cost
 	var seal := Control.new()
-	seal.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	seal.position = Vector2(-w * 0.05, -w * 0.05)
-	seal.size = Vector2(w * 0.32, w * 0.32)
-	var sr := U.image("res://art/ui/seal.png", seal.size)
-	U.full(sr)
-	seal.add_child(sr)
-	var cl := U.label(str(cost) if not d.get("unplayable", 0) else "–", int(w / 5.4), U.BONE, HORIZONTAL_ALIGNMENT_CENTER, false)
-	cl.add_theme_font_override("font", U.font("title"))
+	seal.mouse_filter = MOUSE_FILTER_IGNORE
+	seal.position = Vector2(w*0.69-2 if id == "anafema" else 2,2)
+	seal.size = Vector2.ONE * (w * 0.31)
+	var diamond := ColorRect.new()
+	diamond.color = Color("ffe6bb")
+	diamond.draw.connect(func():
+		diamond.draw_rect(Rect2(Vector2.ZERO,diamond.size),Color("692912"),false,1.3,true)
+		diamond.draw_rect(Rect2(Vector2.ZERO,diamond.size).grow(-2),Color("bd783d"),false,0.9,true))
+	diamond.mouse_filter = MOUSE_FILTER_IGNORE
+	diamond.size = seal.size * 0.69
+	diamond.pivot_offset = diamond.size/2
+	diamond.position = (seal.size-diamond.size)/2
+	diamond.rotation = PI/4
+	seal.add_child(diamond)
+	var cl := U.title(str(cost) if not d.get("unplayable",0) else "–",roundi(w*0.20),U.INK)
 	cl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	cl.add_theme_color_override("font_outline_color", Color(0.18, 0.03, 0.02))
-	cl.add_theme_constant_override("outline_size", 6)
-	U.full(cl)
-	seal.add_child(cl)
+	seal.add_child(U.full(cl))
 	add_child(seal)
 	queue_redraw()
 	return self
@@ -129,7 +129,7 @@ func _big(d: Dictionary, context := {}) -> Array:
 		var hits := int(d.get("hits", 1))
 		return [str(dmg) + ("×%d" % hits if hits > 1 else ""), Color(0.50, 0.12, 0.08)]
 	if int(d.get("block", 0)) > 0:
-		return [str(int(d.block)), Color(0.16, 0.24, 0.30)]
+		return [str(T.Effects.guard(d,context)), Color(0.16, 0.24, 0.30)]
 	return ["", U.INK]
 
 ## Two short lines remain readable in a fanned hand. An ellipsis points to further
@@ -157,18 +157,21 @@ func _effects(d: Dictionary, w: float, context: Dictionary) -> void:
 				term = span[2]
 				if span[3]:
 					text = value
-		var edge := roundf(w * 0.155)
+		var edge := roundf(w * 0.165)
 		var suffix := "…" if more > 0 else ""
-		var fs := maxi(9,roundi(w * (0.138 if count==1 else 0.124)))
-		var width := floorf(w*0.86-edge-2)
+		var fs := maxi(10,roundi(w * (0.18 if count==1 else 0.15)))
+		var width := floorf(w*0.90-edge-2)
 		while fs > 8 and face.get_string_size(text+suffix,HORIZONTAL_ALIGNMENT_LEFT,-1,fs).x > width:
 			fs -= 1
-		var label := U.title(text+suffix,fs,U.INK if i==0 else U.RUST)
+		var label := U.title(text+suffix,fs,U.BONE if i==0 else U.GOLD)
+		# The row has its own interactive glyph. A second inline icon clips the value.
+		label.literal = true
+		label.add_theme_font_override("font",face)
 		label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		label.clip_text = true
 		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		var tw := minf(width,ceilf(face.get_string_size(text+suffix,HORIZONTAL_ALIGNMENT_LEFT,-1,fs).x)+1)
-		var mid := w * (1.116 + (i-(count-1)*0.5)*0.197)
+		var mid := w * (1.154 + (i-(count-1)*0.5)*0.197)
 		var x := floorf((w-edge-tw-2)/2.0)
 		var symbol: String = rows[i].icon
 		var icon: TextureRect
@@ -187,14 +190,16 @@ func _effects(d: Dictionary, w: float, context: Dictionary) -> void:
 
 func _caption(copy: String, w: float, area: Rect2, ratio: float) -> void:
 	var fs := roundi(w * ratio)
-	var l := U.label(copy, fs, U.INK, HORIZONTAL_ALIGNMENT_CENTER)
-	l.literal = area.position.y < 0.5
+	var l := U.label(copy, fs, U.BONE, HORIZONTAL_ALIGNMENT_CENTER)
+	l.literal = area.position.y < 0.9
+	l.add_theme_color_override("font_outline_color", Color("211213"))
+	l.add_theme_constant_override("outline_size", 3)
 	l.position = area.position * w
 	l.size = area.size * w
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.add_theme_constant_override("line_spacing", -2)
 	add_child(l)
-	var face := U.font("title" if area.position.y < 0.5 else "body")
+	var face := U.font("title" if l.literal else "body")
 	l.add_theme_font_override("font", face)
 	var lines := 1
 	while true:
@@ -211,56 +216,46 @@ func _caption(copy: String, w: float, area: Rect2, ratio: float) -> void:
 		fs -= 1
 	l.add_theme_font_size_override("font_size", fs)
 	l.size = area.size * w
-	if area.position.y > 0.5:
+	if not l.literal:
 		l.max_lines_visible = lines
 		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 
-func _woodcut(d: Dictionary) -> int:
-	if d.has("trap") or d.has("trap_all"):
-		return 8
-	if d.has("prayer") or id == "post":
-		return 10
-	if d.has("rot") or d.get("pool") == "curse":
-		return 11
-	if d.has("heal"):
-		return 7
-	if d.has("coat") or d.has("poison") or d.get("pool") == "brewed":
-		return 9
-	if d.has("bleed_plus"):
-		return 15
-	if d.has("reveal") or d.has("mark"):
-		return 6
-	if d.get("pool") == "trophy":
-		return 13
-	if d.has("mat"):
-		return {"iron": 0, "silver": 2, "aspen": 3, "fire": 4, "salt": 5}.get(d.mat, 12)
-	if d.has("block") or d.has("natisk_block"):
-		return 1
-	return 12 if d.has("dmg") else 14
+
 
 func set_state(sel: bool, can: bool) -> void:
 	selected = sel
 	playable = can
-	modulate = Color(1, 1, 1) if can else Color(0.74, 0.72, 0.70)
+	# Dim only the painting. A card the player cannot afford still needs legible rules.
+	get_node("Painting").modulate = Color.WHITE if can else Color(0.58,0.54,0.52)
 	queue_redraw()
+
+## A brief reveal in the reward row. Containers keep ownership of position.
+func reveal(delay: float) -> void:
+	modulate.a = 0
+	motion = create_tween().set_parallel()
+	motion.tween_property(self,"modulate:a",1.0,0.12).set_delay(delay)
+	motion.tween_property(self,"scale",Vector2.ONE,0.28).from(Vector2(0.08,0.87)).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).set_delay(delay)
+	motion.tween_property(self,"rotation",0.0,0.24).from(-0.09).set_delay(delay)
 
 func show_stack(count: int, matches: bool) -> void:
 	stack_size = count
 	suggested = matches
+	var badge_x := 3.0 if id == "anafema" else size.x-30.0
 	if matches:
 		get_child(0).self_modulate = Color(1.19,1.12,1.02)
 		var pin := PanelContainer.new()
 		pin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		pin.add_theme_stylebox_override("panel", U.Binding.new("tag","normal", Vector4(4,3,4,3)))
 		pin.add_child(U.icon_rect(D.card(id).get("mat","eye"),21))
-		pin.position = Vector2(size.x-25,-6)
+		pin.position = Vector2(badge_x,3)
 		add_child(pin)
 	if count > 1:
 		var tag := PanelContainer.new()
 		tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		tag.add_theme_stylebox_override("panel", U.Binding.new("tag","normal", Vector4(4,0,4,0)))
 		tag.add_child(U.title("×%d" % count,16,U.BONE))
-		tag.position = Vector2(size.x - 27, size.x * 0.89 - 21)
+		tag.reset_size()
+		tag.position = Vector2(3 if id == "anafema" else size.x-tag.size.x-3,32 if matches else 3)
 		add_child(tag)
 	queue_redraw()
 
@@ -268,7 +263,19 @@ func _draw() -> void:
 	for i in range(mini(3,stack_size),1,-1):
 		draw_texture_rect(U.tex("res://art/ui/card.png"),Rect2(Vector2(2,2)*(i-1),size),false,Color("897259"))
 	if selected:
-		draw_style_box(U.Binding.new("primary"), Rect2(Vector2(-4,-4),size+Vector2(8,8)))
+		draw_rect(Rect2(Vector2.ZERO,size).grow(2), Color("ffcd82"), true)
+	draw_rect(Rect2(Vector2.ZERO,size),Color("211213"))
+	draw_rect(Rect2(Vector2.ZERO,size).grow(-0.75), Color("edc599") if playable else Color("927f6c"), false,1.5)
+	var trim := Color("e6af6b") if playable else Color("927f6c")
+	U.Trim.rule(self,size.x*0.959,size.x*0.09,Color(trim,0.70))
+	for side in [0,1]:
+		var start := Vector2(size.x*side,size.y)
+		var dx := 1.0 if side==0 else -1.0
+		draw_colored_polygon(PackedVector2Array([start,start+Vector2(0,-size.x*0.13),start+Vector2(size.x*0.13*dx,0)]),trim)
+		U.Trim.lozenge(self,start+Vector2(0.048*dx,-0.048)*size.x,Vector2.ONE*size.x*0.03,U.RUST)
+	if selected:
+		var pos := Vector2(size.x/2,size.y)
+		draw_colored_polygon(PackedVector2Array([pos+Vector2(-10,-5),pos+Vector2(10,-5),pos+Vector2(10,9),pos+Vector2(0,4),pos+Vector2(-10,9)]), U.RED)
 
 func _gui_input(e: InputEvent) -> void:
 	if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
@@ -301,20 +308,26 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_SCROLL_BEGIN:
 		_hold_id += 1
 		_held = true
+	elif selected or (motion and motion.is_running()):
+		return
 	elif what == NOTIFICATION_MOUSE_ENTER and playable:
 		create_tween().tween_property(self, "scale", Vector2(1.05, 1.05), 0.08)
 	elif what == NOTIFICATION_MOUSE_EXIT:
 		create_tween().tween_property(self, "scale", Vector2(1, 1), 0.08)
 
 func _get_drag_data(_pos: Vector2) -> Variant:
-	if not draggable or not playable:
+	if not draggable or not playable or has_node("CardBack"):
 		return null
+	_hold_id += 1
+	_held = true
 	var prev := Control.new()
-	var ghost := duplicate(0)
+	var ghost := new().setup(id,size.x,cost,"",_context)
+	ghost.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
 	ghost.modulate = Color(1, 1, 1, 0.85)
 	ghost.position = -size / 2
 	ghost.rotation_degrees = -4
 	prev.add_child(ghost)
 	set_drag_preview(prev)
-	picked.emit(self)
-	return {"card": index, "zone": zone}
+	if not selected:
+		picked.emit(self)
+	return {"card": index, "zone": zone, "model": model}

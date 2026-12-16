@@ -26,10 +26,9 @@ func setup(scene: String, height: float, title := "", kicker := "", cb := Callab
 	pic.stretch_mode = TextureRect.STRETCH_SCALE
 	var mat := ShaderMaterial.new()
 	mat.shader = preload("res://game/panorama.gdshader")
-	mat.set_shader_parameter("focus",Vector2(0.61,0.45) if motif=="ferry" else focus)
-	var grade := Vector3(0.87,0.85,0.82) if scene.begins_with("sc_ledger") else Vector3(1.1,1.0,0.9)
-	mat.set_shader_parameter("light",LIGHT.get(motif,grade))
-	mat.set_shader_parameter("shade",0.66 if motif=="ferry" or scene=="sc_testimony" else (0.96 if captioned else 0.25))
+	mat.set_shader_parameter("focus",Vector2(0.5,0.45) if motif=="ferry" else focus)
+	mat.set_shader_parameter("light",LIGHT.get(motif,Vector3.ONE))
+	mat.set_shader_parameter("shade",0.66 if motif=="ferry" or scene=="sc_testimony" else (0.85 if captioned else 0.14))
 	pic.texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	pic.material = mat
 	add_child(U.full(pic))
@@ -37,11 +36,14 @@ func setup(scene: String, height: float, title := "", kicker := "", cb := Callab
 	ornament.mouse_filter = MOUSE_FILTER_IGNORE
 	add_child(ornament)
 	ornament.draw.connect(_frame.bind(ornament))
-	pic.resized.connect(func():
+	# The shader uses the same uniform cover scale on initial layout and on rotation.
+	var fit := func():
 		if pic.size.y > 0 and pic.size.x > 0:
 			var aspect := pic.size.aspect() / pic.texture.get_size().aspect()
 			mat.set_shader_parameter("crop",Vector2(minf(aspect,1),minf(1/aspect,1)))
-			ornament.queue_redraw())
+			ornament.queue_redraw()
+	pic.resized.connect(fit)
+	fit.call()
 	if kicker != "":
 		var tag := U.shade()
 		tag.add_theme_stylebox_override("panel",U.Binding.new("tag","normal",Vector4(14,4,14,4)))

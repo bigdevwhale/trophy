@@ -72,6 +72,8 @@ func _init() -> void:
 	v.add_child(_text)
 	_tap = U.hand("", 18, U.RUST, HORIZONTAL_ALIGNMENT_RIGHT, false)
 	v.add_child(_tap)
+	# Wrapping and inline symbols can grow the sheet after the first layout pass.
+	_note.resized.connect(_keep_on_screen)
 	add_child(_note)
 	add_child(_leaf)
 	visible = false
@@ -150,6 +152,12 @@ func _rect() -> Rect2:
 	r.position -= get_global_rect().position
 	return r.grow(8)
 
+func _keep_on_screen() -> void:
+	if not _note.is_visible_in_tree():
+		return
+	var inset := Vector2(8,8)
+	_note.position = _note.position.clamp(inset, (size - _note.size - inset).max(inset))
+
 func _place() -> void:
 	var host := get_parent() as Control
 	var want: Vector2 = host.size if host and host.size.x > 0 else get_viewport_rect().size
@@ -216,14 +224,16 @@ func _place() -> void:
 	var spot := _best_spot(Vector2(w, nh), r, has)
 	# On a wide screen a free note may fit beside a centred column: try it narrow and keep what covers less.
 	if not brief and not has and size.x >= 900:
-		var narrow := 290.0
+		var narrow := maxf(290.0, _tap.get_combined_minimum_size().x + 68.0)
 		var nh2 := _fit(narrow, false)
 		var spot2 := _best_spot(Vector2(narrow, nh2), r, has)
-		if _cover(Rect2(spot2, Vector2(narrow, nh2))) < _cover(Rect2(spot, Vector2(w, nh))):
+		if nh2 <= size.y-16 and _cover(Rect2(spot2, Vector2(narrow, nh2))) < _cover(Rect2(spot, Vector2(w, nh))):
 			_note.position = spot2
+			_keep_on_screen()
 			return
 		_fit(w, false)
 	_note.position = spot
+	_keep_on_screen()
 
 ## Lays the note out at width w and returns its height.
 func _fit(w: float, brief: bool) -> float:

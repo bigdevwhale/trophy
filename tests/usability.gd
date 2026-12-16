@@ -135,7 +135,13 @@ func test() -> void:
 		hand.get_child(1).picked.emit(hand.get_child(1))
 		check(view.b.h.block == 3 and view.b.threat_preview().loss == 1, "pond guard")
 		view._end_turn()
-		check(view.b.h.hp == 29, "incoming damage")
+		check(view.b.turn == 1 and view.b.h.power == 1,"first trophy still required")
+		hand.get_child(0).picked.emit(hand.get_child(0))
+		view.mv.target_chosen.emit(0)
+		check(view.b.trophies.size() == 1,"first trophy")
+		var forecast: int = view.b.threat_preview().loss
+		view._end_turn()
+		check(view.b.turn == 2 and view.b.h.hp == 30-forecast, "incoming damage")
 		await settle()
 		if view.portrait:
 			await tap(view.jlast_box)

@@ -42,7 +42,7 @@ godot --headless --path . -s tests/hunt.gd       # правила боя
 godot --headless --path . -s tests/rules.gd      # характер классов и коридоры баланса
 godot --headless --path . -s tests/run_sim.gd    # целые забеги, сыгранные ботом
 sh tools/shots.sh                                # скриншоты всех экранов в build/screens
-godot --headless --path . --export-debug Android build/trophy.apk
+godot --headless --path . --install-android-build-template --export-debug Android build/trophy.apk
 ```
 
 Заметки о дизайне, история баланса и полный список проверок (на английском) лежат в [docs/DESIGN.md](docs/DESIGN.md). Пакет: `com.trophy.game`. Тег `v*` собирает подписанный APK в GitHub Actions и публикует релиз с описанием из `CHANGELOG.md`.

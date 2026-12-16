@@ -25,6 +25,7 @@ var journal_panel: PanelContainer
 var status: HBoxContainer
 var status_bg: ColorRect
 var hand_box: Control
+var _flight := preload("res://game/card_motion.gd").new()
 var belt_box: HBoxContainer
 var end_btn: Button
 var reserve_btn: Button
@@ -50,7 +51,7 @@ var _last_play := ""
 var _played_id := ""
 var coach
 const LAIR_ART := {"miller": "sc_lair_miller"}
-var _tut := {}
+var _lesson_focus: Panel
 var _banner: PanelContainer
 
 ## A short, non-blocking cue. The journal and status strip keep the details.
@@ -98,7 +99,10 @@ func setup(battle, o := {}) -> void:
 	b = battle
 	opts = o
 	U.full(self)
-	var table := U.backdrop("res://art/bg/desk.png", 0.46)
+	var table := U.backdrop("res://art/amber/table.png", 0.64)
+	var surface: TextureRect = table.get_child(0)
+	surface.resized.connect(func():
+		surface.texture = U.tex(U.scene_art("res://art/amber/table.png",surface.size.y > surface.size.x * 1.05)))
 	add_child(table)
 	mv = MV.new()
 	add_child(mv)
@@ -108,6 +112,7 @@ func setup(battle, o := {}) -> void:
 		var lair: String = LAIR_ART.get(b.body.fam, "lair_" + b.body.fam)
 		if ResourceLoader.exists("res://art/bg/%s.jpg" % lair):
 			art = lair
+	mv.reveal_weakness = opts.get("tutorial",false)
 	mv.setup(b, art)
 	mv.target_chosen.connect(_on_target)
 	mv.target_inspected.connect(_inspect_target)
@@ -135,9 +140,10 @@ func setup(battle, o := {}) -> void:
 	journal_panel.add_child(journal_col)
 	add_child(journal_panel)
 	status_bg = ColorRect.new()
-	status_bg.color = Color(0.03, 0.035, 0.035, 0.72)
+	status_bg.color = Color("2a1515ed")
 	status_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(status_bg)
+	status_bg.draw.connect(func(): U.Trim.rule(status_bg,2,8,Color("cd965d")))
 	threat = PanelContainer.new()
 	threat.add_theme_stylebox_override("panel", U.Binding.new("button","normal",Vector4(23,2,23,2)))
 	var ru := M.lang() == "ru"
@@ -170,10 +176,11 @@ func setup(battle, o := {}) -> void:
 	hand_box = Control.new()
 	hand_box.add_to_group("coach_avoid")
 	add_child(hand_box)
+	add_child(_flight)
 	belt_box = U.hbox(6)
 	add_child(belt_box)
 	jlast_box = PanelContainer.new()
-	jlast_box.add_theme_stylebox_override("panel", U.Binding.new("book","normal",Vector4(12,2,4,4)))
+	jlast_box.add_theme_stylebox_override("panel", U.Binding.new("button","normal",Vector4(5,2,5,4)))
 	jlast_box.mouse_filter = Control.MOUSE_FILTER_STOP
 	jlast_box.gui_input.connect(func(e):
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
@@ -183,16 +190,19 @@ func setup(battle, o := {}) -> void:
 	history.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	jlast_box.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	jlast_box.add_child(history)
-	var log_title := U.title("Журнал" if ru else "Journal",16,U.INK)
+	var log_title := U.title("Журнал" if ru else "Journal",18,U.BONE)
 	log_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	log_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	history.add_child(log_title)
 	add_child(jlast_box)
-	end_btn = U.round_seal(T.t("end_turn"), _end_turn, 92)
+	end_btn = U.seal_button(T.t("end_turn"), _end_turn, 18) if b.belt.is_empty() else U.round_seal(T.t("end_turn"), _end_turn, 88)
 	add_child(end_btn)
 	reserve_btn = U.button(T.t("use_reserve"), _use_reserve, 16)
 	add_child(reserve_btn)
 	hint = U.hand("", 19, U.GOLD, HORIZONTAL_ALIGNMENT_CENTER, false)
+	if opts.get("tutorial",false):
+		hint.literal = true
+		hint.add_theme_color_override("font_color",Color("ffe5ae"))
 	hint.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	hint.clip_text = true
 	hint.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -206,7 +216,8 @@ func setup(battle, o := {}) -> void:
 					return
 			_explain("Нажмите на карту, затем на метку зверя. Удерживайте карту для чтения. Карты защиты срабатывают сразу." if ru else "Tap a card, then a mark on the beast. Hold a card to read it. Guard cards take effect immediately.",hint))
 	add_child(hint)
-	piles = U.hand("", 17, U.DIM, HORIZONTAL_ALIGNMENT_CENTER, false)
+	piles = U.hand("", 17, U.BONE, HORIZONTAL_ALIGNMENT_CENTER, false)
+	piles.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	piles.mouse_filter = Control.MOUSE_FILTER_STOP
 	piles.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	piles.gui_input.connect(func(e):
@@ -224,8 +235,8 @@ func setup(battle, o := {}) -> void:
 	U.ambience("fight")
 	_intro()
 	_drain_events()
-	_sync()
-	_layout.call_deferred()
+	_layout()
+	_sync("open")
 
 func _intro() -> void:
 	if b.body.has("rival"):
@@ -249,9 +260,7 @@ func _intro() -> void:
 				_jline("%s: %s" % [T.nm(D.bosses[bk]), D.bosses[bk].get("rule_" + M.lang(), "")], Color(0.95, 0.7, 0.5))
 		if rl == "water":
 			_rule("water", T.nm(D.bosses.miller))
-	if opts.get("tutorial", false):
-		_tut_start.call_deferred()
-	elif not M.d.get("tips", {}).has("hold") and M.d.get("explain", true):
+	if not opts.get("tutorial", false) and not M.d.get("tips", {}).has("hold") and M.d.get("explain", true):
 		hint.text = "Выберите карту. Удерживайте её для справки." if M.lang() == "ru" else "Choose a card. Hold it for details."
 		M.d["tips"] = M.d.get("tips", {})
 		M.d.tips["hold"] = true
@@ -286,6 +295,10 @@ func _intro() -> void:
 # ---------------------------------------------------------------- layout
 
 func _layout() -> void:
+	for c in hand_box.get_children():
+		_flight.stop(c)
+	for c in _flight.get_children():
+		c.queue_free()
 	portrait = size.y > size.x * 1.05
 	var w := size.x
 	var h := size.y
@@ -293,9 +306,10 @@ func _layout() -> void:
 		mv.compact = portrait
 		mv.refresh()
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if portrait else TextServer.AUTOWRAP_OFF
-	hint.max_lines_visible = 2 if portrait else 1
+	var lesson: bool = opts.get("tutorial",false)
+	hint.max_lines_visible = 2 if portrait or lesson else 1
 	hint.add_theme_constant_override("line_spacing", -3)
-	hint.add_theme_font_size_override("font_size", 17 if portrait else 19)
+	hint.add_theme_font_size_override("font_size", 18 if portrait else 19)
 	hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	if is_instance_valid(_over):
 		_over.queue_free()
@@ -309,7 +323,7 @@ func _layout() -> void:
 	var short_reserve: bool = portrait and b.belt.size() >= 3
 	reserve_btn.text = T.t("reserve" if short_reserve else "use_reserve")
 	if portrait:
-		var mh := minf(h * 0.54, maxf(h * 0.375, h - 439))
+		var mh := minf(h * 0.54, maxf(h * 0.375, h - 451))
 		mv.position = Vector2.ZERO
 		mv.bottom_pad = 0.0
 		mv.size = Vector2(w, mh)
@@ -326,15 +340,16 @@ func _layout() -> void:
 		jlast_box.size = Vector2(98, 57)
 		var hy := mh + sh + 58
 		hint.position = Vector2(16, hy)
-		hint.size = Vector2(w - 32, 46)
-		hand_box.position = Vector2(6, hy + 48)
-		hand_box.size = Vector2(w - 12, h - hy - 48 - 96)
-		piles.visible = false
-		end_btn.size = Vector2(88, 88)
-		end_btn.position = Vector2(w - 98, h - 94)
+		hint.size = Vector2(w - 32, 58)
+		hand_box.position = Vector2(6, hy + 60)
+		hand_box.size = Vector2(w - 12, h - hy - 60 - 96)
+		end_btn.size = Vector2(174, 56) if b.belt.is_empty() else Vector2(88,88)
+		_place_end_button()
 		reserve_btn.position = Vector2(10, h - 66)
 		reserve_btn.size = Vector2(98 if short_reserve else 150, 54)
 		belt_box.position = Vector2(reserve_btn.get_rect().end.x + 10, h - 94)
+		piles.position = Vector2(162,h-72)
+		piles.size = Vector2(w-350,56)
 	else:
 		# The place takes most of the height; the status strip lies over its foot, the beast stands behind it.
 		# The journal keeps a column only on wide screens; otherwise it folds into a button like on the phone,
@@ -342,7 +357,8 @@ func _layout() -> void:
 		var side_journal := w >= 1500
 		var jw := clampf(w * 0.22, 280, 360) if side_journal else 0.0
 		var mw := w - jw
-		var mh := h * 0.62
+		var lesson_space := 28 if lesson else 0
+		var mh := h * 0.62 - lesson_space
 		sh = 60.0
 		mv.position = Vector2.ZERO
 		mv.bottom_pad = sh
@@ -367,33 +383,49 @@ func _layout() -> void:
 			status.size = Vector2(threat.position.x - 24, sh - 6)
 		status.position = Vector2(12, mh - sh + 3)
 		hint.position = Vector2(0, mh + 2)
-		hint.size = Vector2(w, 26)
+		hint.size = Vector2(w, 26 + lesson_space)
 		var left := 225 if b.belt.size() >= 3 else 150
-		hand_box.position = Vector2(left, mh + 28)
-		hand_box.size = Vector2(w - left - 150, h - mh - 28)
-		end_btn.size = Vector2(110, 110)
-		end_btn.position = Vector2(w - 130, h - 124)
-		piles.visible = true
-		piles.position = Vector2(w - 150, mh + 30)
+		hand_box.position = Vector2(left, mh + 28 + lesson_space)
+		hand_box.size = Vector2(w - left - 150, h - mh - 28 - lesson_space)
+		end_btn.size = Vector2(142, 56) if b.belt.is_empty() else Vector2(110,110)
+		end_btn.position = Vector2(w - 75 - end_btn.size.x/2, h - end_btn.size.y - 14)
+		piles.position = Vector2(w - 150, mh + 30 + lesson_space)
 		piles.size = Vector2(150, 44)
 		reserve_btn.position = Vector2(12, h - 70)
 		reserve_btn.size = Vector2(130, 54)
 		belt_box.position = Vector2(12, mh + sh + 6)
 	_place_banner()
+	_update_piles()
 	var cards := hand_box.get_children()
-	if not cards.is_empty() and absf(cards[0].size.x - _card_w()) > 2:
-		_sync()
+	if not cards.is_empty() and (absf(cards[0].size.x - _card_w()) > 2 or lesson):
+		_sync("resize")
 		return
+	_pile_layout()
 	_layout_hand()
+
+func _pile_layout() -> void:
+	_flight.layout(size,portrait,not reserve_btn.visible and b.belt.is_empty(),hand_box.get_rect(),b.draw_pile.size(),b.discard.size())
+
+func _update_piles() -> void:
+	# In portrait the reserve button replaces the illustrated piles.
+	piles.visible = not portrait or (reserve_btn.visible and b.belt.is_empty())
+	var ru := M.lang() == "ru"
+	var pattern := ("Сумка %d\nСброс %d" if ru else "Draw %d\nSpent %d") if portrait else ("Сумка %d · сброс %d" if ru else "Draw %d · spent %d")
+	piles.text = pattern % [b.draw_pile.size(), b.discard.size()]
+
+func _place_end_button() -> void:
+	if portrait:
+		if b.belt.is_empty():
+			end_btn.position = Vector2(size.x-end_btn.size.x-12 if reserve_btn.visible else (size.x-end_btn.size.x)/2, size.y-72)
+		else:
+			end_btn.position = Vector2(size.x-98, size.y-94)
 
 func _card_w() -> float:
 	var n := maxi(5, b.hand.size())
-	# on a phone the cards overlap more in the fan, so each one is bigger and easier to read
-	var cw := hand_box.size.x / (n * (0.9 if portrait else 0.84))
-	cw = minf(cw, (hand_box.size.y - 34) / 1.4)
-	return clampf(cw, 75.0, 172.0)
+	var cw := (hand_box.size.x - (n-1)*3) / n
+	return clampf(minf(cw, (hand_box.size.y - 24) / 1.4), 70.0, 172.0)
 
-## The hand is held as a fan: cards overlap on a gentle arc, the chosen one rises and straightens.
+## Keep the normal hand level. Larger hands fan out around the selected card.
 func _layout_hand() -> void:
 	var cards := hand_box.get_children()
 	var n := cards.size()
@@ -401,16 +433,17 @@ func _layout_hand() -> void:
 		return
 	var cw: float = cards[0].size.x
 	var ch: float = cards[0].size.y
-	var step := minf(cw * 1.03, (hand_box.size.x - cw * (1.3 if portrait else 1.45)) / maxf(1, n - 1))
+	var fan := n > 5
+	var step := minf(cw+4, (hand_box.size.x - cw * (1.33 if fan else 1.04)) / maxf(1, n - 1))
 	var total := cw + step * (n - 1)
 	var x0 := (hand_box.size.x - total) / 2.0
 	var mid := (n - 1) / 2.0
-	var max_drop := minf(mid * mid * 4.0, 19.0) + cw * 0.12
+	var max_drop := minf(mid * mid * 4.0, 19.0) + cw * 0.12 if fan else 0.0
 	for i in n:
 		var c: Control = cards[i]
 		var k := (i - mid)
-		var ang := k * ((3.0 if portrait else 4.0) if n > 1 else 0.0)
-		var drop := minf(k * k * 4.0, 19.0)
+		var ang := k * ((3.0 if portrait else 4.0) if fan else 0.0)
+		var drop := minf(k * k * 4.0, 19.0) if fan else 0.0
 		var y := maxf(ch * 0.10, (hand_box.size.y - ch - max_drop) / 2.0) + drop
 		c.pivot_offset = Vector2(cw / 2, ch)
 		if c.selected:
@@ -431,18 +464,22 @@ func _layout_hand() -> void:
 # ---------------------------------------------------------------- state -> screen
 
 func _card_context(belt := false) -> Dictionary:
-	return {"coat":b.coat, "faith":b.h.faith, "belt":belt,
+	return {"coat":b.coat, "faith":b.h.faith, "belt":belt, "guard_value":b.guard_value,
 		"poison_plus":b.chv("poison_plus"), "trap_plus":b.chv("trap_plus"),
 		"no_fire":b.place.get("no_fire",0)}
 
-func _sync() -> void:
+func _sync(reason := "", wait := 0.0) -> void:
+	var old := []
 	for c in hand_box.get_children():
+		old.append(_flight.pose(c))
 		hand_box.remove_child(c)
 		c.queue_free()
 	var cw := _card_w() if hand_box.size.x > 0 else 140.0
 	var context := _card_context()
+	var required := _lesson_card()
 	for i in b.hand.size():
 		var c = CardW.new()
+		c.model = b.hand[i]
 		c.setup(b.hand[i].id, cw, b.cost_of(b.hand[i]), "", context)
 		c.index = i
 		c.zone = "hand"
@@ -450,7 +487,7 @@ func _sync() -> void:
 		for t in b.targets_for(b.hand[i]):
 			if b.can_play(i, t):
 				can = true
-		c.set_state(_sel_zone == "hand" and _sel == i, can)
+		c.set_state(_sel_zone == "hand" and _sel == i, can and (required == "" or c.id == required))
 		c.picked.connect(_on_pick)
 		c.inspected.connect(_inspect_card)
 		hand_box.add_child(c)
@@ -461,6 +498,7 @@ func _sync() -> void:
 		if b.belt[i].used:
 			continue
 		var c = CardW.new()
+		c.model = b.belt[i]
 		c.setup(b.belt[i].id, 64.0, 0, "", _card_context(true))
 		c.index = i
 		c.zone = "belt"
@@ -469,9 +507,12 @@ func _sync() -> void:
 		c.inspected.connect(_inspect_card)
 		belt_box.add_child(c)
 	reserve_btn.visible = b.can_use_reserve()
+	_place_end_button()
 	end_btn.disabled = b.result != ""
+	if opts.get("tutorial",false):
+		end_btn.self_modulate = Color("aca097") if required != "" else Color.WHITE
 	var ru := M.lang() == "ru"
-	piles.text = ("сумка %d · сброс %d" if ru else "satchel %d · spent %d") % [b.draw_pile.size(), b.discard.size()]
+	_update_piles()
 	# nothing left worth playing: say so once and let the seal breathe
 	var any := false
 	for c in hand_box.get_children():
@@ -509,27 +550,13 @@ func _sync() -> void:
 	var valid := []
 	var preview := {}
 	var reactions := {}
-	var tutorial: bool = opts.get("tutorial", false) and b.turn == 1
-	if tutorial and not stuck and _sel < 0:
-		hint.text = Coach.txt(D.tutorial.fight.play if b.played == 0 else D.tutorial.fight.end)
-		if b.played == 1 and b.h.block == 0 and hand_box.get_children().any(func(c): return c.id == "uklon" and c.playable):
-			hint.text = "Сыграйте «Уклон» для защиты" if ru else "Play Sidestep for guard"
-		for card in hand_box.get_children():
-			if (b.played == 0 and card.id == "sol") or (b.played == 1 and b.h.block == 0 and card.id == "uklon"):
-				var guide := card.create_tween().set_loops()
-				guide.tween_property(card,"modulate",Color(1.4,1.3,1.1),0.6)
-				guide.tween_property(card,"modulate",Color.WHITE,0.6)
-				card.modulate = Color(1.23,1.16,1.04)
-				break
 	if _sel >= 0:
 		var c = b.hand[_sel] if _sel_zone == "hand" and _sel < b.hand.size() else (b.belt[_sel] if _sel_zone == "belt" and _sel < b.belt.size() else null)
 		if c:
 			valid = b.targets_for(c)
-			preview = b.damage_preview(_sel, _sel_zone == "belt", M.knows_weak(b.body.fam),reactions)
+			preview = b.damage_preview(_sel, _sel_zone == "belt", mv.reveal_weakness or M.knows_weak(b.body.fam),reactions)
 			var prompt := T.t("tap_part")
-			if tutorial and b.played == 0 and c.id == "sol":
-				prompt = "Нажмите на «Руки»" if ru else "Tap Arms"
-			elif not -1 in valid:
+			if not -1 in valid:
 				prompt = "Выберите часть" if ru else "Choose a part"
 			elif valid == [-1]:
 				prompt = "Нажмите на тело" if ru else "Tap the body"
@@ -543,17 +570,35 @@ func _sync() -> void:
 					detail = ("%s · ! усиливает зверя" if ru else "%s · ! enrages the beast") % T.mat(material)
 				else:
 					detail = ("%s · +%d за слабость" if ru else "%s · +%d weakness") % [T.mat(material),bonus]
-				if not tutorial:
-					prompt = "Выберите цель" if ru else "Choose target"
-			elif tutorial and b.played == 0 and c.id == "udar":
-				detail = "Железо · 6 без бонуса" if ru else "Iron · 6 without bonus"
-			if b.cyc >= 0 and b.parts[b.cyc].silhouette and preview.get(b.cyc,"") == "?" and not tutorial:
+				prompt = "Выберите цель" if ru else "Choose target"
+			if b.cyc >= 0 and b.parts[b.cyc].silhouette and preview.get(b.cyc,"") == "?":
 				detail = "Урон по тени скрыт" if ru else "Damage to shadow unknown"
-			hint.text = prompt + "  ·  " + detail
+			if portrait:
+				var name := T.card_name(c.id)
+				if detail.begins_with(name+"  ›"):
+					hint.text = name + "  ›\n" + prompt
+				else:
+					if valid.has(-1) and valid.size() > 1:
+						prompt = "Выберите цель" if ru else "Choose target"
+					hint.text = name + "  ·  " + prompt + "\n" + detail
+			else:
+				hint.text = prompt + "  ·  " + detail
 	if b.result != "":
 		hint.text = ""
+	elif opts.get("tutorial",false):
+		if required != "" and _sel >= 0:
+			valid = [0]
+			preview.erase(-1)
+			preview.erase(1)
+			reactions.erase(-1)
+			reactions.erase(1)
+		_lesson_hint(stuck)
 	mv.set_valid(valid, preview, reactions)
 	_layout_hand()
+	_pile_layout()
+	if reason != "resize" and b.result == "":
+		var source := reserve_btn.get_rect().get_center() if reason == "reserve" else _flight.deck
+		_flight.arrange(hand_box.get_children(),old,source,wait)
 
 func _update_threat() -> void:
 	_forecast = b.threat_preview()
@@ -619,9 +664,9 @@ func _status() -> void:
 		c.queue_free()
 	var ru := M.lang() == "ru"
 	status.add_theme_constant_override("separation", 3)
-	_stat("hp", "Здоровье" if ru else "Health", "%d/%d" % [b.h.hp, b.h.max], U.icon("stat_hp"), Color("ffad97"))
-	_stat("guard", "Защита" if ru else "Guard", str(b.h.block), U.icon("stat_guard"), Color("c2e6e5"))
-	_stat("power", "Сила" if ru else "Power", str(b.h.power), U.icon("stat_power"), U.GOLD)
+	_stat("hp", "Здоровье" if ru else "Health", "%d/%d" % [b.h.hp, b.h.max], U.ornament("heart"), Color("ffad97"))
+	_stat("guard", "Защита" if ru else "Guard", str(b.h.block), U.ornament("guard"), Color("c2e6e5"))
+	_stat("power", "Сила" if ru else "Power", str(b.h.power), U.ornament("power"), U.GOLD)
 	var extra := []
 	var bonus: int = b.ferocity() + b.time_bonus()
 	if bonus > 0:
@@ -684,17 +729,11 @@ func _stat(key: String, caption: String, value: String, icon: Texture2D, color: 
 	amount.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	row.add_child(amount)
 	if key == "hp":
-		var life := ProgressBar.new()
-		life.show_percentage = false
-		life.max_value = b.h.max
-		life.value = b.h.hp
-		life.custom_minimum_size = Vector2(68,5)
+		var life := Control.new()
+		life.custom_minimum_size = Vector2(76,9)
 		life.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		for style in ["background","fill"]:
-			var paint := StyleBoxFlat.new()
-			paint.bg_color = Color("bb4331") if style == "fill" else Color("4d2420")
-			paint.set_corner_radius_all(2)
-			life.add_theme_stylebox_override(style,paint)
+		life.draw.connect(func():
+			U.Trim.life(life,Vector2(6,4.5),64,float(b.h.hp)/maxf(1,b.h.max)))
 		box.add_child(life)
 	if not primary:
 		box.add_child(U.title(caption + " ›", 14, U.BONE))
@@ -898,6 +937,10 @@ func _show_log() -> void:
 func _on_pick(c) -> void:
 	if b.result != "":
 		return
+	var required := _lesson_card()
+	if required != "" and c.id != required:
+		_lesson_hint(false,true)
+		return
 	if _sel == c.index and _sel_zone == c.zone:
 		_sel = -1
 		hint.text = ""
@@ -931,11 +974,36 @@ func _on_target(t: int) -> void:
 	_play(t)
 
 func _on_drop(data: Dictionary, t: int) -> void:
+	var pile: Array = b.hand if data.zone == "hand" else b.belt
+	if data.card < 0 or data.card >= pile.size() or (data.has("model") and not is_same(pile[data.card],data.model)):
+		return
 	_sel = int(data.card)
 	_sel_zone = data.zone
-	_play(t)
+	_play(t,true)
 
-func _play(t: int) -> void:
+func _cast_card(t: int, id: String, dragged: bool) -> float:
+	var zone := hand_box if _sel_zone == "hand" else belt_box
+	for c in zone.get_children():
+		if c.index != _sel:
+			continue
+		var effect: Dictionary = D.card(id)
+		var dest: Vector2
+		if t >= -1:
+			dest = mv.position + mv._anchor_px.get(t,mv.fig_rect.get_center())
+		else:
+			var slot := 1 if effect.has("block") else (0 if effect.has("heal") else 2)
+			dest = status.position + status.get_child(slot).get_rect().get_center()
+		return _flight.play(c,dest,_sel_zone == "belt" or effect.get("exhaust",false),dragged)
+	return 0.0
+
+func _play(t: int, dragged := false) -> void:
+	var required := _lesson_card()
+	if required != "" and (b.hand[_sel].id != required or t != (-2 if required == "uklon" else 0)):
+		if b.hand[_sel].id != required:
+			_sel = -1
+		_sync()
+		_lesson_hint(false,true)
+		return
 	var guard_before: int = b.h.block
 	var ok := false
 	var id := ""
@@ -955,28 +1023,42 @@ func _play(t: int) -> void:
 	_played_id = id
 	_last_play = T.card_name(id) + (" → " + _target_name(t) if t != -2 else "")
 	U.sfx("card")
-
+	var landing := _cast_card(t,id,dragged)
 	_sel = -1
 	hint.text = ""
-	_drain_events()
+	_drain_events(landing)
 	if b.h.block > guard_before and D.card(id).has("block"):
 		var gained := ("Защита +%d" if M.lang()=="ru" else "Guard +%d") % (b.h.block-guard_before)
-		_jline(T.card_name(id) + "  ·  " + gained, U.BONE, "guard", T.card_text(id) + "\n" + gained)
-	_sync()
-	if opts.get("tutorial", false) and b.turn == 1 and b.played == 1 and b.h.block == 0:
-		coach.push({"text": Coach.txt(D.tutorial.fight.guard), "at": threat})
+		_jline(T.card_name(id) + "  ·  " + gained, U.BONE, "guard", T.card_text(id,_card_context(_sel_zone=="belt")))
+	_sync("play",landing)
 	_check_end()
 
 func _end_turn() -> void:
 	if b.result != "" or coach.busy():
 		return
+	if _lesson_card() != "":
+		_lesson_hint(false,true)
+		return
 	_sel = -1
 	_last_play = T.t("end_turn")
 	var tut_end: bool = opts.get("tutorial", false) and b.turn == 1
+	var before: Array = b.discard.duplicate()
+	var keep := mini(2,b.hand.size()) if b.h.roots > 0 else 0
 	b.end_turn()
+	var cards := hand_box.get_children()
+	for i in cards.size():
+		var card = cards[i]
+		if i >= cards.size()-keep and b.hand.any(func(entry): return is_same(entry,card.model)):
+			continue
+		_flight.discard(card,i*0.026)
 	hint.text = ""
 	_drain_events()
-	_sync()
+	var wait := 0.17 if cards.size()>keep else 0.0
+	# A card from the discard pile can reappear immediately, even with no draw pile left.
+	if b.result=="" and before.any(func(old): return b.draw_pile.any(func(c): return is_same(c,old)) or b.hand.any(func(c): return is_same(c,old))):
+		_flight.reshuffle(wait)
+		wait += 0.29
+	_sync("turn",wait)
 	_check_end()
 	if tut_end and b.result == "":
 		_pulse_journal()
@@ -988,7 +1070,7 @@ func _use_reserve() -> void:
 		_last_play = T.t("use_reserve")
 		_rule("reserve", T.t("reserve"))
 		_drain_events()
-		_sync()
+		_sync("reserve")
 
 func _target_name(t: int) -> String:
 	if t == -1:
@@ -1001,7 +1083,11 @@ func _target_name(t: int) -> String:
 
 # ---------------------------------------------------------------- events -> journal, rules, animation
 
-func _drain_events() -> void:
+func _land_hit(target: int, damage: int) -> void:
+	U.sfx("hit")
+	mv.flash(target, damage)
+
+func _drain_events(landing := 0.0) -> void:
 	var ru := M.lang() == "ru"
 	var hits := []
 	var storm := false
@@ -1073,9 +1159,13 @@ func _drain_events() -> void:
 			"reserve":
 				_jline(T.t("use_reserve"),U.GOLD,"satchel",Coach.txt(D.tutorial.status.reserve))
 			"hit":
-				U.sfx("hit")
 				hits.append(int(e.dmg))
-				mv.flash(int(e.target), int(e.dmg))
+				if landing > 0:
+					var timing := create_tween()
+					timing.tween_interval(landing+minf(0.18,(hits.size()-1)*0.055))
+					timing.tween_callback(_land_hit.bind(int(e.target),int(e.dmg)))
+				else:
+					_land_hit(int(e.target),int(e.dmg))
 				if int(e.target) >= 0:
 					_rule("hit_part", _last_play)
 			"natisk":
@@ -1084,7 +1174,6 @@ func _drain_events() -> void:
 				var bonus: int = b.WEAK + b.chv("weak_plus")
 				_jline(("%s  ·  +%d за слабость" if ru else "%s  ·  +%d weakness") % [T.mat(e.mat).capitalize(),bonus],U.GOLD,e.mat,_material_help(e.mat))
 				_rule("weak", _last_play)
-				_tut_once("weak", int(e.target))
 				_learn_weak(int(e.target))
 			"foreign":
 				_jline(("%s  ·  0 урона, свирепость +1" if ru else "%s  ·  0 damage, ferocity +1") % T.mat(e.mat).capitalize(),U.RED,e.mat,_material_help(e.mat))
@@ -1099,9 +1188,9 @@ func _drain_events() -> void:
 				_jline(("Отрублено: %s.%s" if ru else "%s severed.%s") % [D.part_name(p, M.lang()), (" Трофей." if ru else " A trophy.") if e.trophy else ""], U.GOLD)
 				if e.trophy and p.has("relic"):
 					_jline(("Редкий трофей · " if ru else "Rare trophy · ") + T.nm(D.relics[p.relic]),U.GOLD)
-				M.know_part(p.fam, p.id)
+				if not opts.get("practice",false):
+					M.know_part(p.fam, p.id)
 				_rule("trophy", D.part_name(p, M.lang()))
-				_tut_once("cut", -3)
 				if not opts.get("tutorial", false):
 					_rule("ferocity", D.part_name(p, M.lang()))
 					_rule("bleed", D.part_name(p, M.lang()))
@@ -1113,7 +1202,8 @@ func _drain_events() -> void:
 					_reply_turn = _pages.size()
 					_pages[-1] += "[center][color=#823421]— %s —[/color][/center]\n" % ("Ответ зверя" if ru else "Beast responds")
 				var p2: Dictionary = b.parts[int(e.part)]
-				M.know_part(p2.fam, p2.id, "act")
+				if not opts.get("practice",false):
+					M.know_part(p2.fam, p2.id, "act")
 				_jline(("Бьёт: %s." if ru else "%s strikes.") % D.part_name(p2, M.lang()), U.DIM)
 			"hurt":
 				_turn_loss += int(e.dmg)
@@ -1245,6 +1335,8 @@ func _drain_events() -> void:
 	_last_play = ""
 
 func _learn_weak(t: int) -> void:
+	if opts.get("practice",false):
+		return
 	if t == -1:
 		M.know_weak(b.body.fam)
 	elif t >= 0:
@@ -1270,6 +1362,8 @@ func _pulse_journal() -> void:
 
 ## A rule fires for the first time: one line in the journal, highlighted once.
 func _rule(id: String, case_text: String) -> void:
+	if opts.get("practice",false):
+		return
 	if opts.get("tutorial", false) and not id in ["hit_part", "trophy", "weak"]:
 		return
 	if not M.d.get("explain", true):
@@ -1293,11 +1387,15 @@ func _shake() -> void:
 func _check_end() -> void:
 	if b.result == "" or _over != null:
 		return
-	M.save()
+	if not opts.get("practice",false):
+		M.save()
+	if opts.get("tutorial",false):
+		_lesson_mark(null)
 	coach.stop()
 	# Floating damage has a higher z-index than the paper. Stop showing the
 	# battlefield as soon as the result takes over, including on rotation.
 	mv.hide()
+	_flight.hide()
 	U.sfx("bell" if b.result == "win" else "breath")
 	journal_panel.modulate = Color(0.55,0.55,0.55)
 	_result_panel()
@@ -1309,7 +1407,7 @@ func _result_panel() -> void:
 	_over = Control.new()
 	U.full(_over)
 	add_child(_over)
-	_over.add_child(U.backdrop("res://art/bg/"+place+".jpg",0.55))
+	_over.add_child(U.backdrop(U.scene_art("res://art/bg/"+place+".jpg",portrait),0.58))
 	_over.add_child(Atmos.new().setup(Vector2(0.5,0.22),0.8 if won else 0.1,0.75))
 	var center := CenterContainer.new()
 	U.full(center)
@@ -1376,11 +1474,20 @@ func _result_panel() -> void:
 		line = "Гроза и Жатва за один бой" if ru else "Storm and Reap in one fight"
 	elif won and b.full_haul():
 		line = "Собраны все трофеи" if ru else "All trophies collected"
+	var next := T.t("next")
+	if opts.get("tutorial",false):
+		if not won:
+			next = "Повторить бой" if ru else "Retry fight"
+			line = "Перед концом хода проверьте прогноз. Защита действует один ход." if ru else "Check the forecast before ending your turn. Guard lasts one turn."
+		else:
+			next = "К Скупщику" if ru else "Meet the Buyer"
+			if not b.full_haul():
+				line = "Трофей можно продать или оставить." if ru else "Sell your trophy or keep it."
 	if line != "":
-		v.add_child(U.hand(line,22,accent,HORIZONTAL_ALIGNMENT_CENTER))
+		v.add_child(U.hand(line,20,accent,HORIZONTAL_ALIGNMENT_CENTER))
 	if not won:
 		v.add_child(U.button("Последний ход" if ru else "Last turn",_show_log,19))
-	v.add_child(U.seal_button(T.t("next"),func(): finished.emit(b.result),22))
+	v.add_child(U.seal_button(next,func(): finished.emit(b.result),22))
 	move_child(coach,-1)
 
 # ---------------------------------------------------------------- the mentor: tutorial and what things mean
@@ -1388,23 +1495,88 @@ func _result_panel() -> void:
 func _plaque(t: int) -> Control:
 	return mv._plaques.get(t, null)
 
-func _tut_start() -> void:
-	await get_tree().process_frame
-	await get_tree().process_frame
-	var intro := "Руки ударят на 4. Сыграйте «Соль» по рукам." if M.lang() == "ru" else "Arms will hit for 4. Play Salt on them."
-	if opts.get("practice",false):
-		intro = ("Урок 2 · Бой\n" if M.lang()=="ru" else "Lesson 2 · Combat\n") + intro
-	coach.run([{"text": intro, "at": _plaque(0)}])
+# Only the fixed opening hand is guided. After the first trophy all moves are legal.
+func _lesson_card() -> String:
+	if not opts.get("tutorial",false) or b.result != "" or b.turn != 1 or not b.trophies.is_empty():
+		return ""
+	return ["sol","uklon","udar"][b.played] if b.played < 3 else ""
 
-func _tut_once(key: String, t: int) -> void:
-	if not opts.get("tutorial", false) or _tut.has(key):
+func _lesson_mark(target: Control) -> void:
+	if is_instance_valid(_lesson_focus):
+		_lesson_focus.hide()
+		_lesson_focus.queue_free()
+	if not target:
 		return
-	_tut[key] = true
-	var at = _plaque(t) if t >= -1 else mv._trophy_row
-	var text := Coach.txt(D.tutorial.fight[key])
-	if key == "weak":
-		text = ("Соль против утопленника\n5 + 3 за слабость = 8 урона.\nЖелезо нанесло бы 6." if M.lang()=="ru" else "Salt against the drowned\n5 + 3 for weakness = 8 damage.\nIron would deal 6.") if _played_id == "sol" and b.turn == 1 and b.played == 1 else ("Слабость даёт +3 урона." if M.lang()=="ru" else "Weakness adds 3 damage.")
-	coach.push({"text": text, "at": at})
+	var edge := StyleBoxFlat.new()
+	edge.bg_color = Color.TRANSPARENT
+	edge.border_color = Color("ffdb82")
+	edge.set_border_width_all(3)
+	edge.set_corner_radius_all(5 if target is CardW else 14)
+	edge.draw_center = false
+	_lesson_focus = Panel.new()
+	_lesson_focus.mouse_filter = MOUSE_FILTER_IGNORE
+	_lesson_focus.add_theme_stylebox_override("panel", edge)
+	target.add_child(_lesson_focus)
+	U.full(_lesson_focus)
+	_lesson_focus.grow_horizontal = GROW_DIRECTION_BOTH
+	_lesson_focus.grow_vertical = GROW_DIRECTION_BOTH
+	_lesson_focus.offset_left = -2
+	_lesson_focus.offset_right = 2
+	_lesson_focus.offset_top = -2
+	_lesson_focus.offset_bottom = 2
+	var pulse := _lesson_focus.create_tween().set_loops().set_trans(Tween.TRANS_SINE)
+	pulse.tween_property(_lesson_focus,"modulate:a",0.48,0.65)
+	pulse.tween_property(_lesson_focus,"modulate:a",1.0,0.65)
+
+func _lesson_hint(stuck: bool, redirect := false) -> void:
+	var lines: Dictionary = D.tutorial.fight
+	var required := _lesson_card()
+	var focus: Control
+	var copy := ""
+	if required != "":
+		for card in hand_box.get_children():
+			if card.id == required:
+				focus = card
+				break
+		if _sel >= 0:
+			focus = _plaque(0)
+		match required:
+			"sol":
+				copy = Coach.txt(lines.salt) % b.h.power if _sel < 0 else Coach.txt(lines.arms)
+			"uklon":
+				var base := int(D.card("uklon").block)
+				copy = Coach.txt(lines.guard) % [base,b.guard_value(base)]
+			"udar":
+				copy = Coach.txt(lines.strike if _sel < 0 else lines.trophy)
+		if redirect:
+			var action := _target_name(0) if _sel >= 0 else T.card_name(required)
+			copy = Coach.txt(lines.redirect) % action
+	elif _sel >= 0:
+		if -1 not in b.targets_for(b.hand[_sel]):
+			focus = _plaque(1)
+			copy = Coach.txt(lines.cleaver)
+		else:
+			focus = _plaque(-1)
+			copy = Coach.txt(lines.aim if b.alive(1) else lines.finish)
+	elif stuck:
+		focus = end_btn
+		copy = Coach.txt(lines.first_end if b.turn == 1 and b.played == 3 else lines.end)
+	elif b.turn == 1:
+		copy = Coach.txt(lines.extra)
+	elif b.full_haul():
+		copy = Coach.txt(lines.finish)
+	elif b.turn > 2 and b.played == 0:
+		copy = Coach.txt(lines.risk) % [b.HAUL_GUARD,b.AGONY + b.parts.size()]
+	else:
+		copy = Coach.txt(lines.free)
+	_lesson_mark(focus)
+	hint.text = copy
+	var fs := 18 if portrait else 19
+	var font := hint.get_theme_font("font")
+	while fs > 15 and font.get_multiline_string_size(copy,HORIZONTAL_ALIGNMENT_CENTER,-1,fs).x > hint.size.x - 6:
+		fs -= 1
+	hint.add_theme_font_size_override("font_size",fs)
+
 
 func _tap_explain(e: InputEvent, c: Control, key: String) -> void:
 	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
@@ -1560,7 +1732,7 @@ func _inspect_target(t: int) -> void:
 		details.append(Coach.txt(D.tutorial.inspect.covered))
 	if not details.is_empty():
 		rows.append(Leaf.row("guard","Особенности" if ru else "Traits"," · ".join(details)))
-	if not body or M.knows_weak(p.fam):
+	if not body or mv.reveal_weakness or M.knows_weak(p.fam):
 		var bonus: int = b.WEAK+b.chv("weak_plus")
 		var weakness := ("%s   +%d к урону" if ru else "%s   +%d damage") % [T.mat(p.weak).capitalize(),bonus]
 		if p.weak=="fire" and b.place.get("no_fire",0):
@@ -1599,7 +1771,7 @@ func _inspect_card(c) -> void:
 	var ru := M.lang()=="ru"
 	var page := Leaf.card_page(c,b.WEAK+b.chv("weak_plus"),_card_context(c.zone=="belt"))
 	if c.zone in ["hand","belt"] and c.index >= 0:
-		var preview: Dictionary = b.damage_preview(c.index,c.zone=="belt",M.knows_weak(b.body.fam),{})
+		var preview: Dictionary = b.damage_preview(c.index,c.zone=="belt",mv.reveal_weakness or M.knows_weak(b.body.fam),{})
 		if preview.has(b.cyc) and preview[b.cyc] != "?":
 			var effect := ("Урон по цели «%s» сейчас — %s." if ru else "Damage to %s now — %s.") % [_target_name(b.cyc),preview[b.cyc]]
 			var strike: Dictionary = page.rows[0]

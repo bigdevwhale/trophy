@@ -42,7 +42,7 @@ godot --headless --path . -s tests/hunt.gd       # fight rules
 godot --headless --path . -s tests/rules.gd      # class identity and balance corridors
 godot --headless --path . -s tests/run_sim.gd    # whole runs played by a bot
 sh tools/shots.sh                                # screenshots of every screen to build/screens
-godot --headless --path . --export-debug Android build/trophy.apk
+godot --headless --path . --install-android-build-template --export-debug Android build/trophy.apk
 ```
 
 Design notes, balance history and the full list of checks are in [docs/DESIGN.md](docs/DESIGN.md). Package id: `com.trophy.game`. Pushing a `v*` tag builds a signed APK in GitHub Actions and publishes a release with the notes from `CHANGELOG.md`.

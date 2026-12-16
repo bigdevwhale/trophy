@@ -743,12 +743,16 @@ func _resolve(d: Dictionary, target: int) -> void:
 		draw(2)
 		_ev({"t":"rally","draw":hand.size()-before})
 
-func _gain_block(n: int) -> void:
+func guard_value(n: int) -> int:
 	n += chv("guard_plus")
 	if h.half_now > 0:
 		n = n / 2
 	if place.has("block_mul"):
 		n = int(floor(n * float(place.block_mul)))
+	return n
+
+func _gain_block(n: int) -> void:
+	n = guard_value(n)
 	h.block += n
 	if n > 0:
 		h.guard_played = true

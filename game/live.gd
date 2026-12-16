@@ -5,14 +5,11 @@ extends Control
 const LIVE := {
 	"cover": ["flame", Vector2(0.602,0.64)],
 	"village": ["smoke",Vector2(0.58,0.32)],
-	"sc_road": ["flame", Vector2(0.615, 0.30)],
 	"sc_swamp": ["fog", Vector2(0.5, 0.62)],
-	"sc_buyer": ["flame", Vector2(0.70, 0.30)],
 	"sc_brand": ["fog", Vector2(0.5, 0.5)],
 	"sc_lair_miller": ["drop", Vector2(0.43, 0.48)],
 	"sc_night": ["flame", Vector2(0.735, 0.615)],
 	"sc_death": ["drop", Vector2(0.36, 0.84)],
-	"prikaz": ["flame", Vector2(0.365, 0.535)],
 }
 
 var kind := ""

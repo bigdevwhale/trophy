@@ -1,16 +1,17 @@
 extends RefCounted
 ## Shared typography, ink, parchment and brass trim.
 const Binding = preload("res://game/binding.gd")
+const Trim = preload("res://game/trim.gd")
 const InlineLabel = preload("res://game/inline_label.gd")
-const BONE := Color("f3e7cf")
+const BONE := Color("fff0d4")
 const INK := Color("25201a")
 const INK_SOFT := Color("4c4031")
 const RUST := Color("823421")
-const DIM := Color("c2baaa")
+const DIM := Color("dac6af")
 const RED := Color("932e1d")
 const TEAL := Color("214843")
-const DARK := Color("101a19ec")
-const GOLD := Color("e5c181")
+const DARK := Color("291716f2")
+const GOLD := Color("f0c384")
 
 static var _tex := {}
 static var _fonts := {}
@@ -23,12 +24,26 @@ static func part_material() -> ShaderMaterial:
 	return _cutout
 
 static func family_portrait(family: String) -> String:
-	var path := "res://art/bestiary/%s.png" % family
-	return path if ResourceLoader.exists(path) else "res://art/bodies/%s.png" % family
+	return "res://art/combat/%s.png" % family
+
+## Map the largest centred disc of a painting onto a round portrait mount.
+## Polygon UVs refer to the full texture, including for cards cut from a sheet.
+static func draw_medallion(canvas: CanvasItem, art: Texture2D, center: Vector2, radius: float, tint := Color.WHITE) -> void:
+	var source := Rect2(Vector2.ZERO,art.get_size())
+	if art is AtlasTexture:
+		source = art.region
+		art = art.atlas
+	var origin := source.get_center()
+	var half := minf(source.size.x,source.size.y) * 0.5
+	var points := PackedVector2Array()
+	var uvs := PackedVector2Array()
+	for i in 80:
+		var dir := Vector2.from_angle(TAU * i / 80)
+		points.append(center + dir * radius)
+		uvs.append((origin + dir * half) / art.get_size())
+	canvas.draw_colored_polygon(points,tint,uvs,art)
 
 static func uses_sheet(path: String) -> bool:
-	if path.begins_with("res://art/bestiary/"):
-		return true
 	if not path.begins_with("res://art/parts/"):
 		return false
 	var family := path.get_file().get_slice("_",0)
@@ -52,6 +67,10 @@ static func ambience(name: String) -> void:
 		s.ambience(name)
 
 static func tex(path: String) -> Texture2D:
+	# A run can visit dozens of large scenes. Let Godot release each one
+	# once the last screen using it is gone.
+	if path.begins_with("res://art/bg/") or path.ends_with("_tall.jpg"):
+		return load(path) if ResourceLoader.exists(path) else null
 	if _tex.has(path):
 		return _tex[path]
 	var t: Texture2D = null
@@ -75,6 +94,9 @@ static func icon(name: String) -> Texture2D:
 	var t := tex("res://art/icons/%s.png" % name)
 	return t if t else tex("res://art/ui/%s.png" % name)
 
+static func ornament(key: String) -> Texture2D:
+	return tex("res://art/amber/%s.svg" % key)
+
 static func font(kind: String) -> Font:
 	if _fonts.has(kind):
 		return _fonts[kind]
@@ -83,8 +105,12 @@ static func font(kind: String) -> Font:
 	f.variation_opentype = { "weight": {"title": 625, "button": 570, "display": 545, "hand": 440}.get(kind, 485) }
 	# Lining figures keep health, price and damage on a common baseline.
 	f.opentype_features = {0x6c6e756d: 1, 0x746e756d: 1}
+	if kind in ["button", "display"]:
+		f.base_font = preload("res://art/type/Kurale-Regular.ttf")
+	elif kind == "cover":
+		f.base_font = preload("res://art/type/Triodion-Regular.ttf")
 	if kind == "display":
-		f.spacing_glyph = 4
+		f.spacing_glyph = 2
 	_fonts[kind] = f
 	return f
 
@@ -97,6 +123,10 @@ static func label(text: String, size := 20, color := BONE, align := HORIZONTAL_A
 	l.add_theme_font_override("font", font("body"))
 	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_color_override("font_color", color)
+	# Small hints and counters often sit directly on the painting.
+	if color.get_luminance() > 0.43:
+		l.add_theme_constant_override("outline_size", 3)
+		l.add_theme_color_override("font_outline_color", Color("21120fee"))
 	l.horizontal_alignment = align
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if wrap:
@@ -109,7 +139,7 @@ static func row_label(text: String, size := 18, color := BONE) -> Label:
 ## Only light headings need a shadow against painted backgrounds.
 static func title(text: String, size := 40, color := BONE, align := HORIZONTAL_ALIGNMENT_CENTER) -> Label:
 	var l := label(text, size, color, align, false)
-	l.add_theme_font_override("font", font("title"))
+	l.add_theme_font_override("font", font("button" if size >= 26 else "title"))
 	if color.get_luminance() < 0.3:
 		return l
 	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.75))
@@ -120,7 +150,7 @@ static func title(text: String, size := 40, color := BONE, align := HORIZONTAL_A
 
 ## Reading text for notes, clues and the journal.
 static func hand(text: String, size := 22, color := INK, align := HORIZONTAL_ALIGNMENT_LEFT, wrap := true) -> Label:
-	var l := label(text, maxi(15, roundi(size * 0.91)), color, align, wrap)
+	var l := label(text, maxi(16, roundi(size * 0.96)), color, align, wrap)
 	l.add_theme_font_override("font", font("hand"))
 	return l
 
@@ -145,13 +175,12 @@ static func divider(w := 320.0, light := true) -> Control:
 	var c := CenterContainer.new()
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var r := TextureRect.new()
-	r.texture = tex("res://art/ui/divider.png")
+	r.texture = ornament("vines")
 	r.custom_minimum_size = Vector2(w, w / 14.0)
 	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if light:
-		r.modulate = Color(2.4, 2.2, 1.9, 0.85)
+	r.modulate = GOLD if light else RUST
 	c.add_child(r)
 	return c
 
@@ -218,11 +247,11 @@ static func _style_button(b: Button, seal: bool, size: int) -> void:
 	b.add_theme_font_override("font", font("button"))
 	b.add_theme_font_size_override("font_size", size)
 	b.add_theme_color_override("font_color", BONE)
-	b.add_theme_constant_override("outline_size", 3)
-	b.add_theme_color_override("font_outline_color", Color("160d08"))
+	b.add_theme_constant_override("outline_size", 2)
+	b.add_theme_color_override("font_outline_color", Color("48190e" if seal else "241512"))
 	b.add_theme_color_override("font_hover_color", Color("fff2cb"))
 	b.add_theme_color_override("font_pressed_color", GOLD)
-	b.add_theme_color_override("font_disabled_color", Color("aaa597"))
+	b.add_theme_color_override("font_disabled_color", Color("c6b7a5"))
 	for mode in ["normal","hover","pressed","disabled"]:
 		var pad := 23 if seal else 14
 		b.add_theme_stylebox_override(mode, Binding.new("primary" if seal else "button", mode, Vector4(pad,6,pad,6)))
@@ -320,7 +349,7 @@ static func image(path: String, sz: Vector2) -> TextureRect:
 	r.texture = tex(path)
 	if uses_sheet(path):
 		r.material = part_material()
-	if path.begins_with("res://art/bestiary/") or path.begins_with("res://art/hunters/"):
+	if path.begins_with("res://art/combat/") or path.begins_with("res://art/hunters/"):
 		r.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	r.custom_minimum_size = sz
 	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -342,6 +371,26 @@ static func full(c: Control) -> Control:
 	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	return c
 
+## Keep one scale on both axes. The returned rect includes the cropped margins
+## so that points painted on the source can be mapped to the visible area.
+static func cover_rect(source: Vector2, frame: Rect2, focus := Vector2(0.5,0.5)) -> Rect2:
+	var scaled := source * maxf(frame.size.x/source.x, frame.size.y/source.y)
+	var origin := (frame.size/2-focus*scaled).clamp(frame.size-scaled,Vector2.ZERO)
+	return Rect2(frame.position+origin,scaled)
+
+## Only full-page scenes switch paintings. Wide inserts and the interactive
+## district maps keep their own composition and coordinates.
+static func scene_art(path: String, portrait: bool) -> String:
+	if portrait:
+		match path:
+			"res://art/bg/village.jpg": return "res://art/amber/marsh-town.png"
+			"res://art/bg/village_forest.jpg": return "res://art/amber/village-art.png"
+			"res://art/bg/village_manor.jpg": return "res://art/amber/manor-town.png"
+		var tall := path.get_basename()+"_tall.jpg"
+		if ResourceLoader.exists(tall):
+			return tall
+	return path
+
 ## A background picture that covers the area, cropped to keep its middle.
 static func backdrop(path: String, dim := 0.0) -> Control:
 	var root := Control.new()
@@ -349,6 +398,11 @@ static func backdrop(path: String, dim := 0.0) -> Control:
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var r := TextureRect.new()
 	r.texture = tex(path)
+	r.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	if path.ends_with("_tall.jpg"):
+		var paper := ShaderMaterial.new()
+		paper.shader = preload("res://game/paper.gdshader")
+		r.material = paper
 	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -356,7 +410,7 @@ static func backdrop(path: String, dim := 0.0) -> Control:
 	root.add_child(r)
 	if dim > 0:
 		var c := ColorRect.new()
-		c.color = Color(0.03, 0.04, 0.04, dim)
+		c.color = Color(0.13, 0.058, 0.04, dim * 0.88)
 		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		full(c)
 		root.add_child(c)
@@ -382,18 +436,20 @@ static func link(text: String, cb: Callable, size := 19) -> Button:
 	b.add_theme_constant_override("outline_size", 3)
 	return b
 
-static func fade(host: Control, horizontal := false) -> void:
-	var r := TextureRect.new()
-	var gradient := Gradient.new()
-	gradient.offsets = PackedFloat32Array([0, 0.38, 0.68, 1])
-	gradient.colors = PackedColorArray([Color("080f11c9"), Color("090e1100"), Color("091214a6"), Color("060e10fc")])
-	if horizontal:
-		gradient.colors = PackedColorArray([Color("070f11fa"), Color("0b1214cf"), Color("0b131531"), Color("0712142a")])
+static func wash(host: Control, colors: PackedColorArray, offsets: PackedFloat32Array, horizontal := false) -> void:
 	var tx := GradientTexture2D.new()
-	tx.gradient = gradient
+	tx.gradient = Gradient.new()
+	tx.gradient.offsets = offsets
+	tx.gradient.colors = colors
 	tx.fill_to = Vector2.RIGHT if horizontal else Vector2.DOWN
-	r.texture = tx
-	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	host.add_child(r)
-	full(r)
+	var rect := TextureRect.new()
+	rect.texture = tx
+	rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	host.add_child(full(rect))
+
+static func fade(host: Control, horizontal := false) -> void:
+	var colors := PackedColorArray([Color("281310d9"), Color("29151400"), Color("221212ba"), Color("1f1011f5")])
+	if horizontal:
+		colors = PackedColorArray([Color("211011ed"), Color("2a1516c9"), Color("371b1533"), Color("26101028")])
+	wash(host, colors, PackedFloat32Array([0, 0.38, 0.68, 1]), horizontal)

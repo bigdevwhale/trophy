@@ -139,7 +139,7 @@ func verify() -> void:
 		var f: Dictionary = D.families[fam]
 		check(f.parts.size()==6 and points.has("fam:"+fam),"family clues " + fam)
 		check(D.rig.bodies.has(fam) and ResourceLoader.exists("res://art/bodies/"+fam+".png"),"missing body " + fam)
-		check(ResourceLoader.exists("res://art/bestiary/"+fam+".png"),"missing portrait " + fam)
+		check(ResourceLoader.exists("res://art/combat/"+fam+".png"),"missing portrait " + fam)
 		for pid in f.parts:
 			var id: String = fam+"_"+pid
 			M.know_part(fam,pid,"act")
@@ -162,7 +162,7 @@ func verify() -> void:
 	main._show(main._bestiary)
 	await settle("book")
 	var portraits = main.screen.find_children("*","TextureRect",true,false).filter(func(pic):
-		return pic.texture and pic.texture.resource_path == "res://art/bestiary/poludnitsa.png")
+		return pic.texture and pic.texture.resource_path == "res://art/combat/poludnitsa.png")
 	check(portraits.size() == 1,"family illustration")
 	if portraits.size() == 1:
 		tap(portraits[0])

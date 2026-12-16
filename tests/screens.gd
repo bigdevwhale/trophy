@@ -131,7 +131,7 @@ func bot_fight(shots := true) -> void:
 	await frames(10)
 	if shots:
 		await shot("fight-end")
-	await press("Дальше")
+	await press("К Скупщику" if bv.opts.get("tutorial",false) else "Дальше")
 	await frames(3)
 
 func check_pack_bounds() -> void:
@@ -154,6 +154,7 @@ func go() -> void:
 	await shot("prologue-trail")
 	await press("Колодец")
 	await shot("prologue-clue")
+	await press("Утопленники")
 	await press("Собирать")
 	await shot("prologue-pack")
 	check_pack_bounds()
@@ -173,6 +174,7 @@ func go() -> void:
 	await shot("prologue-buyer")
 	await press("Продать")
 	await next_sheets(2)
+	await press("В приказную избу")
 	await shot("hub")
 	main._show(main._classes)
 	await shot("classes")
