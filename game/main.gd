@@ -262,33 +262,18 @@ func _ru() -> bool:
 
 # ---------------------------------------------------------------- painted scenes with places to tap
 
-func _village_spot(at: Vector2, key: String, action: String, glyph: String, cb: Callable) -> void:
+func _village_spot(at: Vector2, key: String, action: String, cb: Callable) -> void:
 	var copy := T.t(key)
 	if M.d.explain:
 		copy += "\n" + action
-	var button := U.button(copy, cb, 17 if M.d.explain else 19)
-	button.icon = U.ornament(glyph)
-	button.add_theme_constant_override("icon_max_width", 23)
-	button.add_theme_constant_override("h_separation", 6)
+	var button := U.village_sign(key,copy,M.d.explain,cb)
 	screen.add_child(button)
 	button.reset_size()
-	var center := at * size
+	# Anchor the plank over the building. The hanging cord extends above it.
+	var center := at * size - Vector2(0,10)
 	var half := button.size / 2
-	button.position = center.clamp(half + Vector2(9,110), size - half - Vector2(9,126)) - half
-	var pin := ColorRect.new()
-	pin.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	pin.color = Color("efbd80")
-	pin.size = Vector2(11,11)
-	pin.pivot_offset = pin.size / 2
-	pin.position = Vector2(half.x,1) - pin.pivot_offset
-	pin.rotation = PI/4
-	button.add_child(pin)
-	var inner := ColorRect.new()
-	inner.size = Vector2(7,7)
-	inner.position = Vector2(2,2)
-	inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	inner.color = U.RUST
-	pin.add_child(inner)
+	var bottom := 84 if run.trophies.is_empty() else 154
+	button.position = center.clamp(half + Vector2(9,110), size - half - Vector2(9,bottom)) - half
 
 var _modal_root: Control
 var _modal_redraw := Callable()
@@ -1482,9 +1467,13 @@ func _trophy_info(fam: String, pid: String, relic := "") -> void:
 	if run and run.node()=="village":
 		var price := run.trophy_price(item)
 		rows.append(Leaf.row("silver",T.t("buyer"),("Продать за %d монет" if _ru() else "Sell for %d coins") % price))
-		var card_id := ("fg_" if run.cls == "execut" else ("br_" if run.cls == "alch" else "tr_"))+fam+"_"+pid
-		if D.cards.has(card_id):
-			rows.append(Leaf.row("satchel",T.card_name(card_id),T.card_text(card_id),Leaf.GREEN))
+		var raw := "tr_%s_%s" % [fam,pid]
+		rows.append(Leaf.row("satchel",T.card_name(raw)+" · "+("бесплатно" if _ru() else "free"),T.card_text(raw),Leaf.GREEN))
+		var made := run.workshop_card(fam,pid)
+		if made != "":
+			var title := T.card_name(made) if run.cls!="bind" else ("Шов" if _ru() else "Stitch")
+			title += (" · %d монет" if _ru() else " · %d coins") % run.process_price()
+			rows.append(Leaf.row("stat_deck",title,_workshop_text(made),Leaf.GREEN))
 	else:
 		rows.append(Leaf.row("satchel","Добыча" if _ru() else "Spoils",Coach.txt(D.tutorial.status.trophies)))
 	if M.knows_part(fam,pid,"act"):
@@ -3005,10 +2994,10 @@ func _village() -> void:
 	else:
 		points[2] = Vector2(0.80,0.43)
 		points[3] = Vector2(0.20,0.35)
-	_village_spot(points[0],"buyer",T.t("sell"),"bag",open_in.call("buyer",T.t("buyer"),_v_buyer))
-	_village_spot(points[1],"healer","Лечиться" if _ru() else "Heal","herb",open_in.call("healer",T.t("healer"),_v_healer))
-	_village_spot(points[2],"shop","Купить" if _ru() else "Buy","shop",open_in.call("shop",T.t("shop"),_v_shop))
-	_village_spot(points[3],"tavern","Слухи" if _ru() else "Rumours","tavern",open_in.call("tavern",T.t("tavern"),_v_tavern))
+	_village_spot(points[0],"buyer","Торг" if _ru() else "Trade",open_in.call("buyer",T.t("buyer"),_v_buyer))
+	_village_spot(points[1],"healer","Лечиться" if _ru() else "Heal",open_in.call("healer",T.t("healer"),_v_healer))
+	_village_spot(points[2],"shop","Купить" if _ru() else "Buy",open_in.call("shop",T.t("shop"),_v_shop))
+	_village_spot(points[3],"tavern","Слухи" if _ru() else "Rumours",open_in.call("tavern",T.t("tavern"),_v_tavern))
 	var leave := U.seal_button(T.t("leave"), func():
 		_open = ""
 		run.advance()
@@ -3079,6 +3068,17 @@ func _priced(button: Button, change: int, paper := true) -> HBoxContainer:
 	row.add_child(_counter("coins","%+d" % change,U.RUST if paper else U.GOLD,19))
 	return row
 
+func _workshop_text(id: String) -> String:
+	var effect := T.card_text(id)
+	if run.cls=="execut":
+		effect += " Можно вытянуть снова в том же бою." if _ru() else " You can draw it again in the same fight."
+	elif run.cls=="bind":
+		effect += " На поясе, без затрат силы." if _ru() else " On your belt, costs no power."
+		var loss := run.stitch_hp_cost()
+		if loss>0:
+			effect += (" −%d макс. здоровья." if _ru() else " −%d max HP.") % loss
+	return effect
+
 func _v_buyer(col: VBoxContainer) -> void:
 	col.add_theme_constant_override("separation",7)
 	var wanted := run.buyer_wants().split(".")
@@ -3131,14 +3131,14 @@ func _v_buyer(col: VBoxContainer) -> void:
 		_trophy_info(t.fam,t.pid,t.get("relic",""))
 		_modal_return = _modal.bind(T.t("buyer"),_v_buyer))
 	var raw := "tr_%s_%s" % [t.fam,t.pid]
-	var crafted := "%s%s_%s" % ["fg_" if run.cls=="execut" else ("tr_" if run.cls=="bind" else "br_"),t.fam,t.pid]
+	var crafted := run.workshop_card(t.fam,t.pid)
 	var modes := {}
 	if t.has("relic") and not t.relic in run.charms:
 		modes["relic"] = "Оберег" if ru else "Charm"
 	modes["sell"] = "Продажа" if ru else "Sale"
-	if not run.cls in ["trap","inq"] and D.cards.has(crafted):
-		modes["make"] = {"execut":"Ковка","bind":"Шов","alch":"Зелье"}.get(run.cls,"Ковка") if ru else {"execut":"Forge","bind":"Sew","alch":"Brew"}.get(run.cls,"Craft")
-	modes["raw"] = "Арсенал" if ru else "Arsenal"
+	modes["cards"] = "В арсенал" if ru else "To arsenal"
+	if run.cls=="bind" and crafted!="":
+		modes["make"] = "Шов" if ru else "Stitch"
 	if not modes.has(_buyer_mode):
 		_buyer_mode = modes.keys()[0]
 	var tabs := GridContainer.new()
@@ -3155,8 +3155,8 @@ func _v_buyer(col: VBoxContainer) -> void:
 		tabs.add_child(tab)
 	col.add_child(tabs)
 	var mode := _buyer_mode
-	var confirm := func():
-		match mode:
+	var confirm := func(choice: String):
+		match choice:
 			"sell":
 				run.sell(i)
 				U.sfx("coin")
@@ -3174,26 +3174,26 @@ func _v_buyer(col: VBoxContainer) -> void:
 	match mode:
 		"sell":
 			_fact(col,"brand_own","Ваше клеймо" if ru else "Your brand",_sale_warning(),U.RUST)
-			col.add_child(_priced(U.seal_button(T.t("sell"),confirm,19,true),run.trophy_price(t)))
+			col.add_child(_priced(U.seal_button(T.t("sell"),confirm.bind(mode),19,true),run.trophy_price(t)))
 		"relic":
 			var charm: Dictionary = D.charms[t.relic]
 			_fact(col,"stat_charm",T.nm(charm),charm.get("desc_"+M.lang(),""))
-			col.add_child(U.seal_button("Сделать оберег бесплатно" if ru else "Make a free charm",confirm,18,true))
-		"make","raw":
-			var id := raw if mode=="raw" else crafted
-			var copy := T.card_text(id)
-			if mode=="make" and run.cls=="bind":
-				copy += "  −2 макс. здоровья" if ru else "  −2 max HP"
-			_fact(col,"stat_deck",T.card_name(id),copy)
-			if mode=="raw":
-				col.add_child(U.seal_button("В арсенал бесплатно" if ru else "Add to arsenal for free",confirm,18,true))
-			else:
-				var verb := T.t("forge") if run.cls=="execut" else (("Пришить" if ru else "Sew on") if run.cls=="bind" else T.t("brew"))
-				var action := U.seal_button(verb,confirm,19,true)
-				action.disabled = run.gold<run.process_price()
-				col.add_child(_priced(action,-run.process_price()))
-				if action.disabled:
-					_shortfall(col,run.process_price())
+			col.add_child(U.seal_button("Сделать оберег бесплатно" if ru else "Make a free charm",confirm.bind(mode),18,true))
+		"make","cards":
+			# Compare the two cards on one sheet. A stitch goes on the belt instead.
+			if mode=="cards":
+				_fact(col,"stat_deck",T.card_name(raw),T.card_text(raw))
+				col.add_child(U.button("Взять бесплатно" if ru else "Take for free",confirm.bind("raw"),18,true))
+				if crafted=="" or run.cls=="bind":
+					return
+				col.add_child(U.divider(156,false))
+			_fact(col,"stat_deck",T.card_name(crafted),_workshop_text(crafted),U.RUST)
+			var verb := T.t("forge") if run.cls=="execut" else (("Пришить" if ru else "Sew on") if run.cls=="bind" else T.t("brew"))
+			var action := U.seal_button(verb,confirm.bind("make"),19,true)
+			action.disabled = run.gold<run.process_price()
+			col.add_child(_priced(action,-run.process_price()))
+			if action.disabled:
+				_shortfall(col,run.process_price())
 
 func _v_healer(col: VBoxContainer) -> void:
 	_villager(col,0,T.L(D.story.folk.znakharka),true)

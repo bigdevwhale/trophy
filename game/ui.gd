@@ -271,6 +271,36 @@ static func button(text: String, cb: Callable, size := 22, wide := false) -> But
 	b.pressed.connect(cb)
 	return b
 
+## Keep the badge centred in the brass ring when the hint adds a second line.
+static func village_sign(key: String, copy: String, explain: bool, cb: Callable) -> Button:
+	var b := button(copy,cb,17 if explain else 19)
+	b.custom_minimum_size = Vector2(180,94 if explain else 84)
+	b.add_theme_constant_override("line_spacing",-3)
+	b.add_theme_color_override("font_color",Color("ffe2aa"))
+	var tints := {"normal":Color.WHITE,"hover":Color(1.23,1.17,1.09),"pressed":Color(0.82,0.78,0.73)}
+	for state in tints:
+		var board := StyleBoxTexture.new()
+		board.texture = preload("res://art/amber/signboard.svg")
+		board.modulate_color = tints[state]
+		board.content_margin_left = 59
+		board.content_margin_right = 20
+		board.content_margin_top = 27
+		board.content_margin_bottom = 6
+		b.add_theme_stylebox_override(state,board)
+	var emblem := TextureRect.new()
+	emblem.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	emblem.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	emblem.texture = tex("res://art/amber/sign-%s.png" % key)
+	emblem.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	emblem.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	emblem.size = Vector2(46,46)
+	b.add_child(emblem)
+	b.resized.connect(func():
+		b.pivot_offset = Vector2(b.size.x/2,5)
+		emblem.position = (b.size * Vector2(31.0/180,52.0/84) - emblem.size/2).round())
+	b.rotation_degrees = {"buyer":2.0,"healer":-2.0,"shop":-3.0,"tavern":2.5}[key]
+	return b
+
 ## Primary action.
 static func seal_button(text: String, cb: Callable, size := 22, wide := false) -> Button:
 	var b := Button.new()

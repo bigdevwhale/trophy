@@ -6,6 +6,14 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. A quiet release ends with "<!-- tg skip -->" instead.
 -->
 
+## [0.1.3] - 2026-12-17
+
+- **Village signs.** Look for the painted market stall, herbs, tankard and coin purse on hanging wooden signs in all three districts.
+- **Compare trophy cards.** The Buyer now shows the free card and the forged or brewed version together, with their effects and prices. The free card works once per fight. You can draw a forged card again in the same fight.
+- **Conjurer stitches.** The preview shows the max health cost and explains how to play a stitched trophy from the belt without spending power.
+
+<!-- tg skip -->
+
 ## [0.1.2] - 2026-12-16
 
 - **New painted look.** Title, village, district maps, cards and the deck screens are repainted; every story scene and lair has its own composition for tall phone screens.

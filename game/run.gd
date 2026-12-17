@@ -1022,33 +1022,32 @@ func bind_relic(i: int) -> bool:
 	gain_charm(id)
 	return true
 
-## The class's workshop: the executioner forges a weapon, the alchemist brews.
-func process(i: int) -> String:
-	if gold < process_price():
+## The Buyer's preview and the transaction must offer the same card.
+func workshop_card(fam: String, pid: String) -> String:
+	var prefix: String = {"execut":"fg_", "alch":"br_", "bind":"tr_"}.get(cls,"")
+	if prefix=="":
 		return ""
-	var t: Dictionary = trophies[i]
-	if cls == "bind":
-		return sew(i)
-	var prefix := "fg_" if cls == "execut" else "br_"
-	var id := "%s%s_%s" % [prefix, t.fam, t.pid]
-	if not D.cards.has(id):
-		return ""
-	gold -= process_price()
-	trophies.remove_at(i)
-	arsenal.append(id)
-	return id
+	var id := prefix + fam + "_" + pid
+	return id if D.cards.has(id) else ""
 
-## The Conjurer sews a trophy onto himself: it plays free once every fight, and costs 2 maximum health for good.
-func sew(i: int) -> String:
+func stitch_hp_cost() -> int:
+	return clampi(max_hp - 10, 0, 2)
+
+func process(i: int) -> String:
+	if i < 0 or i >= trophies.size() or gold < process_price():
+		return ""
 	var t: Dictionary = trophies[i]
-	var id := "tr_%s_%s" % [t.fam, t.pid]
-	if not D.cards.has(id):
+	var id := workshop_card(t.fam,t.pid)
+	if id=="":
 		return ""
 	gold -= process_price()
 	trophies.remove_at(i)
-	sewn.append(id)
-	max_hp = maxi(10, max_hp - 2)
-	hp = mini(hp, max_hp)
+	if cls == "bind":
+		sewn.append(id)
+		max_hp -= stitch_hp_cost()
+		hp = mini(hp, max_hp)
+	else:
+		arsenal.append(id)
 	return id
 
 func take_raw(i: int) -> String:

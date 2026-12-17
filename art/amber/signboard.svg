@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="252" viewBox="0 0 180 84">
+ <defs>
+  <linearGradient id="oak" x2="0" y2="1">
+   <stop stop-color="#a55c2e"/><stop offset=".13" stop-color="#67351f"/><stop offset=".48" stop-color="#42201a"/><stop offset=".83" stop-color="#32191a"/><stop offset="1" stop-color="#673321"/>
+  </linearGradient>
+  <linearGradient id="metal" x2=".24" y2="1">
+   <stop stop-color="#ffe2a1"/><stop offset=".34" stop-color="#bd7841"/><stop offset=".55" stop-color="#684029"/><stop offset=".86" stop-color="#de9e56"/><stop offset="1" stop-color="#834729"/>
+  </linearGradient>
+  <path id="rope" d="M25 35L89 6Q90 5 92 6L162 34"/>
+  <g id="peg">
+   <circle r="4.3" fill="#1e100e"/><circle cy="-.6" r="3" fill="url(#metal)"/>
+   <path d="M-1.6 1L1.7-2" stroke="#382117" stroke-width="1.2"/>
+  </g>
+ </defs>
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <use href="#rope" stroke="#211412" stroke-width="4.5"/>
+  <use href="#rope" stroke="#99552c" stroke-width="2.4"/>
+  <use href="#rope" stroke="#ffcc7b" stroke-dasharray="1 3" stroke-width="1.4"/>
+ </g>
+ <use href="#peg" x="90" y="5"/>
+ <path d="M5 33L16 28L52 29L75 28L82 30L142 27L174 29L172 43L177 47L174 59L177 67L172 80L116 79L106 81L37 79L11 81L4 76L7 56L3 52Z" fill="#120b0c" stroke="#120b0c" stroke-width="3"/>
+ <path d="M6 31L16 26L52 27L75 26L82 28L142 25L174 27L172 41L177 45L174 57L177 65L172 77L116 76L106 78L37 76L11 78L4 73L7 54L3 50Z" fill="url(#oak)" stroke="#27130f" stroke-width="2"/>
+ <path d="M9 31L17 27L72 27L83 29L140 26L173 28M52 74L104 76L119 74L171 75" stroke="#e1a15d" opacity=".8" fill="none" stroke-width="1.4"/>
+ <path d="M49 32L95 33L75 35L55 34ZM100 32L159 29L147 32ZM53 69L78 68L136 70L112 71ZM143 69L173 65L160 69Z" fill="#d78b49" opacity=".52"/>
+ <path d="M39 37L74 38L58 40ZM177 46L146 44L169 49ZM48 64L98 66L70 67ZM174 58L131 61L168 61ZM87 75L97 72L119 73Z" fill="#210f0e" opacity=".7"/>
+ <path d="M160 27L170 28L168 44L172 48L169 57L171 65L167 77L158 76L162 64L160 55L163 44Z" fill="#25181a" stroke="#955932"/>
+ <path d="M163 43L166 49L169 46L166 56L163 52L161 55Z" fill="#df9851"/>
+ <use href="#peg" x="165" y="34"/><use href="#peg" x="165" y="69"/>
+ <path d="M18 28L13 19L27 21L33 16L39 22L52 19L48 29M14 72L11 80L25 79L32 83L40 78L51 80L48 72" fill="#aa4826" stroke="#281414" stroke-width="2"/>
+ <circle cx="31" cy="52" r="29" fill="url(#metal)" stroke="#1b100d" stroke-width="3"/>
+ <circle cx="31" cy="52" r="25" fill="#271917" stroke="#5c341f" stroke-width="1.4"/>
+ <circle cx="31" cy="52" r="22.8" fill="#412220" stroke="#cb894a" stroke-width="1" stroke-dasharray="2 3"/>
+</svg>

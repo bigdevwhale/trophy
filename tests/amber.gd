@@ -132,11 +132,17 @@ func check_plate(ui, path: String) -> void:
 
 func check_village() -> void:
 	var buttons := []
+	var signs := {}
 	for button in main.screen.get_children():
 		if button is Button:
+			for child in button.get_children():
+				if child is TextureRect and child.texture and child.texture.resource_path.begins_with("res://art/amber/sign-"):
+					signs[child.texture.resource_path] = true
+					check(child.mouse_filter==Control.MOUSE_FILTER_IGNORE,"badge lets taps through")
 			check(main.get_global_rect().grow(1).encloses(button.get_global_rect()),"village bounds " + button.text)
 			for other in buttons:
 				check(not other.get_global_rect().intersects(button.get_global_rect()),"village overlap " + button.text)
 			buttons.append(button)
 	check(buttons.size() >= 5,"village actions")
+	check(signs.size()==4,"four distinct village signs")
 

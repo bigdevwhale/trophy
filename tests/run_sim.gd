@@ -1,6 +1,8 @@
 extends SceneTree
 ## Whole runs played by the bot through run.gd: boards, trails, packing, fights, villages, roads and the great beast.
 ##   godot --headless --path . -s tests/run_sim.gd        (TROPHY_RUNS = runs per class, default 12; TROPHY_YEARS = difficulty)
+## Set TROPHY_MASTERY to compare classes at a fixed rank, with the same profile and packing seed each trial.
+## TROPHY_RAW=1 takes the same trophy for free whenever the bot would have paid for processing.
 ## Checks that every run ends (no crash, no endless loop) and prints how far each class gets.
 
 const D = preload("res://game/data.gd")
@@ -75,7 +77,10 @@ func play_run(cls: String, sd: int, years: int) -> Dictionary:
 				while run.trophies.size() > 1:
 					run.sell(0)
 				if run.trophies.size() == 1 and run.gold >= run.process_price() and run.cls in ["execut", "alch", "bind"]:
-					run.process(0)
+					if OS.has_environment("TROPHY_RAW"):
+						run.take_raw(0)
+					else:
+						run.process(0)
 				while run.hp < run.max_hp - 6 and run.heal():
 					pass
 				if run.gold >= run.charm_price() + 20:
@@ -127,6 +132,10 @@ func _initialize() -> void:
 			print("%s: %d started, %d reached Miller, %d won" % [style,3*n,reached,wins])
 		quit(1 if failed else 0)
 		return
+	var profile := M.d.duplicate(true)
+	var fixed := OS.has_environment("TROPHY_MASTERY")
+	if fixed:
+		print("Fixed mastery %s, year %d, %d runs per class" % [OS.get_environment("TROPHY_MASTERY"),years,n])
 	print("%-8s %5s %6s %7s %7s" % ["class", "won%", "hunts", "region", "charms"])
 	for cls in ["execut", "alch", "trap", "bind", "inq"]:
 		var won := 0
@@ -135,6 +144,10 @@ func _initialize() -> void:
 		var chs := 0.0
 		var bosses := {}
 		for k in n:
+			if fixed:
+				M.d = profile.duplicate(true)
+				M.d.mastery[cls] = int(OS.get_environment("TROPHY_MASTERY"))
+				seed(73297+k)
 			var r := play_run(cls, 1000 + k * 37, years)
 			if r.result == "won":
 				won += 1
@@ -142,6 +155,6 @@ func _initialize() -> void:
 			hunts += r.hunts
 			reg += r.regions
 			chs += r.charms
-		print("%-8s %5d %6.1f %7.1f %7.1f  beasts down: %s" % [cls, won * 100 / n, hunts / n, reg / n, chs / n, str(bosses)])
+		print("%-8s %5.1f %6.1f %7.1f %7.1f  beasts down: %s" % [cls, won * 100.0 / n, hunts / n, reg / n, chs / n, str(bosses)])
 	print("FAILED" if failed else "OK")
 	quit(1 if failed else 0)

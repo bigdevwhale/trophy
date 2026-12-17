@@ -19,22 +19,60 @@ func verify() -> void:
 	main._open = "buyer"
 	main._show(main._village)
 	await settle("trade-in")
-	for tab in ["Ковка","Арсенал","Продажа"]:
+	for tab in ["В арсенал","Продажа"]:
 		press(tab)
 		await settle("trade-"+str(main._buyer_mode))
 		check(r.gold==88 and r.trophies.size()==2,"preview without spending")
 	press("→")
 	await settle("trade-next")
-	press("Ковка")
-	await settle()
+	press("В арсенал")
+	await settle("trade-compare")
 	press("Выковать")
 	await settle()
 	check(r.trophies.size()==1 and r.gold==78 and r.arsenal.has("fg_wolf_jaw"),"craft selected item once")
-	press("Арсенал")
+	press("В арсенал")
 	await settle()
-	press("В арсенал бесплатно")
+	press("Взять бесплатно")
 	await settle("trade-empty")
 	check(r.trophies.is_empty() and r.gold==78 and r.arsenal.has("tr_drowned_arms"),"take raw")
+	M.d.lang = "en"
+	for cls in ["execut","alch","bind","trap","inq"]:
+		var trade := R.new()
+		trade.start(cls,9)
+		trade.step = 4
+		trade.trophies = [{"fam":"drowned","pid":"arms","brand":""}]
+		trade.gold = trade.process_price()-1
+		main.run = trade
+		main._open = "buyer"
+		main._buyer_mode = "cards"
+		main._show(main._village)
+		await settle()
+		var options := {}
+		for button in main._modal_root.find_children("*","Button",true,false):
+			options[button.text] = not button.disabled
+		check(options.get("Take for free",false),cls+" free option")
+		check(options.has("Forge") == (cls=="execut") and options.has("Brew") == (cls=="alch"),cls+" workshop")
+		check(not options.get("Forge",false) and not options.get("Brew",false),"short of coins")
+		check(options.has("Stitch") == (cls=="bind"),cls+" belt tab")
+		trade.gold = trade.process_price()
+		if cls in ["trap","inq"]:
+			check(trade.process(0)=="" and trade.trophies.size()==1,"no workshop for "+cls)
+			continue
+		var before := trade.max_hp
+		var expected := trade.workshop_card("drowned","arms")
+		main._village()
+		await settle()
+		if cls=="bind":
+			press("Stitch")
+			await settle()
+			press("Sew on")
+			check(trade.sewn.has(expected) and not trade.arsenal.has(expected) and trade.max_hp==before-2,"belt only")
+		else:
+			press("Forge" if cls=="execut" else "Brew")
+			check(trade.arsenal.has(expected) and trade.max_hp==before,"preview matches result")
+		await settle()
+		check(trade.gold==0 and trade.trophies.is_empty(),cls+" paid once")
+	M.d.lang = "ru"
 	main._open = ""
 	var count := 0
 	for fam in D.families:
