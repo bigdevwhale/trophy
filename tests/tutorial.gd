@@ -1,7 +1,5 @@
 extends "res://tests/usability.gd"
 ## Follow both tutorial entrances with real button presses and the same controls as battle.
-const T = preload("res://game/texts.gd")
-const D = preload("res://game/data.gd")
 const Card = preload("res://game/card.gd")
 var view
 var shots := OS.has_environment("TROPHY_LESSON_SHOTS")
