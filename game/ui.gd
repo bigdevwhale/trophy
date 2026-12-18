@@ -243,7 +243,7 @@ static func note() -> PanelContainer:
 static func tag_style(lit := false) -> StyleBox:
 	return Binding.new("tag", "hover" if lit else "normal", Vector4(14, 6, 14, 6))
 
-static func _style_button(b: Button, seal: bool, size: int) -> void:
+static func _style_button(b: Button, seal: bool, size: int, literal := false) -> void:
 	b.add_theme_font_override("font", font("button"))
 	b.add_theme_font_size_override("font_size", size)
 	b.add_theme_color_override("font_color", BONE)
@@ -259,46 +259,58 @@ static func _style_button(b: Button, seal: bool, size: int) -> void:
 	b.focus_mode = Control.FOCUS_NONE
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	b.custom_minimum_size = Vector2(52, maxf(50, size * 2.45))
-	b.ready.connect(InlineLabel.attach.bind(b))
+	if not literal:
+		b.ready.connect(InlineLabel.attach.bind(b))
 
-static func button(text: String, cb: Callable, size := 22, wide := false) -> Button:
+static func button(text: String, cb: Callable, size := 22, wide := false, literal := false) -> Button:
 	var b := Button.new()
 	b.text = text
-	_style_button(b, false, size)
+	_style_button(b, false, size, literal)
 	if wide:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.pressed.connect(func(): sfx("pick", -4))
 	b.pressed.connect(cb)
 	return b
 
-## Keep the badge centred in the brass ring when the hint adds a second line.
-static func village_sign(key: String, copy: String, explain: bool, cb: Callable) -> Button:
-	var b := button(copy,cb,17 if explain else 19)
-	b.custom_minimum_size = Vector2(180,94 if explain else 84)
-	b.add_theme_constant_override("line_spacing",-3)
-	b.add_theme_color_override("font_color",Color("ffe2aa"))
-	var tints := {"normal":Color.WHITE,"hover":Color(1.23,1.17,1.09),"pressed":Color(0.82,0.78,0.73)}
-	for state in tints:
-		var board := StyleBoxTexture.new()
-		board.texture = preload("res://art/amber/signboard.svg")
-		board.modulate_color = tints[state]
-		board.content_margin_left = 59
-		board.content_margin_right = 20
-		board.content_margin_top = 27
-		board.content_margin_bottom = 6
-		b.add_theme_stylebox_override(state,board)
+static func village_sign(key: String, caption: String, hint: String, cb: Callable) -> Button:
+	var b := button(caption,cb,22)
+	var ru := preload("res://game/meta.gd").lang()=="ru"
+	b.custom_minimum_size = Vector2(154,72 if hint else 60)
+	b.add_theme_font_override("font",font("cover" if ru else "title"))
+	if not ru:
+		b.add_theme_font_size_override("font_size",19)
+	b.add_theme_color_override("font_color",Color("f6e2bb"))
+	var blank := StyleBoxEmpty.new()
+	blank.content_margin_left = 60
+	blank.content_margin_right = 21
+	blank.content_margin_bottom = 21 if hint else 2
+	for state in ["normal","hover","pressed"]:
+		b.add_theme_stylebox_override(state,blank)
+	var wood := Control.new()
+	wood.show_behind_parent = true
+	wood.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(full(wood))
+	wood.draw.connect(func(): Trim.plank(wood,b.get_draw_mode()))
+	b.draw.connect(wood.queue_redraw)
 	var emblem := TextureRect.new()
-	emblem.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	emblem.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	emblem.texture = tex("res://art/amber/sign-%s.png" % key)
+	emblem.texture = ornament("etch-"+key)
 	emblem.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	emblem.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	emblem.size = Vector2(46,46)
+	emblem.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	emblem.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(emblem)
-	b.resized.connect(func():
-		b.pivot_offset = Vector2(b.size.x/2,5)
-		emblem.position = (b.size * Vector2(31.0/180,52.0/84) - emblem.size/2).round())
-	b.rotation_degrees = {"buyer":2.0,"healer":-2.0,"shop":-3.0,"tavern":2.5}[key]
+	emblem.set_anchors_preset(Control.PRESET_CENTER_LEFT)
+	emblem.position = Vector2(18,b.size.y/2-20)
+	emblem.size = Vector2(39,39)
+	if hint:
+		var action := label(hint,16,DIM,HORIZONTAL_ALIGNMENT_CENTER,false)
+		b.add_child(action)
+		action.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+		action.offset_left = blank.content_margin_left
+		action.offset_right = -21
+		action.offset_top = -34
+		action.offset_bottom = -9
+		action.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		b.accessibility_name = caption + " · " + hint
 	return b
 
 ## Primary action.

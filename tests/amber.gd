@@ -136,9 +136,10 @@ func check_village() -> void:
 	for button in main.screen.get_children():
 		if button is Button:
 			for child in button.get_children():
-				if child is TextureRect and child.texture and child.texture.resource_path.begins_with("res://art/amber/sign-"):
+				if child is TextureRect and child.texture and child.texture.resource_path.begins_with("res://art/amber/etch-"):
 					signs[child.texture.resource_path] = true
-					check(child.mouse_filter==Control.MOUSE_FILTER_IGNORE,"badge lets taps through")
+					check(button.get_global_rect().encloses(child.get_global_rect()),"mark fits on board")
+				check(child.mouse_filter==Control.MOUSE_FILTER_IGNORE,"sign lets taps through")
 			check(main.get_global_rect().grow(1).encloses(button.get_global_rect()),"village bounds " + button.text)
 			for other in buttons:
 				check(not other.get_global_rect().intersects(button.get_global_rect()),"village overlap " + button.text)

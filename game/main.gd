@@ -263,14 +263,10 @@ func _ru() -> bool:
 # ---------------------------------------------------------------- painted scenes with places to tap
 
 func _village_spot(at: Vector2, key: String, action: String, cb: Callable) -> void:
-	var copy := T.t(key)
-	if M.d.explain:
-		copy += "\n" + action
-	var button := U.village_sign(key,copy,M.d.explain,cb)
+	var button := U.village_sign(key,T.t(key),action if M.d.explain else "",cb)
 	screen.add_child(button)
 	button.reset_size()
-	# Anchor the plank over the building. The hanging cord extends above it.
-	var center := at * size - Vector2(0,10)
+	var center := at * size
 	var half := button.size / 2
 	var bottom := 84 if run.trophies.is_empty() else 154
 	button.position = center.clamp(half + Vector2(9,110), size - half - Vector2(9,bottom)) - half
@@ -2328,16 +2324,18 @@ func _weak_bonus() -> int:
 	var extra := int(run.hunt_fx().get("weak_plus",0)) if run.node() == "hunt" and run.order.has("trail") else 0
 	return B.WEAK + run.charm_fx("weak_plus") + extra + (run.rank_level if run.lesson == "instinct" else 0)
 
-func _read_card(card: CardW) -> void:
+func _read_card(card: CardW, belt := false) -> void:
+	var back_to := _modal_redraw
 	var page := Leaf.card_page(card,_weak_bonus(),{
+		"belt":belt,
 		"no_fire":D.places[run.order.place].get("no_fire",0) if run and current==_pack else 0,
 		"poison_plus":run.charm_fx("poison_plus") if run else 0,
 		"trap_plus":run.charm_fx("trap_plus") if run else 0})
-	if run:
+	if run and not belt:
 		page.kicker += ("   ·   В арсенале %d" if _ru() else "   ·   Owned %d") % run.arsenal.count(card.id)
 	_leaf_modal(page)
-	if _open == "shop":
-		_modal_return = _modal.bind(T.t("shop"),_v_shop)
+	if current == _village:
+		_modal_return = back_to
 
 func _swap_card(id: String) -> void:
 	_modal(("Заменить на «%s»" if _ru() else "Swap in %s") % T.card_name(id),func(col):
@@ -3071,7 +3069,7 @@ func _priced(button: Button, change: int, paper := true) -> HBoxContainer:
 func _workshop_text(id: String) -> String:
 	var effect := T.card_text(id)
 	if run.cls=="execut":
-		effect += " Можно вытянуть снова в том же бою." if _ru() else " You can draw it again in the same fight."
+		effect += " Можно снова вытянуть в бою." if _ru() else " Can be drawn again this fight."
 	elif run.cls=="bind":
 		effect += " На поясе, без затрат силы." if _ru() else " On your belt, costs no power."
 		var loss := run.stitch_hp_cost()
@@ -3079,8 +3077,60 @@ func _workshop_text(id: String) -> String:
 			effect += (" −%d макс. здоровья." if _ru() else " −%d max HP.") % loss
 	return effect
 
+func _buyer_card(id: String, width: float, belt: bool) -> CardW:
+	var card := CardW.new()
+	card.setup(id,width,0 if belt else -1,"",{"belt":belt})
+	card.draggable = false
+	card.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	card.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	card.picked.connect(_read_card.bind(belt))
+	card.inspected.connect(_read_card.bind(belt))
+	return card
+
+func _buyer_offer(col: VBoxContainer, id: String, action: Button, paid: bool) -> void:
+	var row := U.hbox(12)
+	col.add_child(row)
+	var width := clampf((size.y-448)/3.0,86,124)
+	row.add_child(_buyer_card(id,width,paid and run.cls=="bind"))
+	var details := U.vbox(3)
+	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	details.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_child(details)
+	var title := U.ink(T.card_name(id),18,U.RUST if paid else U.TEAL)
+	title.add_theme_constant_override("line_spacing",-3)
+	details.add_child(title)
+	var effect := U.hand(_workshop_text(id) if paid else T.card_text(id),17,U.INK)
+	effect.literal = true
+	effect.add_theme_constant_override("line_spacing",-3)
+	details.add_child(effect)
+	action.custom_minimum_size.y = 44
+	if paid:
+		action.disabled = run.gold < run.process_price()
+		details.add_child(_priced(action,-run.process_price()))
+		if action.disabled:
+			_shortfall(details,run.process_price())
+	else:
+		details.add_child(action)
+
+func _buyer_result(col: VBoxContainer, id: String, belt: bool) -> void:
+	col.add_child(_buyer_card(id,clampf((size.y-507)/1.4,132,188),belt))
+	col.add_child(U.ink(T.card_name(id),22,U.TEAL,HORIZONTAL_ALIGNMENT_CENTER))
+	var effect := U.hand(T.card_text(id),18,U.INK,HORIZONTAL_ALIGNMENT_CENTER)
+	effect.literal = true
+	col.add_child(effect)
+	var hint := "На сборах положите карту в сумку." if _ru() else "Pack this card in your satchel before the hunt."
+	if belt:
+		hint = "Шов можно использовать с пояса без затрат силы." if _ru() else "Use the stitch from your belt for no power."
+	var note := U.hand(hint,18,U.RUST,HORIZONTAL_ALIGNMENT_CENTER)
+	note.literal = true
+	col.add_child(note)
+	if not run.trophies.is_empty():
+		col.add_child(U.seal_button("К остальным трофеям" if _ru() else "Other trophies",func():
+			_open = "buyer"
+			_modal(T.t("buyer"),_v_buyer),18))
+
 func _v_buyer(col: VBoxContainer) -> void:
-	col.add_theme_constant_override("separation",7)
+	col.add_theme_constant_override("separation",4 if _buyer_mode=="cards" else 7)
 	var wanted := run.buyer_wants().split(".")
 	var part_name := T.nm(D.part_def(wanted[0],wanted[1]))
 	var family := T.nm(D.families[wanted[0]])
@@ -3096,18 +3146,21 @@ func _v_buyer(col: VBoxContainer) -> void:
 	var t: Dictionary = run.trophies[i]
 	var name := T.nm(D.part_def(t.fam,t.pid))
 	var owner := T.nm(D.families[t.fam])
-	if size.y >= 840:
+	var comparing := _buyer_mode in ["cards","make"]
+	if size.y >= 840 and not comparing:
 		var hello: Array = D.story.buyer.hello
 		var line := T.L(hello[(run.step + int(M.d.sold_total)) % hello.size()])
 		if int(M.d.sold_total)>=4:
 			line = T.L(D.story.buyer.much)
 		_villager(col,2,line)
-	col.add_child(U.ink(demand,18,U.RUST,HORIZONTAL_ALIGNMENT_CENTER))
-	col.add_child(U.divider(156,false))
+	if not comparing:
+		col.add_child(U.ink(demand,18,U.RUST,HORIZONTAL_ALIGNMENT_CENTER))
+		col.add_child(U.divider(156,false))
 	var strip := U.hbox(5)
 	var choose := func(delta: int):
 		_buyer_index = posmod(i+delta,count)
-		_buyer_mode = ""
+		if _buyer_mode != "cards":
+			_buyer_mode = ""
 		_modal(T.t("buyer"),_v_buyer)
 	if count>1:
 		strip.add_child(U.button("←",choose.bind(-1),18))
@@ -3136,9 +3189,11 @@ func _v_buyer(col: VBoxContainer) -> void:
 	if t.has("relic") and not t.relic in run.charms:
 		modes["relic"] = "Оберег" if ru else "Charm"
 	modes["sell"] = "Продажа" if ru else "Sale"
-	modes["cards"] = "В арсенал" if ru else "To arsenal"
+	modes["cards"] = "Сделать карту" if ru else "Make a card"
 	if run.cls=="bind" and crafted!="":
 		modes["make"] = "Шов" if ru else "Stitch"
+	if portrait and modes.size()==3:
+		modes["cards"] = "Карта" if ru else "Card"
 	if not modes.has(_buyer_mode):
 		_buyer_mode = modes.keys()[0]
 	var tabs := GridContainer.new()
@@ -3148,7 +3203,7 @@ func _v_buyer(col: VBoxContainer) -> void:
 		var selected: bool = key==_buyer_mode
 		var tab := U.button(modes[key],func():
 			_buyer_mode = key
-			_modal(T.t("buyer"),_v_buyer),17,true)
+			_modal(T.t("buyer"),_v_buyer),17,true,true)
 		for state in ["normal","hover","pressed"]:
 			tab.add_theme_stylebox_override(state,U.Binding.new("primary" if selected else "button",state,Vector4(4,5,4,5)))
 		tab.custom_minimum_size = Vector2(0,46)
@@ -3156,6 +3211,7 @@ func _v_buyer(col: VBoxContainer) -> void:
 	col.add_child(tabs)
 	var mode := _buyer_mode
 	var confirm := func(choice: String):
+		var received := ""
 		match choice:
 			"sell":
 				run.sell(i)
@@ -3164,13 +3220,22 @@ func _v_buyer(col: VBoxContainer) -> void:
 				if not run.bind_relic(i):
 					return
 			"make":
-				if run.process(i)=="":
+				received = run.process(i)
+				if received=="":
 					return
 			"raw":
-				run.take_raw(i)
+				received = run.take_raw(i)
 		_buyer_mode = ""
 		_save_run()
+		if received != "":
+			_open = ""
 		_village()
+		if received != "":
+			var belt := choice=="make" and run.cls=="bind"
+			var title := "Добавлено в арсенал" if ru else "Card added to arsenal"
+			if belt:
+				title = "Шов на поясе" if ru else "Stitch added to belt"
+			_modal(title,_buyer_result.bind(received,belt))
 	match mode:
 		"sell":
 			_fact(col,"brand_own","Ваше клеймо" if ru else "Your brand",_sale_warning(),U.RUST)
@@ -3180,20 +3245,20 @@ func _v_buyer(col: VBoxContainer) -> void:
 			_fact(col,"stat_charm",T.nm(charm),charm.get("desc_"+M.lang(),""))
 			col.add_child(U.seal_button("Сделать оберег бесплатно" if ru else "Make a free charm",confirm.bind(mode),18,true))
 		"make","cards":
-			# Compare the two cards on one sheet. A stitch goes on the belt instead.
 			if mode=="cards":
-				_fact(col,"stat_deck",T.card_name(raw),T.card_text(raw))
-				col.add_child(U.button("Взять бесплатно" if ru else "Take for free",confirm.bind("raw"),18,true))
+				var hint := "Трофей станет картой в арсенале." if ru else "Trade this trophy for a card in your arsenal."
+				if crafted!="" and run.cls!="bind":
+					hint = "Один трофей — одна карта в арсенал." if ru else "Trade this trophy for one card in your arsenal."
+				var note := U.hand(hint,18,U.TEAL,HORIZONTAL_ALIGNMENT_CENTER)
+				note.literal = true
+				col.add_child(note)
+				var take := U.button("Взять бесплатно" if ru else "Take for free",confirm.bind("raw"),17,true)
+				_buyer_offer(col,raw,take,false)
 				if crafted=="" or run.cls=="bind":
 					return
 				col.add_child(U.divider(156,false))
-			_fact(col,"stat_deck",T.card_name(crafted),_workshop_text(crafted),U.RUST)
 			var verb := T.t("forge") if run.cls=="execut" else (("Пришить" if ru else "Sew on") if run.cls=="bind" else T.t("brew"))
-			var action := U.seal_button(verb,confirm.bind("make"),19,true)
-			action.disabled = run.gold<run.process_price()
-			col.add_child(_priced(action,-run.process_price()))
-			if action.disabled:
-				_shortfall(col,run.process_price())
+			_buyer_offer(col,crafted,U.seal_button(verb,confirm.bind("make"),18,true),true)
 
 func _v_healer(col: VBoxContainer) -> void:
 	_villager(col,0,T.L(D.story.folk.znakharka),true)

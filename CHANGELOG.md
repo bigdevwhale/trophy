@@ -6,6 +6,14 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. A quiet release ends with "<!-- tg skip -->" instead.
 -->
 
+## [0.1.4] - 2026-12-18
+
+- **Village signs.** Look for a tankard, a bundle of herbs, a pair of scales and an antlered skull carved into dark wooden boards.
+- **Making cards at the Buyer.** See the cards, effects and prices before trading a trophy. Tap a card to inspect it for free, then return to the same trophy.
+- **After the trade.** The Buyer shows the card you received and where it went. Pack arsenal cards in your satchel before a hunt. Conjurer stitches go straight to your belt.
+
+<!-- tg skip -->
+
 ## [0.1.3] - 2026-12-17
 
 - **Village signs.** Look for the painted market stall, herbs, tankard and coin purse on hanging wooden signs in all three districts.

@@ -1,6 +1,16 @@
 extends "res://tests/wilds.gd"
 ## Verify the combat atlas and the Buyer's preview-only tabs with an in-memory run.
 const Bot = preload("res://game/bot.gd")
+const Card = preload("res://game/card.gd")
+
+func buyer_cards() -> Array:
+	return main._modal_root.find_children("*","Control",true,false).filter(func(c): return c is Card)
+
+func check_cards(ids: Array) -> void:
+	var cards := buyer_cards()
+	check(cards.map(func(c): return c.id)==ids,"buyer shows "+str(ids))
+	for card in cards:
+		check(not card.draggable and main.get_global_rect().encloses(card.get_global_rect()),"readable preview")
 
 func verify() -> void:
 	await settle()
@@ -19,21 +29,32 @@ func verify() -> void:
 	main._open = "buyer"
 	main._show(main._village)
 	await settle("trade-in")
-	for tab in ["В арсенал","Продажа"]:
+	for tab in ["Сделать карту","Продажа"]:
 		press(tab)
 		await settle("trade-"+str(main._buyer_mode))
 		check(r.gold==88 and r.trophies.size()==2,"preview without spending")
 	press("→")
 	await settle("trade-next")
-	press("В арсенал")
+	press("Сделать карту")
 	await settle("trade-compare")
-	press("Выковать")
+	check_cards(["tr_wolf_jaw","fg_wolf_jaw"])
+	buyer_cards()[1].picked.emit(buyer_cards()[1])
 	await settle()
+	main._dismiss_modal()
+	await settle()
+	check_cards(["tr_wolf_jaw","fg_wolf_jaw"])
+	check(r.gold==88 and r.trophies.size()==2,"inspection keeps both offers")
+	press("Выковать")
+	await settle("trade-result")
+	check_cards(["fg_wolf_jaw"])
 	check(r.trophies.size()==1 and r.gold==78 and r.arsenal.has("fg_wolf_jaw"),"craft selected item once")
-	press("В арсенал")
+	press("К остальным трофеям")
+	await settle()
+	press("Сделать карту")
 	await settle()
 	press("Взять бесплатно")
 	await settle("trade-empty")
+	check_cards(["tr_drowned_arms"])
 	check(r.trophies.is_empty() and r.gold==78 and r.arsenal.has("tr_drowned_arms"),"take raw")
 	M.d.lang = "en"
 	for cls in ["execut","alch","bind","trap","inq"]:
@@ -71,6 +92,7 @@ func verify() -> void:
 			press("Forge" if cls=="execut" else "Brew")
 			check(trade.arsenal.has(expected) and trade.max_hp==before,"preview matches result")
 		await settle()
+		check_cards([expected])
 		check(trade.gold==0 and trade.trophies.is_empty(),cls+" paid once")
 	M.d.lang = "ru"
 	main._open = ""

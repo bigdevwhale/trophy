@@ -14,6 +14,41 @@ static func rim(c: Control, path: PackedVector2Array, fill: Color, edge: Color, 
 	path.append(path[0])
 	c.draw_polyline(path,edge,width,true)
 
+## Split ends, a worn top edge and two iron tacks on the village boards.
+static func plank(c: Control, state: int) -> void:
+	var w := c.size.x
+	var h := c.size.y
+	var face := Color("382a22")
+	if state == BaseButton.DRAW_HOVER:
+		face = Color("503929")
+	elif state == BaseButton.DRAW_PRESSED:
+		face = Color("281d18")
+	var outline := PackedVector2Array([
+		Vector2(3,5),Vector2(w*.33,3),Vector2(w*.43,4),Vector2(w-6,3),
+		Vector2(w-3,9),Vector2(w-5,h*.58),Vector2(w-16,h*.61),
+		Vector2(w-4,h*.63),Vector2(w-3,h-6),Vector2(w*.71,h-5),
+		Vector2(w*.66,h-6),Vector2(5,h-4),Vector2(3,h*.61),
+		Vector2(5,h*.38),Vector2(19,h*.34),Vector2(4,h*.34)])
+	var shadow := outline.duplicate()
+	for i in shadow.size():
+		shadow[i].y += 3
+	rim(c,shadow,Color("160e0bc0"),Color("160e0b80"),2)
+	rim(c,outline,face,SHADOW,2)
+	c.draw_polyline(outline.slice(0,4),Color("ae8258"),1.6,true)
+	c.draw_polyline(outline.slice(8,12),Color("775139"),1,true)
+	# Taper the grain at the ends so it doesn't frame the lettering.
+	for side in 2:
+		var origin := Vector2(w*side,h*side)
+		var dir: int = 1-2*side
+		for cut in [[6,8,w*.42,7],[20,11,w*.23,10],[w-8,8,w*.54,9],[w-21,10,w*.78,12]]:
+			var p := origin + dir*Vector2(cut[0],cut[1])
+			var tip := origin + dir*Vector2(cut[2],cut[3])
+			c.draw_colored_polygon(PackedVector2Array([p,p+Vector2(0,dir*1.6),tip]),Color("cf9f694d"))
+	for p in [Vector2(11,h*.56), Vector2(w-12,h*.43)]:
+		c.draw_circle(p,3,SHADOW,true,-1,true)
+		c.draw_circle(p-Vector2(0,1),2,Color("83705c"),true,-1,true)
+		c.draw_line(p-Vector2(1,2),p-Vector2(0,2),Color("dbbe90"),1,true)
+
 static func shield(c: Control, bg: Color, lit: bool, body: bool) -> void:
 	var w := c.size.x
 	var h := c.size.y
