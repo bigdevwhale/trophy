@@ -6,6 +6,12 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. A quiet release ends with "<!-- tg skip -->" instead.
 -->
 
+## [0.1.5] - 2026-12-18
+
+- **Bestiary while packing.** Tap Bestiary · weaknesses under the clue matches to see your guess first, then the families the clues point to, then the rest of the district. Each family shows its weakness, how many matching cards are in your satchel and the material that does no damage to it. Parts already spotted on the beast are listed below. A weakness appears once you have learned it or a clue points to its family.
+
+<!-- tg skip -->
+
 ## [0.1.4] - 2026-12-18
 
 - **Village signs.** Look for a tankard, a bundle of herbs, a pair of scales and an antlered skull carved into dark wooden boards.

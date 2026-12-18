@@ -2,6 +2,8 @@ extends SceneTree
 ## TROPHY_NOSAVE=1 godot --headless --path . --resolution 540x1170 -s tests/usability.gd
 const M = preload("res://game/meta.gd")
 const R = preload("res://game/run.gd")
+const D = preload("res://game/data.gd")
+const T = preload("res://game/texts.gd")
 var main
 var failed := false
 
@@ -188,6 +190,45 @@ func test() -> void:
 		main._dismiss_modal()
 		await settle()
 		check(scroll.scroll_vertical == pos,"clue book lost scroll position")
+	var books = main.screen.find_children("*","Button",true,false).filter(func(c): return "Bestiary" in c.text)
+	check(not books.is_empty(), "bestiary link while packing")
+	if not books.is_empty():
+		# A real tap on the word "weaknesses": a glossary term in the label must not swallow it.
+		var spot: Control = books[0]
+		for caption in books[0].get_children():
+			if "_slots" in caption and not caption._slots.is_empty():
+				spot = caption._slots[0][1]
+		await tap(spot)
+		check(is_instance_valid(main._modal_root), "bestiary opens over the cards")
+		check(not is_instance_valid(main._term_tip) or not main._term_tip.visible, "bestiary tap opened a term tip")
+		var lines = main._modal_root.find_children("*","Label",true,false).map(func(l): return l.text)
+		check(lines.any(func(t): return "Others in the district" in t or "The clues point here" in t), "bestiary groups suspects")
+		for fam in main.run.families_open():
+			check(lines.any(func(t): return T.nm(D.families[fam]) in t), "suspect %s listed" % fam)
+		var known: Array = main.run.families_open().filter(func(f): return M.knows_weak(f))
+		if not known.is_empty():
+			check(lines.any(func(t): return T.mat(D.families[known[0]].weak).capitalize() in t), "known weakness shown")
+		main._dismiss_modal()
+		await settle()
+		check(scroll.scroll_vertical == pos,"bestiary lost scroll position")
+		# The guess heads the list, before the families the clues point to.
+		var guess: String = main.run.families_open().back()
+		main.run.predict(guess)
+		main._pack_bestiary()
+		await settle()
+		var order = main._modal_root.find_children("*","Label",true,false).map(func(l): return l.text)
+		var at := func(words: String) -> int: return order.find_custom(func(t): return words in t)
+		check(at.call("Your guess") >= 0 and at.call("Your guess") < at.call(T.nm(D.families[guess])), "guess heads the bestiary")
+		for fam in main.run.families_open():
+			if fam != guess:
+				check(at.call(T.nm(D.families[fam])) > at.call(T.nm(D.families[guess])), "%s listed after the guess" % fam)
+		for label in main._modal_root.find_children("*","Label",true,false):
+			if label.is_visible_in_tree() and label.get_global_rect().end.x > main.size.x + 1:
+				check(false, "bestiary text runs off the screen: " + label.text)
+				break
+		main.run.predict("")
+		main._dismiss_modal()
+		await settle()
 	main._cycle(main.run.bag[0], "bag")
 	await settle()
 	check(main.screen.get_meta("pack_scroll").scroll_vertical == pos, "pack lost scroll position")

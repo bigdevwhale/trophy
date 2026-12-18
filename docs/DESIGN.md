@@ -50,7 +50,7 @@ The shared typeface is Alegreya, with variable weights and lining figures. The f
 
 Open Tutorial on the title screen to practise packing and combat. Open Rules from the title or the hut. Tap a card for an animated example or try a question on the six introductory pages. Six introductory topics are always available. New entries appear as you encounter them. Contents opens the list.
 
-Swipe horizontally or use the arrows on book pages, class selection, clues and narrow order boards. Packing has tabs for the bag, reserve and arsenal. Long screens support dragging and Up/Down buttons. Android Back or Escape dismisses the active sheet or cancels a card selection before leaving a screen.
+Swipe horizontally or use the arrows on book pages, class selection, clues and narrow order boards. Packing has tabs for the bag, reserve and arsenal. Bestiary · weaknesses lists the parts already seen and every family of the district with its weakness (once learned or pointed to by a clue), its foreign material and how many matching cards are packed. Long screens support dragging and Up/Down buttons. Android Back or Escape dismisses the active sheet or cancels a card selection before leaving a screen.
 
 ## Combat and controls
 

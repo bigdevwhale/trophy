@@ -2590,6 +2590,9 @@ func _pack(scroll_y := 0, expanded := false) -> void:
 			advice.add_child(material)
 			_info_tap(material,_material_info.bind(mat))
 		v.add_child(advice)
+	var book := U.link(("Бестиарий · слабости  ›" if _ru() else "Bestiary · weaknesses  ›"),_pack_bestiary,18,true)
+	book.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	v.add_child(book)
 	if simple and run.bag.size() == R.BAG:
 		if not run.order.has("focus"):
 			_focus_choice(v,materials)
@@ -2696,6 +2699,115 @@ func _pack(scroll_y := 0, expanded := false) -> void:
 		go.text = ("Сумка %d/%d" if _ru() else "Bag %d/%d") % [run.bag.size(), R.BAG]
 		go.add_theme_font_size_override("font_size",16)
 	bar.add_child(go)
+
+## The bestiary while packing: your guess first, then the families the clues point to, then the rest of the district;
+## below them the parts already seen on this beast. Each shows what it fears and what it shrugs off.
+## A weakness shows once the bestiary holds it or a found clue points there.
+func _pack_bestiary() -> void:
+	var keys := run.known_keys()
+	var pointed := func(fam: String) -> bool:
+		return keys.has("fam:" + fam) or keys.keys().any(func(k): return k.begins_with(fam + "."))
+	var revealed := func(fam: String) -> bool:
+		return M.knows_weak(fam) or pointed.call(fam)
+	var packed := func(mat: String) -> int:
+		return run.bag.filter(func(id): return D.card(id).get("mat","") == mat).size()
+	var width := minf(size.x - 20, 640) - 68
+	# Material chips wrap onto new lines on a narrow phone instead of widening the sheet.
+	var material_line := func(fam: String, size_px: int) -> Control:
+		var f: Dictionary = D.families[fam]
+		var line := HFlowContainer.new()
+		line.add_theme_constant_override("h_separation",12)
+		line.add_theme_constant_override("v_separation",0)
+		line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		if not revealed.call(fam):
+			line.add_child(U.hand(("Слабость неизвестна" if _ru() else "Weakness unknown"),size_px,U.INK_SOFT,HORIZONTAL_ALIGNMENT_LEFT,false))
+			return line
+		var weak := U.hbox(3)
+		weak.add_child(U.icon_rect(f.weak,26))
+		weak.add_child(U.hand("%s +%d · %s %d" % [T.mat(f.weak).capitalize(),_weak_bonus(),"в сумке" if _ru() else "packed",packed.call(f.weak)],size_px,U.TEAL,HORIZONTAL_ALIGNMENT_LEFT,false))
+		_info_tap(weak,func():
+			_material_info(f.weak)
+			_modal_return = _pack_bestiary)
+		line.add_child(weak)
+		if f.get("foreign","") != "":
+			var bad := U.hbox(3)
+			bad.add_child(U.icon_rect(f.foreign,22))
+			var harmless = U.hand(("%s – без урона" if _ru() else "%s – no damage") % T.mat(f.foreign).capitalize(),size_px,U.RUST,HORIZONTAL_ALIGNMENT_LEFT,false)
+			harmless.literal = true
+			bad.add_child(harmless)
+			_info_tap(bad,func():
+				_material_info(f.foreign)
+				_modal_return = _pack_bestiary)
+			line.add_child(bad)
+		return line
+	var entry_text := func(entry: HBoxContainer, picture: Control) -> VBoxContainer:
+		picture.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		entry.add_child(picture)
+		var text := U.vbox(2)
+		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		text.custom_minimum_size.x = width - picture.custom_minimum_size.x - 12
+		entry.add_child(text)
+		return text
+	var heading := func(col: Control, words: String) -> void:
+		var h := U.title(words,20,U.RUST,HORIZONTAL_ALIGNMENT_LEFT)
+		h.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		col.add_child(h)
+	_modal("Бестиарий" if _ru() else "Bestiary",func(col):
+		var intro := U.hand("Слабость даёт +%d к урону. Чужой материал не ранит и злит зверя." % _weak_bonus() if _ru() else "A weakness adds %d damage. A foreign material does no harm and enrages the beast." % _weak_bonus(),17,U.INK,HORIZONTAL_ALIGNMENT_CENTER)
+		intro.custom_minimum_size.x = width
+		col.add_child(intro)
+		var m := run.battle_monster()
+		var seen: Array = m.parts.filter(func(p): return not p.get("silhouette",false))
+		if run.order.has("boss"):
+			var body: String = D.bosses[run.boss].body
+			var text: VBoxContainer = entry_text.call(U.hbox(10),_book_picture(body,true,Vector2(60,60)))
+			var entry := text.get_parent()
+			text.add_child(U.title(T.nm(D.bosses[run.boss]),19,U.INK,HORIZONTAL_ALIGNMENT_LEFT))
+			text.add_child(material_line.call(body,17))
+			col.add_child(entry)
+		else:
+			# Your guess first, then what the clues point to, then the rest of the district.
+			var guess: String = run.order.get("prediction","")
+			var families: Array = run.families_open().duplicate()
+			var rank := func(fam: String) -> int:
+				return 0 if fam == guess else (1 if pointed.call(fam) else (2 if M.d.bestiary.has(fam) else 3))
+			families.sort_custom(func(a,b): return rank.call(a) < rank.call(b))
+			var group := -1
+			for fam in families:
+				var r: int = mini(rank.call(fam),2)
+				if r != group:
+					group = r
+					if col.get_child_count() > 2:
+						col.add_child(U.divider(160,false))
+					heading.call(col,[("Ваша догадка" if _ru() else "Your guess"),("По уликам" if _ru() else "The clues point here"),("Остальные в округе" if _ru() else "Others in the district")][r])
+				var known: bool = M.d.bestiary.has(fam)
+				var text: VBoxContainer = entry_text.call(U.hbox(10),_book_picture(fam,known,Vector2(60,60)))
+				var name := U.title(T.nm(D.families[fam]),19,U.INK,HORIZONTAL_ALIGNMENT_LEFT)
+				name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				text.add_child(name)
+				text.add_child(material_line.call(fam,17))
+				if known and M.d.bestiary[fam].get("habit",false):
+					text.add_child(U.hand(D.families[fam].get("habit_" + M.lang(),""),16,U.INK_SOFT))
+				col.add_child(text.get_parent())
+			col.add_child(U.divider(160,false))
+		# What is already seen of this beast: the tracked parts.
+		heading.call(col,"Замечено на звере" if _ru() else "Seen on the beast")
+		for p in seen:
+			var text: VBoxContainer = entry_text.call(U.hbox(10),_part_pic(p.fam,p.id,52))
+			var family := T.nm(D.families[p.fam]) if M.d.bestiary.has(p.fam) or pointed.call(p.fam) else "?"
+			var name := U.title("%s · %s" % [D.part_name(p,M.lang()),family],18,U.INK,HORIZONTAL_ALIGNMENT_LEFT)
+			name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			text.add_child(name)
+			text.add_child(material_line.call(p.fam,17))
+			col.add_child(text.get_parent())
+		var hidden: int = m.parts.size() - seen.size()
+		if hidden > 0:
+			var note := ("Скрытых частей: %d." if _ru() else "Hidden parts: %d.") % hidden
+			if not run.order.has("boss"):
+				note += " Улики могут их раскрыть." if _ru() else " Clues can reveal them."
+			col.add_child(U.hand(note,17,U.INK_SOFT,HORIZONTAL_ALIGNMENT_LEFT))
+		elif seen.is_empty():
+			col.add_child(U.hand("Пока ничего." if _ru() else "Nothing yet.",17,U.INK_SOFT,HORIZONTAL_ALIGNMENT_LEFT)))
 
 func _restore_pack_scroll(scroll: ScrollContainer, y: int) -> void:
 	await get_tree().process_frame

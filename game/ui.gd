@@ -468,8 +468,8 @@ static func mat_color(m: String) -> Color:
 	return DIM
 
 ## A transparent action for the quieter links under the primary button.
-static func link(text: String, cb: Callable, size := 19) -> Button:
-	var b := button(text, cb, size, true)
+static func link(text: String, cb: Callable, size := 19, literal := false) -> Button:
+	var b := button(text, cb, size, true, literal)
 	for st in ["normal", "hover", "pressed"]:
 		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
 	b.add_theme_color_override("font_color", GOLD)
