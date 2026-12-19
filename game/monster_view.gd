@@ -226,11 +226,12 @@ const ROW_H := 54.0
 
 ## Upright phone: up to four plaques in a row over the beast, the lowest parts beside the body label.
 func _layout_rows() -> void:
-	var bottom := size.y - bottom_pad - 60
-	var bp: Control = _plaques[-1]
-	bp.size = Vector2(minf(size.x * 0.4, 210), 54)
-	bp.position = Vector2((size.x - bp.size.x) / 2, bottom)
 	var order: Array = b.alive_parts()
+	var row_h := 48.0 if order.size() >= 4 else ROW_H
+	var bottom := size.y - bottom_pad - (row_h + 6.0)
+	var bp: Control = _plaques[-1]
+	bp.size = Vector2(minf(size.x * 0.4, 210), row_h)
+	bp.position = Vector2((size.x - bp.size.x) / 2, bottom)
 	order.sort_custom(func(i,j): return _anchor_px[i].y > _anchor_px[j].y)
 	var low_n := 0 if order.size() <= 3 else mini(2, order.size() - 3)
 	var low: Array = order.slice(0, low_n)
@@ -244,11 +245,11 @@ func _layout_rows() -> void:
 	for j in high.size():
 		var i: int = high[j]
 		var pl: Control = _plaques[i]
-		pl.size = Vector2(span, ROW_H)
+		pl.size = Vector2(span, row_h)
 		pl.position = Vector2(x0 + j * (span + gap), 3)
 		pl.set_meta("side", 0 if pl.position.x + span / 2 < size.x / 2 else 1)
 		var point: Control = _points[i]
-		point.position = Vector2(pl.position.x + span / 2, pl.position.y + ROW_H + 8) - point.size / 2
+		point.position = Vector2(pl.position.x + span / 2, pl.position.y + row_h + 7) - point.size / 2
 		_position_parts(i, point.position + point.size / 2)
 		pl.queue_redraw()
 	var flank := (size.x - bp.size.x) / 2 - gap * 2
@@ -256,11 +257,11 @@ func _layout_rows() -> void:
 		var i: int = low[j]
 		var pl: Control = _plaques[i]
 		var left: bool = (low.size() == 2 and j == 0) or (low.size() == 1 and _anchor_px[i].x < size.x / 2)
-		pl.size = Vector2(flank, ROW_H)
+		pl.size = Vector2(flank, row_h)
 		pl.position = Vector2(gap if left else size.x - flank - gap, bottom)
 		pl.set_meta("side", 0 if left else 1)
 		var point: Control = _points[i]
-		point.position = Vector2(pl.position.x + flank / 2, bottom - 10) - point.size / 2
+		point.position = Vector2(pl.position.x + flank / 2, bottom - 9) - point.size / 2
 		_position_parts(i, point.position + point.size / 2)
 		pl.queue_redraw()
 	for i in _spots:

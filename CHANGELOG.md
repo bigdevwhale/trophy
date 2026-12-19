@@ -6,6 +6,18 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. A quiet release ends with "<!-- tg skip -->" instead.
 -->
 
+## [0.1.6] - 2026-12-19
+
+- **Balance and late years.** The Conjurer starts with 30 HP (up from 29). Huts restore 20% HP after regular hunts (16% from year 10 on, instead of 11%), and great beasts gain 10% extra HP from year 5 (down from 15%).
+- **Deeper investigation.** Searching a location grants 8 opening guard (up from 6), catching a lie with the right guess pays 15 silver (up from 10), and a correct guess after searching two or more places draws one extra card on the opening turn.
+- **Upright boss fights.** Tightened part plaques and the middle status strip on portrait screens to give the beast painting and the hand more room.
+
+<!-- tg
+Баланс и поздние годы: Заклинатель получил +1 HP (30), изба лечит 20% (16% с 10-го года), а боссы с 5-го года получают +10% HP вместо +15%.
+Награда за следствие: осмотр даёт 8 защиты, разоблачённая ложь — 15 серебра, верная догадка после 2+ осмотров — +1 карту в первый ход.
+Бой с боссом на телефоне стал свободнее: больше воздуха вокруг портрета и руки.
+-->
+
 ## [0.1.5] - 2026-12-18
 
 - **Bestiary while packing.** Tap Bestiary · weaknesses under the clue matches to see your guess first, then the families the clues point to, then the rest of the district. Each family shows its weakness, how many matching cards are in your satchel and the material that does no damage to it. Parts already spotted on the beast are listed below. A weakness appears once you have learned it or a clue points to its family.

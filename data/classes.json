@@ -111,7 +111,7 @@
  "bind": {
   "ru": "Заклинатель",
   "en": "Conjurer",
-  "hp": 29,
+  "hp": 30,
   "open": false,
   "style": ["Обращайте трофеи против зверя", "Turn trophies against the beast"],
   "skills": [

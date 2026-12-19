@@ -323,26 +323,29 @@ func _layout() -> void:
 	var short_reserve: bool = portrait and b.belt.size() >= 3
 	reserve_btn.text = T.t("reserve" if short_reserve else "use_reserve")
 	if portrait:
-		var mh := minf(h * 0.54, maxf(h * 0.375, h - 451))
+		sh = 54.0
+		var threat_h := 50.0
+		var hint_h := 46.0
+		var mh := minf(h * 0.54, maxf(h * 0.375, h - 424))
 		mv.position = Vector2.ZERO
 		mv.bottom_pad = 0.0
 		mv.size = Vector2(w, mh)
 		status_bg.position = Vector2(0, mh)
-		status_bg.size = Vector2(w, sh + 58)
+		status_bg.size = Vector2(w, sh + threat_h + 1)
 		threat.position = Vector2(0, mh + sh)
-		threat.size = Vector2(w - 104, 57)
-		status.position = Vector2(8, mh + 4)
-		status.size = Vector2(w - 16, sh - 8)
+		threat.size = Vector2(w - 104, threat_h)
+		status.position = Vector2(8, mh + 2)
+		status.size = Vector2(w - 16, sh - 4)
 		journal_panel.visible = false
 		jlast_box.visible = true
 		jlast_box.position = Vector2(w - 102, mh + sh)
-		jlast_box.custom_minimum_size = Vector2(98, 57)
-		jlast_box.size = Vector2(98, 57)
-		var hy := mh + sh + 58
+		jlast_box.custom_minimum_size = Vector2(98, threat_h)
+		jlast_box.size = Vector2(98, threat_h)
+		var hy := mh + sh + threat_h + 1
 		hint.position = Vector2(16, hy)
-		hint.size = Vector2(w - 32, 58)
-		hand_box.position = Vector2(6, hy + 60)
-		hand_box.size = Vector2(w - 12, h - hy - 60 - 96)
+		hint.size = Vector2(w - 32, hint_h)
+		hand_box.position = Vector2(6, hy + hint_h + 2)
+		hand_box.size = Vector2(w - 12, h - hy - hint_h - 2 - 96)
 		end_btn.size = Vector2(174, 56) if b.belt.is_empty() else Vector2(88,88)
 		_place_end_button()
 		reserve_btn.position = Vector2(10, h - 66)

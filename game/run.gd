@@ -18,14 +18,14 @@ const REGION_FAMS := {
 const REGION_PLACES := {"swamp": ["pond", "gat", "torf"], "forest": ["forest", "burelom", "ovrag"], "manor": ["hall", "pogost", "chapel"]}
 const BAG := 12
 const REST := 20             # percent of maximum health back after every hunt (the first run)
-const REST_LATER := 16       # later runs: the nights in the huts are shorter
+const REST_LATER := 20       # later runs: a fifth of max health comes back (less from year 10 on)
 const RESERVE := 2
 const RECLAIM := 15
 const BRAND_HP := 4
 const SEARCH_POWER := 1
-const SEARCH_GUARD := 6
+const SEARCH_GUARD := 8
 const FULL_PAY := 15
-const EXPOSE_PAY := 10
+const EXPOSE_PAY := 15
 const HUNT_FX := ["power_first", "guard_first", "draw_first", "reveal_start", "weak_plus", "part_plus"]
 const PLACES := ["pond", "gat", "forest"]
 var boss := "miller"
@@ -765,7 +765,7 @@ func boss_order() -> void:
 		body.max = 100
 		body.hp = body.max
 	if ascension >= 5:
-		body.max = int(round(body.max * 1.15))
+		body.max = int(round(body.max * 1.10))
 		body.hp = body.max
 	order = {"fam": bd.body, "age": "boss", "place": bd.place, "pay": 120, "boss": boss,
 		"monster": {"body": body, "parts": parts}, "trail": [], "found": [], "free": ""}
@@ -790,6 +790,8 @@ func battle_cfg() -> Dictionary:
 		if prediction == order.fam:
 			fx.power_first = int(fx.get("power_first", 0)) + 1
 			fx.reveal_start = int(fx.get("reveal_start", 0)) + 1
+			if visited() >= 2:
+				fx.draw_first = int(fx.get("draw_first", 0)) + 1
 		else:
 			fx.draw_first = int(fx.get("draw_first", 0)) - 1
 	# Difficulty that grows along the run and with the silent years. The first run stays as it was taught.
@@ -881,7 +883,7 @@ func finish_fight(b) -> void:
 		# a night in the hut after the hunt: a fifth of your health comes back (less in the silent years)
 		if not order.has("boss"):
 			var rest_pct := REST if first_run else REST_LATER
-			rested = maxi(0, mini(max_hp - hp, max_hp * (rest_pct - (5 if ascension >= 10 else 0)) / 100))
+			rested = maxi(0, mini(max_hp - hp, max_hp * (rest_pct - (4 if ascension >= 10 else 0)) / 100))
 			hp += rested
 	match b.result:
 		"win":
