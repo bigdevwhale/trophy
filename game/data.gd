@@ -8,6 +8,7 @@ const MAT_NAME := {
 	"fire": ["огонь", "fire"], "iron": ["железо", "iron"],
 }
 const AGES := ["young", "grown", "old"]
+const TWIN_PART := 0.8        # odds a foreign part comes from a look-alike family
 
 static var cards := {}
 static var families := {}
@@ -125,7 +126,21 @@ static func make_body(fam: String, age: String, over := {}) -> Dictionary:
 	return b
 
 ## Builds a monster: a body of the family, native parts and foreign ones; one part may cover another or the body.
-static func make_monster(fam: String, age: String, native: int, foreign: int, rng: RandomNumberGenerator) -> Dictionary:
+## Families named together with `fam` by one of its family signs: those a hunter may take it for.
+static func lookalikes(fam: String) -> Array:
+	var out := []
+	for cid in clues.get("clues", {}):
+		var pts: Array = clues.clues[cid].points
+		if not pts.has("fam:" + fam):
+			continue
+		for p in pts:
+			var f: String = p.trim_prefix("fam:").get_slice(".", 0)
+			if f != fam and not f in out and families.has(f) and not families[f].get("boss", false):
+				out.append(f)
+	return out
+
+## Foreign parts come from `kin` (the district's families) when given, so their signs point at real suspects.
+static func make_monster(fam: String, age: String, native: int, foreign: int, rng: RandomNumberGenerator, kin: Array = []) -> Dictionary:
 	var own: Array = families[fam].parts.keys()
 	_shuffle(own, rng)
 	var parts := []
@@ -136,6 +151,13 @@ static func make_monster(fam: String, age: String, native: int, foreign: int, rn
 		if _take_slot(fam, pid, slots):
 			parts.append(make_part(fam, pid))
 	var others: Array = families.keys().filter(func(k): return k != fam and not families[k].get("boss", false))
+	var near: Array = others.filter(func(k): return k in kin)
+	if not near.is_empty():
+		others = near
+	# Most often the stranger is a look-alike: the signs then point two ways at once.
+	var twins: Array = others.filter(func(k): return k in lookalikes(fam))
+	if not kin.is_empty() and not twins.is_empty() and foreign > 0 and rng.randf() < TWIN_PART:
+		others = twins
 	var taken := {}
 	for i in foreign:
 		var of: String = others[rng.randi() % others.size()]

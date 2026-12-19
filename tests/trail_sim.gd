@@ -29,6 +29,9 @@ const DEAD_NIGHT := 12.0       # likely3 may fall this far behind likely1, no fu
 
 var failed := false
 var predictions := {"wins":0,"hp":0,"n":0}
+# How a careful reader fares after the free clue and 0..3 places: one family clearly ahead and right,
+# one ahead and wrong, or a tie still open.
+var reading := [{"solved":0,"misled":0,"open":0},{"solved":0,"misled":0,"open":0},{"solved":0,"misled":0,"open":0},{"solved":0,"misled":0,"open":0}]
 
 func check(ok: bool, what: String) -> void:
 	if not ok:
@@ -62,6 +65,7 @@ func _initialize() -> void:
 				# Chases and vigils have no clue searches. Compare identical investigations.
 				var investigations := run.orders.filter(func(o): return not o.has("mode"))
 				var oi: int = run.orders.find(investigations[k % investigations.size()])
+				_read(run, oi)
 				for w in WAYS:
 					var r := _one(run, oi, w, guessed[w])
 					res[w].w += 1 if r.result == "win" else 0
@@ -74,6 +78,11 @@ func _initialize() -> void:
 		win[w] = a.w * 100.0 / a.n
 		var g: Dictionary = guessed[w]
 		print("%-8s %6.1f %7.1f %9s" % [w, win[w], a.hp / a.n, ("%d%%" % (g.fam * 100 / g.n)) if g.n > 0 else "–"])
+	print("\nreading   solved  misled  open")
+	for v in 4:
+		var t: Dictionary = reading[v]
+		var n: int = t.solved + t.misled + t.open
+		print("free+%d    %5.0f%%  %5.0f%%  %4.0f%%" % [v, 100.0*t.solved/n, 100.0*t.misled/n, 100.0*t.open/n])
 	var edge: float = win.likely1 - win.first
 	print("With prediction (same likely1 bag): %.1f%% won, %.1f HP left" % [100.0*predictions.wins/predictions.n, float(predictions.hp)/predictions.n])
 	print("\nlikely1 over first: %+.1f points (wanted %d to %d)" % [edge, EDGE[0], EDGE[1]])
@@ -84,6 +93,51 @@ func _initialize() -> void:
 	check(win.likely1 - win.likely3 <= DEAD_NIGHT, "the third place is never worth its time (%.1f vs %.1f)" % [win.likely3, win.likely1])
 	print("FAILED" if failed else "OK")
 	quit(1 if failed else 0)
+
+## The reader trusts nothing blindly: each clue votes for every family it names (a part names its family),
+## a trace a full vote, testimony 0.9. The family with the most votes, alone at the top, is the reading.
+func _read(run, oi: int) -> void:
+	var o: Dictionary = run.orders[oi]
+	var truth: String = o.monster.body.fam
+	for v in 4:
+		var found := [o.free]
+		# The third search goes to a track if one is left: at night it leads to the beast.
+		var order := range(o.trail.size())
+		if v >= 3:
+			for i in range(2, o.trail.size()):
+				if o.trail[i].has("night"):
+					order.erase(i)
+					order.insert(2, i)
+					break
+		for n in mini(v, order.size()):
+			found.append(run.clue_at(o.trail[order[n]], n))
+		var votes := {}
+		for f in run.families_open():
+			votes[f] = 0.0
+		for cid in found:
+			if cid == "" or not D.clues.clues.has(cid):
+				continue
+			var c: Dictionary = D.clues.clues[cid]
+			var named := {}
+			for p in c.points:
+				named[p.trim_prefix("fam:").get_slice(".", 0)] = true
+			for f in named:
+				if votes.has(f):
+					votes[f] += 1.0 if c.kind == "trace" else 0.9
+		var top := -1.0
+		var leaders := []
+		for f in votes:
+			if votes[f] > top + 0.01:
+				top = votes[f]
+				leaders = [f]
+			elif absf(votes[f] - top) <= 0.01:
+				leaders.append(f)
+		if leaders.size() != 1:
+			reading[v].open += 1
+		elif leaders[0] == truth:
+			reading[v].solved += 1
+		else:
+			reading[v].misled += 1
 
 ## A board in the given district of the plan.
 func _board_in(run, reg: int) -> int:

@@ -193,6 +193,23 @@ func go() -> void:
 	await shot("trail-visited")
 	main._show(main._pack)
 	await shot("pack")
+	# filters over the arsenal, then the swap grid and the side-by-side comparison
+	main.run.order.manual_pack = true
+	main._pack_zone = "arsenal"
+	main._pack()
+	await shot("pack-arsenal")
+	main._pack_kind = "attack"
+	main._pack()
+	await shot("pack-filter")
+	main._pack_kind = ""
+	var incoming: String = main.run.arsenal.filter(func(id): return not id in main.run.bag)[0] if main.run.arsenal.any(func(id): return not id in main.run.bag) else main.run.arsenal[0]
+	main._swap_card(incoming)
+	await shot("pack-swap")
+	main._compare_cards(incoming, main.run.bag[0], "bag")
+	await shot("pack-compare")
+	main._close_modal()
+	main._pack_zone = "bag"
+	main.run.order.erase("manual_pack")
 	main._fight()
 	await bot_fight()
 	await shot("reward")

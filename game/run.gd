@@ -24,6 +24,7 @@ const RECLAIM := 15
 const BRAND_HP := 4
 const SEARCH_POWER := 1
 const SEARCH_GUARD := 8
+const WIDE := 0.9            # odds a clue is drawn from the signs that fit several families
 const FULL_PAY := 15
 const EXPOSE_PAY := 15
 const HUNT_FX := ["power_first", "guard_first", "draw_first", "reveal_start", "weak_plus", "part_plus"]
@@ -424,7 +425,13 @@ func make_orders() -> void:
 			foreign = rng.randi() % 2
 		var mrng := RandomNumberGenerator.new()
 		mrng.seed = rng.randi()
-		var m := D.make_monster(fam, age, native, foreign, mrng)
+		# A stranger's part in place of one of its own (no extra pay): from the second hunt of a later run
+		# half the beasts carry one, from the middle district every beast. Its clues then name another family,
+		# so a sign of a part no longer gives the body away.
+		var swap := 0
+		if not first_run and hunts >= 1 and foreign == 0 and (tier > 0 or mrng.randf() < 0.5):
+			swap = 1
+		var m := D.make_monster(fam, age, native - swap if native > 2 else native, foreign + swap, mrng, fams)
 		if i == 0 and rival != "":
 			age = "grown"
 			m.body = D.make_body(fam,age,{"rival":rival})
@@ -562,6 +569,7 @@ func _brand(m: Dictionary, r: RandomNumberGenerator) -> void:
 ## Five or six places, each with one clue; the last one is handed out free with the order.
 func make_trail(m: Dictionary, r: RandomNumberGenerator) -> Array:
 	var keys: Array = []
+	var suspects := families_open()
 	keys.append("fam:" + m.body.fam)
 	for p in m.parts:
 		keys.append(p.fam + "." + p.id)
@@ -586,15 +594,20 @@ func make_trail(m: Dictionary, r: RandomNumberGenerator) -> Array:
 		var lie_odds := 0.3 + (0.25 if m.body.get("habit", "") == "lie" else 0.0)
 		if kind == "word" and int(M.d.get("runs", 0)) >= 2 and r.randf() < lie_odds:
 			lie = true
-		var cid := pick_clue(key, kind, r, lie, keys, used)
+		var cid := pick_clue(key, kind, r, lie, keys, used, suspects)
 		used.append(cid)
-		out.append({"place": place, "clue": cid, "lie": lie, "visited": false})
+		var t := {"place": place, "clue": cid, "lie": lie, "visited": false}
+		# Fresh tracks at dead of night: a trace searched third leads to the beast itself.
+		if kind == "trace" and not cover_all:
+			t.night = pick_clue("fam:" + m.body.fam, "trace", r, false, keys, used)
+		out.append(t)
 	# the free clue (popped last) is about the family on the first hunts
 	if cover_all:
 		out.push_back({"place": "", "clue": pick_clue("fam:" + m.body.fam, "trace", r, false, keys, used), "lie": false, "visited": true})
 	return out
 
-func pick_clue(key: String, kind: String, r: RandomNumberGenerator, lie: bool, present: Array, used: Array = []) -> String:
+## A lie names a family of this district that is not here (a look-alike), never one the hunter could rule out at once.
+func pick_clue(key: String, kind: String, r: RandomNumberGenerator, lie: bool, present: Array, used: Array = [], suspects: Array = []) -> String:
 	var all: Dictionary = D.clues.clues
 	var good := []
 	var any := []
@@ -603,7 +616,9 @@ func pick_clue(key: String, kind: String, r: RandomNumberGenerator, lie: bool, p
 		var hits := pts.any(func(x): return x in present)
 		if lie:
 			if not hits and all[cid].kind == "word":
-				good.append(cid)
+				any.append(cid)
+				if suspects.is_empty() or pts.any(func(x): return x.trim_prefix("fam:").get_slice(".", 0) in suspects):
+					good.append(cid)
 			continue
 		if key in pts:
 			any.append(cid)
@@ -614,7 +629,25 @@ func pick_clue(key: String, kind: String, r: RandomNumberGenerator, lie: bool, p
 	var pool: Array = fresh_good if not fresh_good.is_empty() else (fresh_any if not fresh_any.is_empty() else (good if not good.is_empty() else any))
 	if pool.is_empty():
 		return ""
+	# Most signs fit more than one family: the plain ones are rarer.
+	if not lie:
+		var wide := pool.filter(func(c): return clue_families(c).size() >= 2)
+		if not wide.is_empty() and r.randf() < WIDE:
+			pool = wide
 	return pool[r.randi() % pool.size()]
+
+## The families a clue names, whether by the beast or by one of its parts.
+static func clue_families(cid: String) -> Dictionary:
+	var named := {}
+	for p in D.clues.clues.get(cid, {}).get("points", []):
+		named[p.trim_prefix("fam:").get_slice(".", 0)] = true
+	return named
+
+## What a place yields when searched now: a trace searched at dead of night shows the beast's own sign.
+func clue_at(t: Dictionary, searched: int) -> String:
+	if searched >= 2 and t.get("night", "") != "":
+		return t.night
+	return t.clue
 
 func take_order(i: int) -> void:
 	order = orders[i]
@@ -672,6 +705,7 @@ func visit(i: int) -> String:
 		return ""
 	if visited() > 0:
 		t.bonus = "guard_first" if D.clues.places[t.place].kind == "word" else "power_first"
+	t.clue = clue_at(t, visited())
 	t.visited = true
 	if t.clue != "":
 		order.found.append(t.clue)

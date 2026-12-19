@@ -6,6 +6,15 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. A quiet release ends with "<!-- tg skip -->" instead.
 -->
 
+## [0.1.7] - 2026-12-19
+
+- **The trail stays a riddle.** Most family signs now name a look-alike from the same district whose materials clash (the drowned or the vodyanoy, the witch or the upyr). Part signs fit two families more often, and a lying witness names a look-alike of the district instead of a beast nobody could suspect.
+- **Strangers' parts.** From the second hunt of a later run, half the beasts carry one part of another family in place of one of their own, every beast from the middle district on. It usually comes from a look-alike, so a sign of a part no longer gives the body away.
+- **Dead of night pays.** A track searched third leads to the beast itself. With the free clue and one place the family is plain in about half the hunts (was three in four), with two places in two of three (was nine in ten), with three in four of five.
+- **Packing filters and comparison.** Filter the satchel, reserve and arsenal by kind (attacks, guard, traps, skills) and by material, or by what the clues point to. Swapping a card shows what each swap changes, and a side-by-side comparison of both cards before you confirm.
+
+<!-- tg skip -->
+
 ## [0.1.6] - 2026-12-19
 
 - **Balance and late years.** The Conjurer starts with 30 HP (up from 29). Huts restore 20% HP after regular hunts (16% from year 10 on, instead of 11%), and great beasts gain 10% extra HP from year 5 (down from 15%).

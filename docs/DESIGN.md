@@ -29,7 +29,7 @@ A single-player card roguelike about a monster hunter who takes monsters apart. 
 - **Content**:
   - 70 cards, 21 of them common to every class.
   - 53 regular and boss charms in `data/charms.json`, plus five marked trophy charms and three full-haul charms in `data/hunt.json`.
-  - 188 clues in `data/clues.json`. Testimony can lie.
+  - 188 clues in `data/clues.json`. Testimony can lie, and a lie names a look-alike of the district. Most family signs name two families whose materials clash. Foreign parts come from the district, usually from a look-alike (`TWIN_PART`), and a trace searched third shows a sign of the body itself.
   - Ignat's notes: 15.
   - Chapters 1–4 and four endings, then Ignat's workshop.
 - **Between runs**:
@@ -50,7 +50,7 @@ The shared typeface is Alegreya, with variable weights and lining figures. The f
 
 Open Tutorial on the title screen to practise packing and combat. Open Rules from the title or the hut. Tap a card for an animated example or try a question on the six introductory pages. Six introductory topics are always available. New entries appear as you encounter them. Contents opens the list.
 
-Swipe horizontally or use the arrows on book pages, class selection, clues and narrow order boards. Packing has tabs for the bag, reserve and arsenal. Bestiary · weaknesses lists the parts already seen and every family of the district with its weakness (once learned or pointed to by a clue), its foreign material and how many matching cards are packed. Long screens support dragging and Up/Down buttons. Android Back or Escape dismisses the active sheet or cancels a card selection before leaving a screen.
+Swipe horizontally or use the arrows on book pages, class selection, clues and narrow order boards. Packing has tabs for the bag, reserve and arsenal. Once a zone holds five kinds of cards, chips filter it by kind and material (or the clues' materials). With the satchel full, tapping an arsenal card lists what each swap would change; tapping one compares both cards side by side before the swap. Bestiary · weaknesses lists the parts already seen and every family of the district with its weakness (once learned or pointed to by a clue), its foreign material and how many matching cards are packed. Long screens support dragging and Up/Down buttons. Android Back or Escape dismisses the active sheet or cancels a card selection before leaving a screen.
 
 ## Combat and controls
 
@@ -133,7 +133,7 @@ Set `TROPHY_PATH` to `road`, `ferry` or `detour` for full runs in `tests/run_sim
   Every two classes are also apart on at least one of these: 0.4 trophies, 1 turn, 10% body share, 3 damage in the hardest blow.
 - **Families are fair.** Averaged over the classes, greedy wins 55–90% against each family and cautious 85% or more. No class wins less than 55% against any family, even playing cautiously.
 
-`tests/trail_sim.gd` follows the brief's rule: packing by the most likely guess beats packing by the first clue, but only a little (0–8 points). Packing blind is at least 5 points worse. The truth beats any guess. A third place costs at most 12 points.
+`tests/trail_sim.gd` follows the brief's rule: packing by the most likely guess beats packing by the first clue, but only a little (0–8 points). Packing blind is at least 5 points worse. The truth beats any guess. A third place costs at most 12 points. It also reports how often a careful reader has the family alone at the top after the free clue and 0–3 places: about 30/50/68/82%. Before look-alikes it was 52/73/88/93%: the first place gave the beast away and the third was never needed.
 
 ## Balance changes and why
 

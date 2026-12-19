@@ -87,6 +87,12 @@ func verify() -> void:
 				c.picked.emit(c)
 				break
 		await settle()
+		# the comparison opens; the swap happens from its button
+		for b in controls(main._modal_root,"Button"):
+			if b.text == ("Заменить" if M.d.lang == "ru" else "Swap"):
+				b.pressed.emit()
+				break
+		await settle()
 		check(main.run.bag.count(incoming) == count+1 and main.run.bag.size()==12,"swap in full bag")
 		main.run.step = 4
 		main.run.gold = 200

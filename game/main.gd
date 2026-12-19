@@ -18,6 +18,7 @@ const R = preload("res://game/run.gd")
 const B = preload("res://game/battle.gd")
 const Bot = preload("res://game/bot.gd")
 const CardW = preload("res://game/card.gd")
+const Effects = preload("res://game/card_effects.gd")
 const BV = preload("res://game/battle_view.gd")
 const Atmos = preload("res://game/atmos.gd")
 
@@ -49,6 +50,8 @@ var _rule_from_title := false
 var _from_contents := false
 var _clue_index := 0
 var _pack_zone := "bag"
+var _pack_kind := ""        # packing filter: attack, guard, trap, skill or "" for all
+var _pack_mat := ""         # packing filter: a material, "none", "clues" or "" for all
 var _buyer_index := 0
 var _buyer_mode := ""
 var _shop_page := 0
@@ -2010,7 +2013,7 @@ func _search_status(col: VBoxContainer, visited: int, limit: int) -> void:
 		match visited:
 			0: next = "Выберите место. Первый осмотр безопасен." if _ru() else "Choose a place. The first search is safe."
 			1: next = "Ещё осмотр — зверь ударит на 1 сильнее." if _ru() else "Search again for +1 to the beast’s blows."
-			2: next = "Дальше у зверя +2 к ударам и +10% здоровья." if _ru() else "Next search gives the beast +2 damage and +10% HP."
+			2: next = "Дальше у зверя +2 к ударам и +10% здоровья. Зато ночной след ведёт к самому зверю." if _ru() else "Next search gives the beast +2 damage and +10% HP, but a track found at night leads to the beast itself."
 			_: next = "Ещё один безопасный осмотр." if _ru() else "One more safe search."
 	col.add_child(U.label(next,17,U.RUST if visited in [1,2] else U.TEAL))
 
@@ -2337,30 +2340,246 @@ func _read_card(card: CardW, belt := false) -> void:
 	if current == _village:
 		_modal_return = back_to
 
+## Which card to put back for `id`: cards of the same kind first, each with what the swap would change.
+## A tap opens the comparison; the swap happens only from there.
 func _swap_card(id: String) -> void:
 	_modal(("Заменить на «%s»" if _ru() else "Swap in %s") % T.card_name(id),func(col):
+		col.add_child(U.hand("Под каждой картой — что изменится после замены. Нажмите, чтобы сравнить." if _ru() else "Below each card: what the swap would change. Tap to compare.",18,U.INK_SOFT,HORIZONTAL_ALIGNMENT_CENTER))
+		var kind := _card_kind(id)
 		for zone in ["bag","reserve"]:
 			var pile: Array = run.bag if zone=="bag" else run.reserve
 			col.add_child(U.title(T.t(zone),21,U.RUST))
 			var cards := HFlowContainer.new()
 			cards.alignment = FlowContainer.ALIGNMENT_CENTER
+			cards.add_theme_constant_override("h_separation",8)
 			col.add_child(cards)
 			var seen := []
 			for old in pile:
 				if old == id or old in seen:
 					continue
 				seen.append(old)
+			seen.sort_custom(func(a, b): return int(_card_kind(a) == kind) > int(_card_kind(b) == kind))
+			for old in seen:
+				var cell := U.vbox(2)
+				cell.custom_minimum_size.x = 96
 				var choice := CardW.new().setup(old,82)
 				choice.draggable = false
-				choice.picked.connect(func(_card):
-					pile[pile.find(old)] = id
-					_pack_zone = zone
-					_save_run()
-					_pack())
+				choice.picked.connect(func(_card): _compare_cards(id, old, zone))
 				choice.inspected.connect(func(c):
 					_read_card(c)
 					_modal_return = _swap_card.bind(id))
-				cards.add_child(choice))
+				cell.add_child(choice)
+				var delta := U.hand(_swap_delta(id, old), 15, U.TEAL, HORIZONTAL_ALIGNMENT_CENTER)
+				delta.custom_minimum_size.x = 96
+				cell.add_child(delta)
+				cards.add_child(cell))
+
+## Packing kinds for the filter: traps, attacks, guards, and everything else.
+func _card_kind(id: String) -> String:
+	var d := D.card(id)
+	if d.has("trap") or d.has("trap_all"):
+		return "trap"
+	if Effects.damage(d) > 0 or d.has("prayer"):
+		return "attack"
+	if d.has("block") or d.has("natisk_block"):
+		return "guard"
+	return "skill"
+
+func _card_mat(id: String) -> String:
+	var m := Effects.material_for(D.card(id), {})
+	return m if m != "" else "none"
+
+func _pack_filter_ok(id: String, clue_mats: Array) -> bool:
+	if _pack_kind != "" and _card_kind(id) != _pack_kind:
+		return false
+	match _pack_mat:
+		"":
+			return true
+		"clues":
+			return _card_mat(id) in clue_mats
+	return _card_mat(id) == _pack_mat
+
+## Filter chips above the cards: by kind and by material (or what the clues point to). Shown once a zone holds
+## enough kinds of cards to need it, and always while a filter is on, so it can be cleared.
+func _pack_filters_wanted(ids: Array) -> bool:
+	var distinct := {}
+	for id in ids:
+		distinct[id] = true
+	return distinct.size() >= 5 or _pack_kind != "" or _pack_mat != ""
+
+func _pack_filters(v: Control, ids: Array, clue_mats: Array, shown: int) -> void:
+	if not _pack_filters_wanted(ids):
+		return
+	var distinct := {}
+	for id in ids:
+		distinct[id] = true
+	var names := {"attack":["Удары","Attacks"],"guard":["Защита","Guard"],"trap":["Капканы","Traps"],"skill":["Приёмы","Skills"]}
+	var kinds := []
+	var mats := []
+	for id in distinct:
+		if not _card_kind(id) in kinds:
+			kinds.append(_card_kind(id))
+		if not _card_mat(id) in mats:
+			mats.append(_card_mat(id))
+	var chip := func(text: String, on: bool, cb: Callable, icon: String) -> Button:
+		var b := U.button(text, cb, 15)
+		b.custom_minimum_size = Vector2(40, 38)
+		if icon != "":
+			b.icon = U.icon(icon)
+			b.expand_icon = true
+			b.add_theme_constant_override("icon_max_width", 24)
+		b.tooltip_text = text
+		for state in ["normal","hover","pressed"]:
+			b.add_theme_stylebox_override(state, U.Binding.new("primary" if on else "button", state, Vector4(8,4,8,4)))
+		return b
+	var redraw := func():
+		var scroll: ScrollContainer = screen.get_meta("pack_scroll")
+		_pack(scroll.scroll_vertical)
+	var row := HFlowContainer.new()
+	row.alignment = FlowContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("h_separation", 5)
+	row.add_theme_constant_override("v_separation", 4)
+	row.add_child(chip.call("Все" if _ru() else "All", _pack_kind == "", func():
+		_pack_kind = ""
+		redraw.call(), ""))
+	for k in ["attack","guard","trap","skill"]:
+		if k in kinds or k == _pack_kind:
+			row.add_child(chip.call(names[k][0 if _ru() else 1], _pack_kind == k, func():
+				_pack_kind = "" if _pack_kind == k else k
+				redraw.call(), ""))
+	var mrow := row
+	if not clue_mats.is_empty():
+		mrow.add_child(chip.call("По уликам" if _ru() else "Clues", _pack_mat == "clues", func():
+			_pack_mat = "" if _pack_mat == "clues" else "clues"
+			redraw.call(), ""))
+	for m in D.MATS + ["none"]:
+		if not (m in mats or m == _pack_mat):
+			continue
+		var label := ("Без материала" if _ru() else "No material") if m == "none" else T.mat(m).capitalize()
+		var b: Button = chip.call("" if m != "none" else label, _pack_mat == m, func():
+			_pack_mat = "" if _pack_mat == m else m
+			redraw.call(), m if m != "none" else "")
+		if m != "none":
+			b.tooltip_text = label
+			if b.icon == null:
+				b.text = label
+		mrow.add_child(b)
+	if _pack_kind != "" or _pack_mat != "":
+		var note := ("%d из %d · сбросить" if _ru() else "%d of %d · clear") % [shown, ids.size()]
+		row.add_child(U.link(note, func():
+			_pack_kind = ""
+			_pack_mat = ""
+			redraw.call(), 16))
+	v.add_child(row)
+
+## The numbers a swap can change, by name: what the card deals, guards, draws and costs.
+func _card_stats(id: String) -> Dictionary:
+	var d := D.card(id)
+	var s := {}
+	var hits := int(d.get("hits", 1))
+	var dmg := Effects.damage(d) * hits
+	if dmg > 0:
+		s.dmg = dmg
+	if d.has("trap"):
+		s.trap = int(d.trap.get("dmg", 0))
+	if d.has("trap_all"):
+		s.trap = int(d.trap_all)
+	if d.has("block"):
+		s.block = int(d.block)
+	if d.has("draw"):
+		s.draw = int(d.draw)
+	if d.has("poison"):
+		s.poison = int(d.poison)
+	if d.has("mark"):
+		s.mark = int(d.mark)
+	s.cost = int(d.get("cost", 0))
+	return s
+
+const STAT_NAMES := {"dmg":["Урон","Damage"],"trap":["Капкан","Trap"],"block":["Защита","Guard"],"draw":["Добор","Draw"],
+	"poison":["Яд","Poison"],"mark":["Метка","Mark"],"cost":["Цена","Cost"]}
+
+## A short line for the swap grid: what changes if `old` goes back and `id` comes in (the cost reads the other way).
+func _swap_delta(id: String, old: String) -> String:
+	var a := _card_stats(old)
+	var b := _card_stats(id)
+	var parts := PackedStringArray()
+	for k in STAT_NAMES:
+		var diff := int(b.get(k, 0)) - int(a.get(k, 0))
+		if diff != 0:
+			parts.append("%s %+d" % [STAT_NAMES[k][0 if _ru() else 1].to_lower(), diff])
+	if _card_mat(id) != _card_mat(old) and _card_mat(id) != "none":
+		parts.append(T.mat(_card_mat(id)))
+	if parts.is_empty():
+		return "≈"
+	return ", ".join(parts.slice(0, 3))
+
+## Side by side: the card going back and the card coming in, every number with its change, then the swap.
+func _compare_cards(id: String, old: String, zone: String) -> void:
+	var clue_mats := []
+	for key in run.known_keys():
+		var fam: String = key.trim_prefix("fam:").get_slice(".", 0)
+		if D.families.has(fam) and D.families[fam].weak != "" and not D.families[fam].weak in clue_mats:
+			clue_mats.append(D.families[fam].weak)
+	_modal("Сравнение" if _ru() else "Compare", func(col):
+		var pair := U.hbox(16)
+		pair.alignment = BoxContainer.ALIGNMENT_CENTER
+		col.add_child(pair)
+		for side in [[old, "Убрать" if _ru() else "Out", U.RUST], [id, "Взять" if _ru() else "In", U.TEAL]]:
+			var cell := U.vbox(3)
+			cell.add_child(U.title(side[1], 19, side[2]))
+			var card := CardW.new().setup(side[0], 118)
+			card.draggable = false
+			card.inspected.connect(func(c):
+				_read_card(c)
+				_modal_return = _compare_cards.bind(id, old, zone))
+			cell.add_child(card)
+			pair.add_child(cell)
+		col.add_child(U.divider(160, false))
+		var a := _card_stats(old)
+		var b := _card_stats(id)
+		var grid := GridContainer.new()
+		grid.columns = 4
+		grid.add_theme_constant_override("h_separation", 18)
+		grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		col.add_child(grid)
+		var rows := [["Тип" if _ru() else "Kind", _kind_name(old), _kind_name(id), ""],
+			["Материал" if _ru() else "Material", _mat_name(old, clue_mats), _mat_name(id, clue_mats), ""]]
+		for k in STAT_NAMES:
+			if not (a.has(k) or b.has(k)):
+				continue
+			var diff := int(b.get(k, 0)) - int(a.get(k, 0))
+			rows.append([STAT_NAMES[k][0 if _ru() else 1], str(a.get(k, "–")), str(b.get(k, "–")), "" if diff == 0 else "%+d" % diff, k == "cost"])
+		for r in rows:
+			grid.add_child(U.hand(r[0], 18, U.INK_SOFT, HORIZONTAL_ALIGNMENT_LEFT, false))
+			grid.add_child(U.hand(r[1], 18, U.INK, HORIZONTAL_ALIGNMENT_CENTER, false))
+			grid.add_child(U.hand(r[2], 18, U.INK, HORIZONTAL_ALIGNMENT_CENTER, false))
+			var better: bool = r[3].begins_with("+") != (r.size() > 4 and r[4])
+			grid.add_child(U.hand(r[3], 18, U.TEAL if better else U.RUST, HORIZONTAL_ALIGNMENT_CENTER, false))
+		for side in [[old, "Убрать" if _ru() else "Out"], [id, "Взять" if _ru() else "In"]]:
+			var text := T.card_text(side[0])
+			if text != "":
+				col.add_child(U.hand(side[1] + " · " + text, 17, U.INK_SOFT))
+		var buttons := U.hbox(10)
+		buttons.alignment = BoxContainer.ALIGNMENT_CENTER
+		col.add_child(buttons)
+		buttons.add_child(U.button("Назад" if _ru() else "Back", _swap_card.bind(id), 18))
+		buttons.add_child(U.button("Заменить" if _ru() else "Swap", func():
+			var pile: Array = run.bag if zone == "bag" else run.reserve
+			if old in pile:
+				pile[pile.find(old)] = id
+			_pack_zone = zone
+			_save_run()
+			_pack(), 18, true)))
+
+func _kind_name(id: String) -> String:
+	var names := {"attack":["Удар","Attack"],"guard":["Защита","Guard"],"trap":["Капкан","Trap"],"skill":["Приём","Skill"]}
+	return names[_card_kind(id)][0 if _ru() else 1]
+
+func _mat_name(id: String, clue_mats: Array) -> String:
+	var m := _card_mat(id)
+	if m == "none":
+		return "–"
+	return T.mat(m) + (" ★" if m in clue_mats else "")
 
 func _clue_book(clues: Array) -> void:
 	_modal("Улики" if _ru() else "Clues",func(col):
@@ -2631,13 +2850,17 @@ func _pack(scroll_y := 0, expanded := false) -> void:
 			hint = "На гати запас недоступен  ·  Нажать → арсенал" if _ru() else "No reserve here  ·  Tap → arsenal"
 	if zones[_pack_zone].is_empty():
 		hint = "Здесь пока нет карт." if _ru() else "No cards here yet."
-	v.add_child(U.hand(hint, 18, U.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+	var shown: Array = zones[_pack_zone].filter(func(id): return _pack_filter_ok(id, materials))
+	# On a short screen the filter chips take the hint's line.
+	if not (_pack_filters_wanted(zones[_pack_zone]) and size.y < 760):
+		v.add_child(U.hand(hint, 18, U.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+	_pack_filters(v, zones[_pack_zone], materials, shown.size())
 	var flow := HFlowContainer.new()
 	flow.alignment = FlowContainer.ALIGNMENT_CENTER
 	flow.add_theme_constant_override("h_separation", 6)
 	flow.add_theme_constant_override("v_separation", 6)
 	var stacks := {}
-	for id in zones[_pack_zone]:
+	for id in shown:
 		stacks[id] = stacks.get(id, 0) + 1
 	var cols := (3 if stacks.size() <= 6 and size.y > 770 else 4) if portrait else 6
 	if not portrait and stacks.size() <= 10 and size.x >= 970:
