@@ -6,6 +6,12 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. A quiet release ends with "<!-- tg skip -->" instead.
 -->
 
+## [0.1.8] - 2026-12-19
+
+- **Neater packing filters.** Card kinds sit on one wooden strip with the chosen one lit, materials are round seals led by «clues», and while a filter is on the line above the cards shows how many are shown, with a way to clear it.
+
+<!-- tg skip -->
+
 ## [0.1.7] - 2026-12-19
 
 - **The trail stays a riddle.** Most family signs now name a look-alike from the same district whose materials clash (the drowned or the vodyanoy, the witch or the upyr). Part signs fit two families more often, and a lying witness names a look-alike of the district instead of a beast nobody could suspect.

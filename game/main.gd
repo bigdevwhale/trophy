@@ -2399,78 +2399,123 @@ func _pack_filter_ok(id: String, clue_mats: Array) -> bool:
 			return _card_mat(id) in clue_mats
 	return _card_mat(id) == _pack_mat
 
-## Filter chips above the cards: by kind and by material (or what the clues point to). Shown once a zone holds
-## enough kinds of cards to need it, and always while a filter is on, so it can be cleared.
 func _pack_filters_wanted(ids: Array) -> bool:
 	var distinct := {}
 	for id in ids:
 		distinct[id] = true
 	return distinct.size() >= 5 or _pack_kind != "" or _pack_mat != ""
 
+## Filters above the cards: a wooden strip of kinds (one lit at a time) and a row of round material seals,
+## led by «by the clues». Shown once a zone holds five kinds of cards, and always while a filter is on.
 func _pack_filters(v: Control, ids: Array, clue_mats: Array, shown: int) -> void:
 	if not _pack_filters_wanted(ids):
 		return
-	var distinct := {}
-	for id in ids:
-		distinct[id] = true
-	var names := {"attack":["Удары","Attacks"],"guard":["Защита","Guard"],"trap":["Капканы","Traps"],"skill":["Приёмы","Skills"]}
 	var kinds := []
 	var mats := []
-	for id in distinct:
+	for id in ids:
 		if not _card_kind(id) in kinds:
 			kinds.append(_card_kind(id))
 		if not _card_mat(id) in mats:
 			mats.append(_card_mat(id))
-	var chip := func(text: String, on: bool, cb: Callable, icon: String) -> Button:
-		var b := U.button(text, cb, 15)
-		b.custom_minimum_size = Vector2(40, 38)
-		if icon != "":
-			b.icon = U.icon(icon)
-			b.expand_icon = true
-			b.add_theme_constant_override("icon_max_width", 24)
-		b.tooltip_text = text
-		for state in ["normal","hover","pressed"]:
-			b.add_theme_stylebox_override(state, U.Binding.new("primary" if on else "button", state, Vector4(8,4,8,4)))
-		return b
 	var redraw := func():
 		var scroll: ScrollContainer = screen.get_meta("pack_scroll")
 		_pack(scroll.scroll_vertical)
-	var row := HFlowContainer.new()
-	row.alignment = FlowContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("h_separation", 5)
-	row.add_theme_constant_override("v_separation", 4)
-	row.add_child(chip.call("Все" if _ru() else "All", _pack_kind == "", func():
-		_pack_kind = ""
-		redraw.call(), ""))
-	for k in ["attack","guard","trap","skill"]:
-		if k in kinds or k == _pack_kind:
-			row.add_child(chip.call(names[k][0 if _ru() else 1], _pack_kind == k, func():
-				_pack_kind = "" if _pack_kind == k else k
-				redraw.call(), ""))
-	var mrow := row
-	if not clue_mats.is_empty():
-		mrow.add_child(chip.call("По уликам" if _ru() else "Clues", _pack_mat == "clues", func():
-			_pack_mat = "" if _pack_mat == "clues" else "clues"
-			redraw.call(), ""))
-	for m in D.MATS + ["none"]:
-		if not (m in mats or m == _pack_mat):
+	var bar := HFlowContainer.new()
+	bar.alignment = FlowContainer.ALIGNMENT_CENTER
+	bar.add_theme_constant_override("h_separation", 8)
+	bar.add_theme_constant_override("v_separation", 6)
+	v.add_child(bar)
+	# kinds: one strip, segments share its wood
+	var strip := PanelContainer.new()
+	strip.add_theme_stylebox_override("panel", U.Binding.new("tag", "normal", Vector4(6, 4, 6, 4)))
+	var segs := U.hbox(2)
+	strip.add_child(segs)
+	bar.add_child(strip)
+	var names := {"": ["Все","All"], "attack":["Удары","Attacks"],"guard":["Защита","Guard"],"trap":["Капканы","Traps"],"skill":["Приёмы","Skills"]}
+	for k in ["", "attack", "guard", "trap", "skill"]:
+		if k != "" and not (k in kinds or k == _pack_kind):
 			continue
-		var label := ("Без материала" if _ru() else "No material") if m == "none" else T.mat(m).capitalize()
-		var b: Button = chip.call("" if m != "none" else label, _pack_mat == m, func():
+		var on: bool = _pack_kind == k
+		var seg := Button.new()
+		seg.text = names[k][0 if _ru() else 1]
+		seg.focus_mode = Control.FOCUS_NONE
+		seg.custom_minimum_size = Vector2(0, 36)
+		seg.add_theme_font_override("font", U.font("button"))
+		seg.add_theme_font_size_override("font_size", 16)
+		for state in ["normal", "hover", "pressed", "focus"]:
+			seg.add_theme_stylebox_override(state, _chip_box(on, state == "hover", 9.0))
+		seg.add_theme_color_override("font_color", U.BONE if on else U.DIM)
+		seg.add_theme_color_override("font_hover_color", U.BONE)
+		seg.add_theme_color_override("font_pressed_color", U.BONE)
+		seg.pressed.connect(func():
+			_pack_kind = "" if (_pack_kind == k or k == "") else k
+			redraw.call())
+		segs.add_child(seg)
+	# materials: round seals, «by the clues» first
+	var seals := U.hbox(4)
+	seals.alignment = BoxContainer.ALIGNMENT_CENTER
+	bar.add_child(seals)
+	var options := []
+	if not clue_mats.is_empty():
+		options.append("clues")
+	for m in D.MATS:
+		if m in mats or m == _pack_mat:
+			options.append(m)
+	for m in options:
+		var on: bool = _pack_mat == m
+		var seal := Button.new()
+		seal.focus_mode = Control.FOCUS_NONE
+		seal.tooltip_text = ("По уликам" if _ru() else "By the clues") if m == "clues" else T.mat(m).capitalize()
+		if m == "clues":
+			seal.text = "★ " + ("улики" if _ru() else "clues")
+			seal.add_theme_font_override("font", U.font("button"))
+			seal.add_theme_font_size_override("font_size", 15)
+			seal.custom_minimum_size = Vector2(0, 38)
+		else:
+			seal.icon = U.icon(m)
+			seal.expand_icon = true
+			seal.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			seal.custom_minimum_size = Vector2(38, 38)
+			seal.add_theme_constant_override("icon_max_width", 22)
+		for state in ["normal", "hover", "pressed", "focus"]:
+			seal.add_theme_stylebox_override(state, _chip_box(on, state == "hover", 20.0, true))
+		seal.add_theme_color_override("font_color", U.GOLD if on else U.DIM)
+		seal.add_theme_color_override("font_hover_color", U.BONE)
+		seal.pressed.connect(func():
 			_pack_mat = "" if _pack_mat == m else m
-			redraw.call(), m if m != "none" else "")
-		if m != "none":
-			b.tooltip_text = label
-			if b.icon == null:
-				b.text = label
-		mrow.add_child(b)
-	if _pack_kind != "" or _pack_mat != "":
-		var note := ("%d из %d · сбросить" if _ru() else "%d of %d · clear") % [shown, ids.size()]
-		row.add_child(U.link(note, func():
-			_pack_kind = ""
-			_pack_mat = ""
-			redraw.call(), 16))
-	v.add_child(row)
+			redraw.call())
+		seals.add_child(seal)
+
+## A filter's face: lit is a rust lacquer with a gold rim, unlit a faint dark inlay; seals are round.
+func _chip_box(on: bool, hover: bool, radius: float, ring := false) -> StyleBoxFlat:
+	var box := StyleBoxFlat.new()
+	box.set_corner_radius_all(int(radius))
+	box.content_margin_left = 11 if not ring else 8
+	box.content_margin_right = box.content_margin_left
+	box.content_margin_top = 4
+	box.content_margin_bottom = 4
+	box.anti_aliasing = true
+	if on:
+		box.bg_color = Color(U.RED, 0.92)
+		box.border_color = U.GOLD
+		box.set_border_width_all(2)
+	else:
+		box.bg_color = Color(0.1, 0.06, 0.04, 0.55 if hover else 0.38)
+		if ring:
+			box.border_color = Color(U.GOLD, 0.45 if hover else 0.25)
+			box.set_border_width_all(1)
+	return box
+
+## The hint line becomes the filter's count and a way out while a filter is on.
+func _pack_filter_note(v: Control, shown: int, total: int) -> void:
+	var note := ("Показано %d из %d  ·  ✕ сбросить фильтр" if _ru() else "Showing %d of %d  ·  ✕ clear filter") % [shown, total]
+	var clear := U.link(note, func():
+		_pack_kind = ""
+		_pack_mat = ""
+		var scroll: ScrollContainer = screen.get_meta("pack_scroll")
+		_pack(scroll.scroll_vertical), 17)
+	clear.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	v.add_child(clear)
 
 ## The numbers a swap can change, by name: what the card deals, guards, draws and costs.
 func _card_stats(id: String) -> Dictionary:
@@ -2851,8 +2896,10 @@ func _pack(scroll_y := 0, expanded := false) -> void:
 	if zones[_pack_zone].is_empty():
 		hint = "Здесь пока нет карт." if _ru() else "No cards here yet."
 	var shown: Array = zones[_pack_zone].filter(func(id): return _pack_filter_ok(id, materials))
-	# On a short screen the filter chips take the hint's line.
-	if not (_pack_filters_wanted(zones[_pack_zone]) and size.y < 760):
+	# A filter on takes the hint's line for its count; on a short screen the filters take it anyway.
+	if _pack_kind != "" or _pack_mat != "":
+		_pack_filter_note(v, shown.size(), zones[_pack_zone].size())
+	elif not (_pack_filters_wanted(zones[_pack_zone]) and size.y < 760):
 		v.add_child(U.hand(hint, 18, U.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
 	_pack_filters(v, zones[_pack_zone], materials, shown.size())
 	var flow := HFlowContainer.new()
