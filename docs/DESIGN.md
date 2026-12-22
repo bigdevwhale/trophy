@@ -46,6 +46,18 @@ A single-player card roguelike about a monster hunter who takes monsters apart. 
 
 The shared typeface is Alegreya, with variable weights and lining figures. The font licence is in `art/type/OFL-Alegreya.txt`. Painted surfaces are drawn in `game/binding.gd`. In a landscape fight narrower than 1500 px the journal folds into a button, like on the phone, so the beast and the hand get the room. Mentor notes pick a spot that covers neither the highlighted target, nor buttons, nor the creature and the hand (group `coach_avoid`). Android supports automatic rotation. Open All families in the bestiary to jump to a portrait. Each entry has tabs for discovered parts and clues. Tap a part to inspect its trophy card.
 
+## Music
+
+The title theme continues through the opening story and the prologue. The hut, order board and village share a theme. Settings keep the theme of the screen they came from. The Buyer has his own music in both the prologue and the village. Leaving him restores the local theme.
+
+The trail, packing, reward, crossroads and road follow `run.region()`. The marshes use `marsh`, the Black Forest uses `forest` and the manors use `manor`. Wind continues underneath. In an ordinary fight the wind stops and the same theme plays on at 70% (`FIGHT_LEVEL` in `game/sound.gd`), under breath, drips and creaks. A great beast gets `boss` instead of these intermittent sounds. The end of a run starts `ending` once. The closing story and the trophy wall reached from it share that playback. Opening the wall from the hut keeps the hut theme.
+
+The Snd autoload changes themes on the Music bus in turn: the old one fades out, then the new one fades in, so two keys never sound together. The volume defaults to 60% even for older saves. Android pauses playback and any active fade while the app is in the background. A missing track fades to silence.
+
+Run `python tools/music.py` with FFmpeg and libvorbis installed. Put local WAV or MP3 masters in `audio/music/src/` using the track names. WAV takes priority. Missing sources leave existing OGGs alone. The cue sheet in the script is specific to these recordings, including the sung response in `boss`. Update the cues for different takes. To rebuild one track, run `python tools/music.py boss`. Import the OGGs in Godot after rebuilding.
+
+The seven loops overlap the tail with the head using equal-power gains. The overlap is four seconds, shortened to one bar for `manor` and `boss`. The ending fades out. The script checks the decoded stereo 44.1 kHz Vorbis files against −18 LUFS (−16 for `boss`), a −1.5 dBTP ceiling and a combined 15 MB budget. Run `python tools/music.py --previews` to hear the last and first five seconds of each encoded loop in `build/music/all-seams.wav`.
+
 ## Navigation
 
 Open Tutorial on the title screen to practise packing and combat. Open Rules from the title or the hut. Tap a card for an animated example or try a question on the six introductory pages. Six introductory topics are always available. New entries appear as you encounter them. Contents opens the list.
@@ -100,6 +112,7 @@ godot --headless --path . --install-android-build-template --export-debug Androi
 godot --headless --path . -s tests/rules.gd          # TROPHY_N = fights per line (default 80)
 godot --headless --path . -s tests/run_sim.gd        # TROPHY_RUNS = runs per class, TROPHY_YEARS = difficulty
 godot --headless --path . -s tests/hunt.gd           # encounters, saves, special orders, Buyer and first Miller
+godot --headless --path . -s tests/music.gd          # score, settings, combat, pause and missing tracks
 godot --headless --path . -s tests/paths.gd          # crossroads, curses, Second Wind, notebook and retry
 godot --headless --path . -s tests/wilds.gd          # starter satchel, timed jobs, pact saves and combo chains
 godot --headless --path . -s tests/legends.gd        # village choices, rivals, flame, rewards and portraits

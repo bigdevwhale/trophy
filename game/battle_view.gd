@@ -15,6 +15,7 @@ const Leaf = preload("res://game/inspection.gd")
 const Laurel = preload("res://game/laurel.gd")
 const Coach = preload("res://game/coach.gd")
 
+signal settings_asked
 signal finished(result: String)
 
 var b
@@ -24,6 +25,7 @@ var journal: RichTextLabel
 var journal_panel: PanelContainer
 var status: HBoxContainer
 var status_bg: ColorRect
+var gear: Button
 var hand_box: Control
 var _flight := preload("res://game/card_motion.gd").new()
 var belt_box: HBoxContainer
@@ -173,6 +175,9 @@ func setup(battle, o := {}) -> void:
 	add_child(threat)
 	status = U.hbox(16)
 	add_child(status)
+	gear = U.gear(func(): settings_asked.emit())
+	gear.size = Vector2(44,44)
+	add_child(gear)
 	hand_box = Control.new()
 	hand_box.add_to_group("coach_avoid")
 	add_child(hand_box)
@@ -233,6 +238,7 @@ func setup(battle, o := {}) -> void:
 	mv._trophy_row.gui_input.connect(_tap_explain.bind(mv._trophy_row, "trophies"))
 	resized.connect(_layout)
 	U.ambience("fight")
+	U.fight_music(b.body.get("age", "") == "boss")
 	_intro()
 	_drain_events()
 	_layout()
@@ -335,7 +341,7 @@ func _layout() -> void:
 		threat.position = Vector2(0, mh + sh)
 		threat.size = Vector2(w - 104, threat_h)
 		status.position = Vector2(8, mh + 2)
-		status.size = Vector2(w - 16, sh - 4)
+		status.size = Vector2(w - 62, sh - 4)
 		journal_panel.visible = false
 		jlast_box.visible = true
 		jlast_box.position = Vector2(w - 102, mh + sh)
@@ -376,14 +382,14 @@ func _layout() -> void:
 			journal_panel.size = Vector2(jw - 12, mh - sh - 12)
 			threat.position = Vector2(mw, mh - sh)
 			threat.size = Vector2(jw, sh)
-			status.size = Vector2(mw - 24, sh - 6)
+			status.size = Vector2(mw - 70, sh - 6)
 		else:
 			jlast_box.custom_minimum_size = Vector2(110, sh - 4)
 			jlast_box.size = Vector2(110, sh - 4)
 			jlast_box.position = Vector2(w - 116, mh - sh + 2)
 			threat.position = Vector2(w - 116 - tw - 6, mh - sh)
 			threat.size = Vector2(tw, sh)
-			status.size = Vector2(threat.position.x - 24, sh - 6)
+			status.size = Vector2(threat.position.x - 70, sh - 6)
 		status.position = Vector2(12, mh - sh + 3)
 		hint.position = Vector2(0, mh + 2)
 		hint.size = Vector2(w, 26 + lesson_space)
@@ -397,6 +403,7 @@ func _layout() -> void:
 		reserve_btn.position = Vector2(12, h - 70)
 		reserve_btn.size = Vector2(130, 54)
 		belt_box.position = Vector2(12, mh + sh + 6)
+	gear.position = Vector2(status.position.x + status.size.x + 2, status.position.y + (status.size.y - 44) / 2).round()
 	_place_banner()
 	_update_piles()
 	var cards := hand_box.get_children()

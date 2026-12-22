@@ -21,6 +21,7 @@ const CardW = preload("res://game/card.gd")
 const Effects = preload("res://game/card_effects.gd")
 const BV = preload("res://game/battle_view.gd")
 const Atmos = preload("res://game/atmos.gd")
+const REGION_MUSIC := {"swamp": "marsh", "forest": "forest", "manor": "manor"}
 
 var run: R
 var screen: Control
@@ -133,6 +134,7 @@ func _back() -> void:
 	else:
 		# Never roll back a played turn or a pending reward via navigation.
 		_modal("Пауза" if _ru() else "Paused", func(col):
+			col.add_child(U.button(T.t("settings"), _game_settings, 19))
 			if bview:
 				var place: Dictionary = D.places.get(bview.opts.get("place",""),{})
 				var turn := ("Ход %d" if _ru() else "Turn %d") % bview.b.turn
@@ -360,6 +362,8 @@ func _dismiss_modal() -> void:
 	if back_to.is_valid():
 		back_to.call()
 	else:
+		if _open == "buyer":
+			U.music("village")
 		_open = ""
 
 func _close_modal() -> void:
@@ -392,6 +396,7 @@ func title() -> void:
 	_show(_title)
 
 func _title() -> void:
+	U.music("title")
 	_settings_from_hub = false
 	_clear()
 	U.ambience("wind")
@@ -497,28 +502,51 @@ func _settings() -> void:
 		M.d.explain = true
 		M.save()
 		prologue(), 22))
-	var sound_panel := U.shade()
-	sound_panel.add_theme_stylebox_override("panel", U.Binding.new("tag","normal",Vector4(23,21,23,21)))
-	var sound := U.vbox(6)
-	sound_panel.add_child(sound)
-	v.add_child(sound_panel)
-	sound.add_child(U.title("Громкость" if _ru() else "Volume",21,U.GOLD))
-	for it in [["vol_sfx", "Звуки" if _ru() else "Sounds"], ["vol_amb", "Ветер и тишина" if _ru() else "Wind and silence"]]:
+	_volume_panel(v)
+	v.add_child(U.seal_button(T.t("back"), hub if _settings_from_hub else title, 22))
+
+## The settings that make sense in the middle of a hunt, over the scene. Nothing underneath is rebuilt.
+func _game_settings() -> void:
+	_modal(T.t("settings"), func(col):
+		_volume_panel(col, true)
+		var explain := U.button(T.t("explain_on") if M.d.explain else T.t("explain_off"), func(): pass, 19)
+		explain.pressed.connect(func():
+			M.d.explain = not M.d.explain
+			M.save()
+			explain.text = T.t("explain_on") if M.d.explain else T.t("explain_off"))
+		col.add_child(explain))
+
+## Three volumes. On the paper sheet each name stands over its slider, in ink and without the dark panel.
+func _volume_panel(v: Control, stacked := false) -> void:
+	var sound := U.vbox(0 if stacked else 6)
+	if stacked:
+		v.add_child(sound)
+	else:
+		var sound_panel := U.shade()
+		sound_panel.add_theme_stylebox_override("panel", U.Binding.new("tag","normal",Vector4(23,21,23,21)))
+		sound_panel.add_child(sound)
+		v.add_child(sound_panel)
+		sound.add_child(U.title("Громкость" if _ru() else "Volume",21,U.GOLD))
+	for it in [
+		["vol_sfx", "Звуки" if _ru() else "Sounds"],
+		["vol_amb", "Ветер и тишина" if _ru() else "Wind and silence"],
+		["vol_music", "Музыка" if _ru() else "Music"],
+	]:
 		var row := U.hbox(12)
-		var l := U.title(it[1], 20, U.BONE, HORIZONTAL_ALIGNMENT_LEFT)
+		var l := U.title(it[1], 20, U.INK if stacked else U.BONE, HORIZONTAL_ALIGNMENT_LEFT)
 		l.custom_minimum_size.x = 150
-		row.add_child(l)
+		(sound if stacked else row).add_child(l)
 		var sl := HSlider.new()
 		sl.min_value = 0
 		sl.max_value = 1
 		sl.step = 0.05
-		sl.value = float(M.d.get(it[0], 0.8))
+		sl.value = float(M.d.get(it[0], M.defaults()[it[0]]))
 		sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		sl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		sl.custom_minimum_size.y = 48
+		sl.custom_minimum_size.y = 40 if stacked else 48
 		for style in ["slider","grabber_area","grabber_area_highlight"]:
 			var rail := StyleBoxFlat.new()
-			rail.bg_color = Color("574535") if style == "slider" else U.GOLD
+			rail.bg_color = Color("574535", 0.45 if stacked else 1.0) if style == "slider" else (U.RUST if stacked else U.GOLD)
 			rail.content_margin_top = 3
 			rail.content_margin_bottom = 3
 			rail.set_corner_radius_all(3)
@@ -530,15 +558,15 @@ func _settings() -> void:
 			var snd := get_node_or_null("/root/Snd")
 			if snd:
 				snd.apply_volumes()
-				snd.play("drip" if key == "vol_amb" else "pick"))
+				if key != "vol_music":
+					snd.play("drip" if key == "vol_amb" else "pick"))
 		row.add_child(sl)
-		var amount := U.title("%d%%" % roundi(sl.value*100),18,U.GOLD)
+		var amount := U.title("%d%%" % roundi(sl.value*100),18,U.RUST if stacked else U.GOLD)
 		amount.custom_minimum_size.x = 48
 		amount.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		sl.value_changed.connect(func(x): amount.text = "%d%%" % roundi(x*100))
 		row.add_child(amount)
 		sound.add_child(row)
-	v.add_child(U.seal_button(T.t("back"), hub if _settings_from_hub else title, 22))
 
 # ---------------------------------------------------------------- story sheets
 
@@ -606,6 +634,7 @@ func _sheet(key: String) -> Array:
 # ---------------------------------------------------------------- prologue: the warrant
 
 func prologue() -> void:
+	U.music("title")
 	_tut = {"practice": M.d.prologue}
 	var road: Array = D.story.prologue.road
 	var opening := ["sc_uezd","Охотник Игнат пропал в Мокром. Приказ послал вас по его следу. До деревни осталась одна верста.","The hunter Ignat vanished in Mokroe. The Prikaz sent you after him. The village is a mile away."]
@@ -725,13 +754,17 @@ func _pro_fight(bag: Array) -> void:
 		if _tut.get("practice",false):
 			_pro_buyer()
 			return
+		U.music("title")
 		story([D.story.prologue.buyer], _pro_buyer))
 
 func _pro_buyer() -> void:
+	U.ambience("wind")
+	U.music("buyer")
 	current = _pro_buyer
 	_buyer_scene(_tut.trophy, _pro_choice.bind(true), _pro_choice.bind(false))
 
 func _pro_choice(sell: bool) -> void:
+	U.music("title")
 	_tut.sold = sell
 	if _tut.get("practice",false) or M.d.prologue:
 		_pro_recap()
@@ -831,6 +864,7 @@ func hub() -> void:
 	_show(_hub)
 
 func _hub() -> void:
+	U.music("village")
 	_settings_from_hub = true
 	_from_contents = false
 	_rule_from_title = false
@@ -1160,6 +1194,7 @@ func _start_run(c: String) -> void:
 
 ## The district's arrival sheet.
 func _arrive(then: Callable) -> void:
+	U.music("village")
 	var reg: String = run.region()
 	var sh: Array = D.story.regions[reg].arrive if D.story.has("regions") else D.story.arrive.swamp
 	story([sh], then)
@@ -1192,6 +1227,7 @@ func _route() -> void:
 			else:
 				_show(_road)
 		"boss":
+			U.music(REGION_MUSIC[run.region()])
 			run.boss_order()
 			var lair: Array = D.story.lairs.get(run.boss, D.story.lair) if D.story.has("lairs") else D.story.lair
 			story([lair], func(): _show(_pack))
@@ -1307,6 +1343,7 @@ func _top_bar(v: Control) -> void:
 		g.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		g.custom_minimum_size.y = 44
 		h.add_child(g)
+	h.add_child(U.gear(_game_settings))
 	v.add_child(pan)
 
 ## Wait for release so a drag through an icon still scrolls the page.
@@ -1592,6 +1629,7 @@ func _order_tabs(v: Control) -> void:
 			_info_tap(tab,_turn_page.bind(i-_order_index))
 
 func _board() -> void:
+	U.music("village")
 	var v := _column("res://art/bg/board.jpg", 0.4, 1100)
 	var compact := size.y < 800
 	if compact:
@@ -1825,6 +1863,22 @@ func _map_screen(places: Dictionary, pick: Callable, info: Callable, go: Control
 	for pid in places:
 		var point: Vector2 = mpos + MAP_AT.get(pid, Vector2(0.5, 0.5)) * msz
 		occupied.append(Rect2(point - Vector2(22,22), Vector2(44,44)))
+	# Without the top bar the gear sits in the corner of the map, and the labels keep clear of it.
+	if portrait or not (with_bar and run):
+		var gear := U.gear(_game_settings)
+		gear.position = area.position + Vector2(6, 6)
+		gear.size = Vector2(44, 44)
+		var disc := StyleBoxFlat.new()
+		disc.bg_color = Color("2a1515e6")
+		disc.border_color = Color("cd965d")
+		disc.set_border_width_all(1)
+		disc.set_corner_radius_all(22)
+		disc.set_content_margin_all(10)
+		gear.flat = false
+		for st in ["normal", "hover", "pressed"]:
+			gear.add_theme_stylebox_override(st, disc)
+		occupied.append(Rect2(gear.position, gear.size))
+		screen.add_child(gear)
 	for pid in places:
 		var at: Vector2 = mpos + MAP_AT.get(pid, Vector2(0.5, 0.5)) * msz
 		var visited: bool = places[pid]
@@ -2231,6 +2285,7 @@ func _predict() -> void:
 		_fact(col,"stat_coins",("Разоблачение · +%d" if _ru() else "Expose a lie · +%d") % R.EXPOSE_PAY,"Если свидетель солгал, угадайте семейство и победите." if _ru() else "If a witness lied, guess correctly and win."))
 
 func _trail() -> void:
+	U.music(REGION_MUSIC[run.region()])
 	if run.order.has("mode"):
 		_prepare_job()
 		return
@@ -2744,6 +2799,7 @@ func _starter_pack(v: VBoxContainer, materials: Array) -> void:
 		v.add_child(U.link("Сочетания карт  ›" if _ru() else "Card combos  ›",_chain_guide,17))
 
 func _pack(scroll_y := 0, expanded := false) -> void:
+	U.music(REGION_MUSIC[run.region()])
 	var simple: bool = run.first_run and M.d.explain and not run.order.get("manual_pack",false) and not run.order.has("boss")
 	if simple and int(run.order.get("packed",-1)) != run.visited():
 		_autopack()
@@ -2783,7 +2839,24 @@ func _pack(scroll_y := 0, expanded := false) -> void:
 		location.add_child(rules)
 	else:
 		location.add_child(U.hand(when.capitalize(),17,U.GOLD))
-	v.add_child(U.hand(place.get("rule_" + M.lang(), ""), 18, U.BONE, HORIZONTAL_ALIGNMENT_CENTER))
+	var rule_row := U.hbox(4)
+	var place_rule := U.hand(place.get("rule_" + M.lang(), ""), 18, U.BONE, HORIZONTAL_ALIGNMENT_CENTER)
+	place_rule.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	place_rule.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	rule_row.add_child(place_rule)
+	# A full touch target that does not make the line taller: the bag must fit without scrolling.
+	var corner := Control.new()
+	corner.custom_minimum_size.x = 44
+	corner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var gear := U.gear(_game_settings)
+	corner.add_child(gear)
+	gear.set_anchors_preset(Control.PRESET_CENTER)
+	gear.offset_left = -22
+	gear.offset_top = -22
+	gear.offset_right = 22
+	gear.offset_bottom = 22
+	rule_row.add_child(corner)
+	v.add_child(rule_row)
 	_hunt_summary(v,false)
 	if run.order.has("boss"):
 		var rule_text: String = D.bosses[run.boss].get("rule_" + M.lang(),"")
@@ -3137,10 +3210,13 @@ func _battle_screen(b, o: Dictionary, done: Callable) -> void:
 	screen.add_child(bview)
 	bview.setup(b, o)
 	bview.finished.connect(done)
+	bview.settings_asked.connect(_game_settings)
 
 # ---------------------------------------------------------------- after the hunt
 
 func _reward(reward: Dictionary) -> void:
+	U.ambience("wind")
+	U.music(REGION_MUSIC[run.region()])
 	var choices := run.reward_choices()
 	var notes: Array = D.story.notes
 	var margin_note := ""
@@ -3327,6 +3403,7 @@ func _rival_info(id: String) -> void:
 	_leaf_modal({"title":T.nm(foe),"kicker":"Из деревни" if _ru() else "From the village","art":[U.tex(U.family_portrait(foe.fam))],"rows":rows})
 
 func _tale() -> void:
+	U.music("village")
 	var foe: Dictionary = D.rivals[run.village_tale()]
 	var v := _column("res://art/bg/"+foe.scene+".jpg",0.42,590)
 	_top_bar(v)
@@ -3341,6 +3418,8 @@ func _tale() -> void:
 	_choice_row(v,U.button(T.L(foe.sell),choose.bind(false),20),{"gold":R.TALE_PAY})
 
 func _village() -> void:
+	if _open != "buyer":
+		U.music("village")
 	M.rule("village", T.t("village"))
 	_clear()
 	U.ambience("wind")
@@ -3512,6 +3591,7 @@ func _buyer_result(col: VBoxContainer, id: String, belt: bool) -> void:
 			_modal(T.t("buyer"),_v_buyer),18))
 
 func _v_buyer(col: VBoxContainer) -> void:
+	U.music("buyer")
 	col.add_theme_constant_override("separation",4 if _buyer_mode=="cards" else 7)
 	var wanted := run.buyer_wants().split(".")
 	var part_name := T.nm(D.part_def(wanted[0],wanted[1]))
@@ -3790,6 +3870,8 @@ func _part_pic(fam: String, pid: String, sz := 64) -> TextureRect:
 # ---------------------------------------------------------------- end of the run
 
 func _run_end() -> void:
+	U.ambience("wind")
+	U.music("ending")
 	var won := run.result == "won"
 	M.d.runs = int(M.d.runs) + 1
 	if won:
@@ -4211,6 +4293,7 @@ func _pact_details() -> void:
 		_pact_terms(col,run.pact))
 
 func _guest() -> void:
+	U.music("village")
 	var id := run.guest_offer()
 	var scene: String = PACT_ART[id]
 	var v := _column("res://art/bg/"+scene+".jpg",0.35,620)
@@ -4241,6 +4324,7 @@ func _curse_details(id: String) -> void:
 		_fact(col,"stat_charm","Редкий оберег" if _ru() else "Rare charm","Отсеките проклятую часть до срабатывания проклятия и победите." if _ru() else "Sever the marked part before the curse strikes and win."))
 
 func _fork() -> void:
+	U.music(REGION_MUSIC[run.region()])
 	var wide := size.x>=940
 	var tight := size.y<810 and not wide
 	var v := _column("res://art/bg/sc_road.jpg",0.48,1180 if wide else 580)
@@ -4367,6 +4451,7 @@ const ROAD_SCENES := {
 const ROAD_ICONS := {"gold":"stat_coins","hp":"stat_hp","max_hp":"stat_hp","heal":"stat_hp","card":"stat_deck","remove":"stat_deck","charm":"stat_charm","trophy":"stat_loot","note":"stat_ink","learn":"stat_sight","rumor":"stat_sight","curse":"blood"}
 
 func _road_page(outcome: bool) -> VBoxContainer:
+	U.music(REGION_MUSIC[run.region()])
 	var scene: Array = ROAD_SCENES.get(run.event,["sc_road","Дорога","The Road"])
 	var v := _column("res://art/bg/"+scene[0]+".jpg",0.67,630)
 	v.add_theme_constant_override("separation",10)
@@ -4441,6 +4526,7 @@ func _road_done() -> void:
 # ---------------------------------------------------------------- the ending
 
 func _ending() -> void:
+	U.music("ending")
 	_show(func():
 		var v := _column("res://art/bg/sc_draft.jpg", 0.35, 640, Vector2(0.2, 0.8))
 		v.add_theme_constant_override("separation",9)
@@ -4462,6 +4548,7 @@ func _ending() -> void:
 			v.add_child(decision))
 
 func _end_with(k: String) -> void:
+	U.music("ending")
 	var en: Array = M.d.get("endings", [])
 	if not k in en:
 		en.append(k)

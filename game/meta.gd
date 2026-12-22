@@ -8,7 +8,7 @@ static var d := {}
 
 static func defaults() -> Dictionary:
 	return {
-		"lang": "ru", "explain": true, "vol_sfx": 0.8, "vol_amb": 0.6,
+		"lang": "ru", "explain": true, "vol_sfx": 0.8, "vol_amb": 0.6, "vol_music": 0.6,
 		"prologue": false, "runs": 0, "wins": 0, "deaths": 0, "chapter": 1,
 		"rules": {},          # rule id -> the case it first fired on
 		"bestiary": {},       # fam -> {weak, habit, parts: {pid: {seen, act}}}

@@ -58,6 +58,27 @@ static func sfx(name: String, vol_db := 0.0) -> void:
 	if s:
 		s.play(name, vol_db)
 
+## Touch down should be heard at once, not when the finger lifts. In a list long enough
+## to drag, the touch may be the start of a scroll, so there the sound waits for the press.
+static func press_sound(b: BaseButton, name: String, vol_db := 0.0) -> void:
+	b.button_down.connect(func():
+		if not in_long_list(b):
+			sfx(name, vol_db))
+	b.pressed.connect(func():
+		if in_long_list(b):
+			sfx(name, vol_db))
+
+static func in_long_list(node: Node) -> bool:
+	var p := node.get_parent()
+	while p:
+		if p is ScrollContainer:
+			var v: ScrollBar = p.get_v_scroll_bar()
+			var h: ScrollBar = p.get_h_scroll_bar()
+			if v.max_value > v.page + 1 or h.max_value > h.page + 1:
+				return true
+		p = p.get_parent()
+	return false
+
 static func ambience(name: String) -> void:
 	var tree := Engine.get_main_loop() as SceneTree
 	if tree == null:
@@ -65,6 +86,22 @@ static func ambience(name: String) -> void:
 	var s := tree.root.get_node_or_null("Snd")
 	if s:
 		s.ambience(name)
+
+static func music(name: String, fade := 2.0) -> void:
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree == null:
+		return
+	var s := tree.root.get_node_or_null("Snd")
+	if s:
+		s.music(name, fade)
+
+static func fight_music(great_beast: bool) -> void:
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree == null:
+		return
+	var s := tree.root.get_node_or_null("Snd")
+	if s:
+		s.fight_music(great_beast)
 
 static func tex(path: String) -> Texture2D:
 	# A run can visit dozens of large scenes. Let Godot release each one
@@ -268,7 +305,7 @@ static func button(text: String, cb: Callable, size := 22, wide := false, litera
 	_style_button(b, false, size, literal)
 	if wide:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.pressed.connect(func(): sfx("pick", -4))
+	press_sound(b, "pick", -4)
 	b.pressed.connect(cb)
 	return b
 
@@ -320,7 +357,27 @@ static func seal_button(text: String, cb: Callable, size := 22, wide := false) -
 	_style_button(b, true, size)
 	if wide:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.pressed.connect(func(): sfx("seal", -3))
+	press_sound(b, "seal", -3)
+	b.pressed.connect(cb)
+	return b
+
+## The small gear that opens the settings without leaving the hunt.
+static func gear(cb: Callable) -> Button:
+	var b := Button.new()
+	b.name = "Gear"
+	b.flat = true
+	b.icon = ornament("gear")
+	b.expand_icon = true
+	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.custom_minimum_size = Vector2(44, 44)
+	b.focus_mode = Control.FOCUS_NONE
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.accessibility_name = preload("res://game/texts.gd").t("settings")
+	for st in ["normal", "hover", "pressed"]:
+		var pad := StyleBoxEmpty.new()
+		pad.set_content_margin_all(8)
+		b.add_theme_stylebox_override(st, pad)
+	press_sound(b, "pick", -4)
 	b.pressed.connect(cb)
 	return b
 
@@ -345,7 +402,7 @@ static func round_seal(text: String, cb: Callable, d := 92.0) -> Button:
 	b.focus_mode = Control.FOCUS_NONE
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	b.custom_minimum_size = Vector2(d, d)
-	b.pressed.connect(func(): sfx("seal"))
+	press_sound(b, "seal")
 	b.pressed.connect(cb)
 	b.resized.connect(func(): b.pivot_offset = b.size / 2)
 	b.mouse_entered.connect(func(): b.create_tween().tween_property(b, "scale", Vector2(1.06, 1.06), 0.1))

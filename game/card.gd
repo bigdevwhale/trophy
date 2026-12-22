@@ -281,6 +281,8 @@ func _gui_input(e: InputEvent) -> void:
 	if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
 		if e.pressed:
 			_press = e.position
+			if not U.in_long_list(self):
+				U.sfx("pick", -6)
 			_held = false
 			_hold_id += 1
 			var my := _hold_id
@@ -291,7 +293,8 @@ func _gui_input(e: InputEvent) -> void:
 				_held = false
 				return
 			if e.position.distance_to(_press) < 12:
-				U.sfx("pick", -6)
+				if U.in_long_list(self):
+					U.sfx("pick", -6)
 				picked.emit(self)
 	elif e is InputEventMouseMotion and e.position.distance_to(_press) > 14:
 		_hold_id += 1

@@ -6,6 +6,14 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. A quiet release ends with "<!-- tg skip -->" instead.
 -->
 
+## [0.1.9] - 2026-12-22
+
+- **Music.** Eight tracks follow the hunter from the title screen to the trophy wall. In a fight the theme of the place plays on, quieter, and great beasts have a theme of their own. Adjust the volume separately in Settings.
+- **Sounds.** Presses, cards, coins and blows are darker and woodier, with the echo of a room. The wind is much quieter.
+- **Settings during a hunt.** A gear in the top bar and in the fight opens the volumes and hints without leaving the game.
+
+<!-- tg skip -->
+
 ## [0.1.8] - 2026-12-19
 
 - **Neater packing filters.** Card kinds sit on one wooden strip with the chosen one lit, materials are round seals led by «clues», and while a filter is on the line above the cards shows how many are shown, with a way to clear it.
